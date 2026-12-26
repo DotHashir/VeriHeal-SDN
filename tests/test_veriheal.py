@@ -841,6 +841,79 @@ class TestVeriHealFeatures(unittest.TestCase):
         )
         self.assertFalse(any(v.invariant == "RULE_SHADOWING" for v in res_exact.violations))
 
+    def test_22_verifier_match_value_validation_and_cidr_overlap(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        verifier = RuleVerifier()
+
+        # 1. Invalid IPv4, out-of-range TCP port, and bad MAC must trigger SCHEMA_ERROR
+        bad_vals = [
+            CandidateFlowRule(
+                dpid=1,
+                priority=150,
+                match={
+                    "eth_type": 0x0800,
+                    "ipv4_src": "999.0.0.1",
+                    "ipv4_dst": "10.0.0.4",
+                    "ip_proto": 6,
+                    "tcp_dst": 70000,
+                    "eth_src": "not-a-mac",
+                },
+                actions=[],
+            )
+        ]
+        res_bad = verifier.verify_rule_set(bad_vals, engine.graph, engine.hosts, "BLOCK")
+        self.assertFalse(res_bad.passed)
+        schema_descs = " ".join(v.description for v in res_bad.violations if v.invariant == "SCHEMA_ERROR")
+        self.assertIn("999.0.0.1", schema_descs)
+        self.assertIn("70000", schema_descs)
+        self.assertIn("not-a-mac", schema_descs)
+
+        # 2. CIDR subnet overlap & shadowing: 10.0.0.0/24 at priority 180 shadows 10.0.0.1 at priority 120
+        verifier.commit_rules(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=180,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.0/24", "ipv4_dst": "10.0.0.4"},
+                    actions=[{"type": "OUTPUT", "port": 3}],
+                    rule_id="SUBNET-180",
+                )
+            ]
+        )
+        res_cidr_shadow = verifier.verify_rule_set(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=120,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                    actions=[],
+                )
+            ],
+            engine.graph,
+            engine.hosts,
+            "BLOCK",
+        )
+        self.assertFalse(res_cidr_shadow.passed)
+        self.assertTrue(any(v.invariant == "RULE_SHADOWING" for v in res_cidr_shadow.violations))
+
+        # 3. Equal-priority CIDR overlap: 10.0.0.0/25 conflicts with 10.0.0.0/24 at priority 180
+        res_cidr_conflict = verifier.verify_rule_set(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=180,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.0/25", "ipv4_dst": "10.0.0.4"},
+                    actions=[],
+                )
+            ],
+            engine.graph,
+            engine.hosts,
+            "BLOCK",
+        )
+        self.assertFalse(res_cidr_conflict.passed)
+        self.assertTrue(any(v.invariant == "PRIORITY_CONFLICT" for v in res_cidr_conflict.violations))
+
 
 if __name__ == "__main__":
     unittest.main()

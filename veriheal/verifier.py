@@ -30,6 +30,8 @@ localized diagnostic feedback for the LLM repair loop (up to 3 retries).
 """
 
 from dataclasses import dataclass, field
+import ipaddress
+import re
 import time
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -55,6 +57,8 @@ WHITELISTED_MATCH_FIELDS: Set[str] = {
 ETH_TYPE_LLDP = 0x88CC
 ETH_TYPE_ARP = 0x0806
 ETH_TYPE_IPV4 = 0x0800
+
+_MAC_ADDR_RE = re.compile(r"^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$")
 
 
 @dataclass
@@ -239,7 +243,7 @@ class RuleVerifier:
             )
             return
 
-        for k in rule.match:
+        for k, v in rule.match.items():
             if k not in WHITELISTED_MATCH_FIELDS:
                 violations.append(
                     RuleViolation(
@@ -249,6 +253,8 @@ class RuleVerifier:
                         remediation_hint=f"Only use whitelisted OpenFlow 1.3 match fields: {sorted(WHITELISTED_MATCH_FIELDS)}.",
                     )
                 )
+                continue
+            self._validate_match_field_value(rule.dpid, k, v, violations)
 
         if not isinstance(rule.actions, list):
             violations.append(
@@ -358,26 +364,134 @@ class RuleVerifier:
             )
 
     @staticmethod
-    def _matches_overlap(m1: Dict[str, Any], m2: Dict[str, Any]) -> bool:
+    def _parse_ipv4_network(val: Any) -> Optional[ipaddress.IPv4Network]:
+        """Parses an IPv4 host or CIDR string (or (ip, mask) tuple) into an IPv4Network."""
+        try:
+            if isinstance(val, tuple) and len(val) == 2:
+                return ipaddress.IPv4Network(f"{val[0]}/{val[1]}", strict=False)
+            if isinstance(val, str):
+                return ipaddress.IPv4Network(val.strip(), strict=False)
+        except (ValueError, TypeError):
+            return None
+        return None
+
+    def _validate_match_field_value(
+        self,
+        dpid: Any,
+        key: str,
+        val: Any,
+        violations: List[RuleViolation],
+    ) -> None:
+        """Validates the type and value range of a whitelisted OpenFlow match field."""
+        if key in ("ipv4_src", "ipv4_dst"):
+            if self._parse_ipv4_network(val) is None:
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid IPv4 address/CIDR '{val}' for match field '{key}' on s{dpid}.",
+                        remediation_hint=f"Use a valid IPv4 address or CIDR prefix for '{key}' (e.g., '10.0.0.1' or '10.0.0.0/24').",
+                    )
+                )
+        elif key in ("eth_src", "eth_dst"):
+            if not isinstance(val, str) or not _MAC_ADDR_RE.match(val.strip()):
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid MAC address '{val}' for match field '{key}' on s{dpid}.",
+                        remediation_hint=f"Use colon-separated hex MAC format for '{key}' (e.g., '00:00:00:00:00:01').",
+                    )
+                )
+        elif key == "eth_type":
+            if isinstance(val, bool) or not isinstance(val, int) or not (0 <= val <= 0xFFFF):
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid eth_type '{val}' on s{dpid}.",
+                        remediation_hint="Use an integer EtherType in [0, 65535] (e.g., 2048 for IPv4).",
+                    )
+                )
+        elif key == "ip_proto":
+            if isinstance(val, bool) or not isinstance(val, int) or not (0 <= val <= 255):
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid ip_proto '{val}' on s{dpid}.",
+                        remediation_hint="Use an integer IP protocol number in [0, 255] (e.g., 1=ICMP, 6=TCP, 17=UDP).",
+                    )
+                )
+        elif key in ("tcp_src", "tcp_dst", "udp_src", "udp_dst"):
+            if isinstance(val, bool) or not isinstance(val, int) or not (1 <= val <= 65535):
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid L4 port '{val}' for '{key}' on s{dpid}.",
+                        remediation_hint=f"Set '{key}' to an integer port in [1, 65535].",
+                    )
+                )
+        elif key == "in_port":
+            if isinstance(val, bool) or not isinstance(val, int) or val <= 0:
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid in_port '{val}' on s{dpid}.",
+                        remediation_hint="Set 'in_port' to a positive integer switch port.",
+                    )
+                )
+        elif key == "vlan_vid":
+            if isinstance(val, bool) or not isinstance(val, int) or not (0 <= val <= 0x1FFF):
+                violations.append(
+                    RuleViolation(
+                        invariant="SCHEMA_ERROR",
+                        dpid=dpid,
+                        description=f"Invalid vlan_vid '{val}' on s{dpid}.",
+                        remediation_hint="Set 'vlan_vid' to a valid 12-bit VLAN ID (0..4095).",
+                    )
+                )
+
+    @classmethod
+    def _matches_overlap(cls, m1: Dict[str, Any], m2: Dict[str, Any]) -> bool:
         """
         Returns True if the header spaces matched by `m1` and `m2` have a
-        non-empty intersection (i.e. every key present in both has equal value).
+        non-empty intersection (supporting IPv4 CIDR prefix overlap).
         """
         for k, v1 in m1.items():
-            if k in m2 and m2[k] != v1:
-                return False
+            if k not in m2:
+                continue
+            v2 = m2[k]
+            if v1 == v2:
+                continue
+            if k in ("ipv4_src", "ipv4_dst"):
+                n1 = cls._parse_ipv4_network(v1)
+                n2 = cls._parse_ipv4_network(v2)
+                if n1 is not None and n2 is not None and n1.overlaps(n2):
+                    continue
+            return False
         return True
 
-    @staticmethod
-    def _is_subset_match(specific: Dict[str, Any], general: Dict[str, Any]) -> bool:
+    @classmethod
+    def _is_subset_match(cls, specific: Dict[str, Any], general: Dict[str, Any]) -> bool:
         """
         Returns True if `specific` matches a subset of packets matched by `general`
-        (i.e. `general` has fewer or equal constraints, and all constraints in
-        `general` are matched identically in `specific`).
+        (supporting IPv4 CIDR subnet containment).
         """
         for k, v_gen in general.items():
-            if k not in specific or specific[k] != v_gen:
+            if k not in specific:
                 return False
+            v_spec = specific[k]
+            if v_spec == v_gen:
+                continue
+            if k in ("ipv4_src", "ipv4_dst"):
+                n_spec = cls._parse_ipv4_network(v_spec)
+                n_gen = cls._parse_ipv4_network(v_gen)
+                if n_spec is not None and n_gen is not None and n_spec.subnet_of(n_gen):
+                    continue
+            return False
         return True
 
     @staticmethod
@@ -458,7 +572,7 @@ class RuleVerifier:
         elif (
             candidate.priority > existing.priority
             and self._is_subset_match(existing.match, candidate.match)
-            and candidate.match != existing.match
+            and not self._is_subset_match(candidate.match, existing.match)
         ):
             # Reverse shadowing: a broader higher-priority candidate rule completely masks
             # an existing more-specific lower-priority rule with different actions.
