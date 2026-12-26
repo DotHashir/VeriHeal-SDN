@@ -966,6 +966,51 @@ class TestVeriHealFeatures(unittest.TestCase):
         self.assertGreaterEqual(res_wp["retries_used"], 1)
         self.assertEqual([r.dpid for r in res_wp["candidate_rules"]], [1, 5, 6])
 
+    def test_24_intent_uninstall_and_rollback(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        for dpid in (1, 2, 3, 4):
+            ctrl.datapaths[dpid] = MockDatapath(dpid)
+
+        rest = VeriHealRestController(
+            req=None, link=None, data={VERIHEAL_INSTANCE_NAME: ctrl}
+        )
+
+        # Install a VoIP QoS intent across [1, 2, 4]
+        res = ctrl.apply_natural_language_intent(
+            "Prioritize VoIP traffic from h1 to h4", use_verifier=True
+        )
+        intent_id = res["intent_id"]
+        self.assertEqual(ctrl.verifier.get_total_installed_rules(), 3)
+        self.assertIn(intent_id, ctrl.healing_engine.active_flows)
+        for dp in ctrl.datapaths.values():
+            dp.installed_msgs.clear()
+
+        # DELETE /veriheal/intent/<intent_id> cleanly removes rules from switches, verifier & flows
+        del_resp = rest.delete_intent(_MockRestRequest(), intent_id=intent_id)
+        del_data = json.loads(del_resp.body.decode("utf-8"))
+        self.assertEqual(del_resp.status, 200)
+        self.assertEqual(del_data["status"], "REMOVED")
+        self.assertEqual(del_data["removed_rules_count"], 3)
+        self.assertEqual(del_data["removed_switches"], [1, 2, 4])
+        self.assertEqual(ctrl.verifier.get_total_installed_rules(), 0)
+        self.assertNotIn(intent_id, ctrl.healing_engine.active_flows)
+        self.assertNotIn(intent_id, ctrl.intent_parser.active_intents)
+
+        # Cookie-scoped OFPFC_DELETE sent to s1, s2, s4 (not s3)
+        for dpid in (1, 2, 4):
+            self.assertEqual(len(ctrl.datapaths[dpid].installed_msgs), 1)
+            self.assertEqual(
+                ctrl.datapaths[dpid].installed_msgs[0]["command"],
+                ctrl.datapaths[dpid].ofproto.OFPFC_DELETE,
+            )
+        self.assertEqual(len(ctrl.datapaths[3].installed_msgs), 0)
+
+        # Deleting a non-existent intent returns 404 NOT_FOUND
+        missing_resp = rest.delete_intent(_MockRestRequest(), intent_id="INTENT-9999")
+        self.assertEqual(missing_resp.status, 404)
+        self.assertEqual(json.loads(missing_resp.body.decode("utf-8"))["status"], "NOT_FOUND")
+
 
 if __name__ == "__main__":
     unittest.main()

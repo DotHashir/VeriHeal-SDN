@@ -489,6 +489,17 @@ class VeriHealWebState:
             self._record_telemetry_point(f"s{a}->s{b}")
             return {"restored": f"s{u}<->s{v}", "healing_events": events}
 
+    def _remote_delete(self, path: str) -> Dict[str, Any]:
+        resp = requests.delete(f"{self.remote_url.rstrip('/')}{path}", timeout=10)
+        resp.raise_for_status()
+        return resp.json()
+
+    def remove_intent(self, intent_id: str) -> Dict[str, Any]:
+        with self.lock:
+            if self.connection_mode == "remote":
+                return self._remote_delete(f"/veriheal/intent/{intent_id}")
+            return self.controller.remove_intent(intent_id)
+
     def clear_rules(self) -> Dict[str, Any]:
         with self.lock:
             self.controller.verifier.clear_installed_rules()
@@ -759,6 +770,23 @@ class VeriHealHTTPHandler(BaseHTTPRequestHandler):
                 self._send_json(res)
             elif path == "/api/benchmarks/run_e1":
                 self._send_json(STATE.run_live_e1_benchmark())
+            else:
+                self._send_json({"error": f"Unknown endpoint {path}"}, status=404)
+        except Exception as exc:
+            self._send_json({"error": str(exc)}, status=400)
+
+    def do_DELETE(self) -> None:
+        parsed = urlparse(self.path)
+        path = parsed.path
+        try:
+            if path.startswith("/api/intent/"):
+                intent_id = path[len("/api/intent/") :].strip("/")
+                if not intent_id:
+                    self._send_json({"error": "Missing intent_id"}, status=400)
+                    return
+                res = STATE.remove_intent(intent_id)
+                status = 200 if res.get("status") == "REMOVED" else 404
+                self._send_json(res, status=status)
             else:
                 self._send_json({"error": f"Unknown endpoint {path}"}, status=404)
         except Exception as exc:

@@ -82,9 +82,15 @@ except ImportError:  # pragma: no cover - fallback stubs when Ryu is not install
         pass
 
     class Response:  # type: ignore
-        def __init__(self, content_type: str = "application/json", body: bytes = b"") -> None:
+        def __init__(
+            self,
+            content_type: str = "application/json",
+            body: bytes = b"",
+            status: int = 200,
+        ) -> None:
             self.content_type = content_type
             self.body = body
+            self.status = status
 
     def route(*args: Any, **kwargs: Any) -> Any:  # type: ignore
         def decorator(fn: Any) -> Any:
@@ -850,6 +856,52 @@ class VeriHealController(app_manager.RyuApp):
             "openflow_spec": parsed.to_openflow_spec(),
         }
 
+    def remove_intent(self, intent_id: str) -> Dict[str, Any]:
+        """
+        Cleanly uninstalls an intent by ID: deletes its OpenFlow rules from
+        datapaths via cookie, removes its rules from RuleVerifier, and
+        deregisters any tracked ActiveFlowPath and ParsedIntent.
+        """
+        matching_rules = [
+            r
+            for rules in self.verifier.installed_rules.values()
+            for r in rules
+            if r.intent_id == intent_id
+        ]
+        existed_in_parser = intent_id in self.intent_parser.active_intents
+        flow = self.healing_engine.active_flows.pop(intent_id, None)
+
+        if not matching_rules and not existed_in_parser and flow is None:
+            return {
+                "status": "NOT_FOUND",
+                "intent_id": intent_id,
+                "removed_rules_count": 0,
+                "removed_switches": [],
+            }
+
+        target_dpids = {r.dpid for r in matching_rules}
+        if flow is not None:
+            target_dpids.update(flow.current_path)
+            cookie = flow.metadata.get("cookie", self._cookie_for_id(intent_id))
+        else:
+            cookie = self._cookie_for_id(intent_id)
+
+        removed_switches: List[int] = []
+        for dpid in sorted(target_dpids):
+            dp = self.datapaths.get(dpid)
+            if dp is not None:
+                self.delete_flow_by_cookie(dp, cookie)
+                removed_switches.append(dpid)
+
+        self.verifier.remove_rules_by_intent(intent_id)
+        self.intent_parser.active_intents.pop(intent_id, None)
+        return {
+            "status": "REMOVED",
+            "intent_id": intent_id,
+            "removed_rules_count": len(matching_rules),
+            "removed_switches": removed_switches,
+        }
+
     def set_controller_mode(
         self,
         mode: Optional[str] = None,
@@ -1048,6 +1100,16 @@ class VeriHealRestController(ControllerBase):
         return Response(
             content_type="application/json",
             body=json.dumps(result, indent=2, default=str).encode("utf-8"),
+        )
+
+    @route("veriheal", "/veriheal/intent/{intent_id}", methods=["DELETE"])
+    def delete_intent(self, req: Any, intent_id: str, **kwargs: Any) -> Any:
+        result = self.controller.remove_intent(intent_id)
+        status = 200 if result.get("status") == "REMOVED" else 404
+        return Response(
+            status=status,
+            content_type="application/json",
+            body=json.dumps(result, indent=2).encode("utf-8"),
         )
 
     @route("veriheal", "/veriheal/mode", methods=["POST"])
