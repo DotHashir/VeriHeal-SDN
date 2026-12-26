@@ -458,10 +458,25 @@ class RuleVerifier:
         elif (
             candidate.priority > existing.priority
             and self._is_subset_match(existing.match, candidate.match)
-            and candidate.match == existing.match
+            and candidate.match != existing.match
         ):
-            # Exact match replacement with different action at higher priority shadows the existing rule
-            pass
+            # Reverse shadowing: a broader higher-priority candidate rule completely masks
+            # an existing more-specific lower-priority rule with different actions.
+            violations.append(
+                RuleViolation(
+                    invariant="RULE_SHADOWING",
+                    dpid=candidate.dpid,
+                    description=(
+                        f"Broader candidate rule on s{candidate.dpid} (priority={candidate.priority}, match={candidate.match}) "
+                        f"would reverse-shadow existing more-specific rule "
+                        f"(priority={existing.priority}, match={existing.match}, actions={exist_acts})."
+                    ),
+                    remediation_hint=(
+                        f"Lower candidate rule priority below {existing.priority} or narrow its match fields "
+                        f"so it does not mask the existing specific policy on s{candidate.dpid}."
+                    ),
+                )
+            )
 
     def _check_loops_and_blackholes(
         self,

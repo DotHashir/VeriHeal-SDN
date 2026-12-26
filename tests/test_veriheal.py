@@ -778,6 +778,69 @@ class TestVeriHealFeatures(unittest.TestCase):
             )
         )
 
+    def test_21_verifier_reverse_shadowing(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        verifier = RuleVerifier()
+
+        # Existing specific HTTP DROP rule at priority 150
+        verifier.commit_rules(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=150,
+                    match={
+                        "eth_type": 0x0800,
+                        "ipv4_src": "10.0.0.1",
+                        "ipv4_dst": "10.0.0.4",
+                        "ip_proto": 6,
+                        "tcp_dst": 80,
+                    },
+                    actions=[],
+                    rule_id="HTTP-DROP-150",
+                )
+            ]
+        )
+
+        # Broader higher-priority ALLOW rule at priority 200 would silently kill HTTP-DROP-150!
+        res_rev = verifier.verify_rule_set(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=200,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                    actions=[{"type": "OUTPUT", "port": 3}],
+                )
+            ],
+            engine.graph,
+            engine.hosts,
+            "ALLOW",
+        )
+        self.assertFalse(res_rev.passed)
+        self.assertTrue(any(v.invariant == "RULE_SHADOWING" for v in res_rev.violations))
+
+        # Exact-match higher-priority override remains allowed
+        res_exact = verifier.verify_rule_set(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=200,
+                    match={
+                        "eth_type": 0x0800,
+                        "ipv4_src": "10.0.0.1",
+                        "ipv4_dst": "10.0.0.4",
+                        "ip_proto": 6,
+                        "tcp_dst": 80,
+                    },
+                    actions=[{"type": "OUTPUT", "port": 3}],
+                )
+            ],
+            engine.graph,
+            engine.hosts,
+            "ALLOW",
+        )
+        self.assertFalse(any(v.invariant == "RULE_SHADOWING" for v in res_exact.violations))
+
 
 if __name__ == "__main__":
     unittest.main()
