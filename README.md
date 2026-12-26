@@ -11,7 +11,7 @@
 VeriHeal-SDN is an OpenFlow v1.3 SDN controller suite built on Ryu that addresses two core reliability gaps in programmable networks (detailed in [docs/Proposal.md](docs/Proposal.md)):
 
 1. **Verified Intent Translation (`veriheal/intent_parser.py` + `veriheal/verifier.py`)**
-   Translates natural-language operator policies across 5 categories (*ACL, QoS, Rate Limit, Path Preference, Isolation*) into OpenFlow v1.3 rules using a local LLM (Ollama `Llama-3.1-8B` / `Qwen2.5-Coder`, with a deterministic offline synthesizer fallback). Every candidate rule set is gated by a **Deterministic NetworkX Rule Verifier** checking 7 safety violation classes (schema errors, non-whitelisted actions, LLDP/ARP control-plane blocking, equal-priority conflicts, rule shadowing, forwarding loops, and blackholes) with localized diagnostic feedback for up to **3 repair retries**.
+   Translates natural-language operator policies across 5 categories (*ACL, QoS, Rate Limit via OpenFlow v1.3 `OFPMeterMod`, Path Preference/Avoidance, Isolation*) into OpenFlow v1.3 rules using a local LLM (Ollama `Llama-3.1-8B` / `Qwen2.5-Coder`, with a deterministic offline synthesizer fallback). Every candidate rule set is gated by a **Deterministic NetworkX Rule Verifier** checking 7 safety violation classes (schema/value errors, non-whitelisted actions, LLDP/ARP control-plane blocking, equal-priority conflicts, forward & reverse rule shadowing with IPv4 CIDR overlap, forwarding loops, and blackholes) with localized diagnostic feedback for up to **3 repair retries**.
 
 2. **Multi-Metric Brownout Self-Healing (`veriheal/self_healing.py`)**
    Polls per-link loss $L$, active probe RTT jitter $J$, and drop delta $D$ every $T = 250\text{ ms}$, computing composite health penalty and health-aware link cost:
@@ -47,7 +47,7 @@ VeriHeal-SDN/
 │   └── figures/                 # Generated SVG/PNG evaluation figures
 ├── lab_kit/                     # Hardware testbed setup & benchmark scripts (Jetson / Pi 5 / OVS)
 ├── docs/                        # Proposal, Milestone Report, Viva Guide, Lab Playbook & Slides
-├── tests/                       # Automated unit & integration test suite (16 tests)
+├── tests/                       # Automated unit & integration test suite (26 tests)
 ├── Dockerfile                   # Multi-arch (arm64/amd64) Ryu controller image
 ├── Makefile                     # Convenience targets (`make ui`, `make demo`, `make test`, `make eval`)
 ├── pyproject.toml               # Python package & test metadata
@@ -85,6 +85,8 @@ curl -X POST http://127.0.0.1:8080/veriheal/intent \
      -H "Content-Type: application/json" \
      -d '{"intent": "Prioritize VoIP traffic from h1 to h4"}'
 
+curl -X DELETE http://127.0.0.1:8080/veriheal/intent/INTENT-0001
+
 curl -X POST http://127.0.0.1:8080/veriheal/brownout \
      -H "Content-Type: application/json" \
      -d '{"u": 1, "v": 2, "loss_rate": 0.20, "jitter_ms": 12.0, "drop_delta": 35, "samples": 3}'
@@ -92,6 +94,7 @@ curl -X POST http://127.0.0.1:8080/veriheal/brownout \
 curl http://127.0.0.1:8080/veriheal/rca_reports
 curl http://127.0.0.1:8080/veriheal/status
 ```
+*(Optional: set `VERIHEAL_API_TOKEN=<secret>` to require `X-VeriHeal-Token` or `Authorization: Bearer` on mutating REST endpoints.)*
 
 ---
 
