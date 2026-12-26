@@ -1,0 +1,1744 @@
+{
+  "rca_reports": [
+    {
+      "report_id": "RCA-0001",
+      "timestamp": 1796733560.2366285,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.4912,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 0,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 11.6746,
+      "total_convergence_ms": 1097.286,
+      "affected_flows": [
+        {
+          "timestamp": 1796733559.8934193,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0103",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.489,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.8985558,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0107",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4227,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.903678,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0115",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5287,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.95562,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0408",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.6868,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.9607997,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0412",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.549,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.9660897,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0420",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.6908,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.9802256,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0713",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.761,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.9853513,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0717",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.6444,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733559.9907694,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0725",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.8437,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733560.0050166,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-1018",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.9082,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733560.010124,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-1022",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.7431,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733560.0453305,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-1030",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 1.1108,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733560.060834,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-1323",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 1.0965,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733560.1131852,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-1335",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 1.1835,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733560.1436586,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-1632",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 1.0164,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=0.0%, jitter=0.0 ms, drop_delta=0 pkts/250ms yielded composite health penalty H(l)=0.0000 > theta_high=0.05 for 0 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.5 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2.00 and verified loop-free reroutes for 15 flow(s)."
+    },
+    {
+      "report_id": "RCA-0002",
+      "timestamp": 1796733566.8217843,
+      "trigger_type": "HARD_LINK_FAILURE",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.3344,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 1,
+      "detection_time_ms": 5.0,
+      "verification_latency_ms": 1.0752,
+      "total_convergence_ms": 106.262,
+      "affected_flows": [
+        {
+          "timestamp": 1796733566.7704353,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1640",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5001,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733566.8122451,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1702",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5751,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Hard link down on s4<->s3. Proactively verified and rerouted 2 affected flow(s)."
+    },
+    {
+      "report_id": "RCA-0003",
+      "timestamp": 1796733571.6708634,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.456,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 0,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 2.4766,
+      "total_convergence_ms": 867.816,
+      "affected_flows": [
+        {
+          "timestamp": 1796733571.5553243,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0059",
+          "src_ip": "10.0.0.3",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4744,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733571.5605185,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0087",
+          "src_ip": "10.0.0.3",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4269,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733571.5651171,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0095",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": null,
+          "relaxed_waypoint": false,
+          "verified": false,
+          "verification_latency_ms": 0.5272,
+          "status": "UNREACHABLE"
+        },
+        {
+          "timestamp": 1796733571.5740876,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0364",
+          "src_ip": "10.0.0.3",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4909,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733571.5793326,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0392",
+          "src_ip": "10.0.0.3",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5572,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=0.0%, jitter=0.0 ms, drop_delta=0 pkts/250ms yielded composite health penalty H(l)=0.0000 > theta_high=0.05 for 0 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.5 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=1.00 and verified loop-free reroutes for 5 flow(s)."
+    },
+    {
+      "report_id": "RCA-0004",
+      "timestamp": 1796733583.0497105,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.2784,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 0,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.2881,
+      "total_convergence_ms": 880.593,
+      "affected_flows": [
+        {
+          "timestamp": 1796733582.9213715,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0059",
+          "src_ip": "10.0.0.3",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4223,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733582.9266486,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0087",
+          "src_ip": "10.0.0.3",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4187,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733582.9310281,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0095",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4471,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=0.0%, jitter=0.0 ms, drop_delta=0 pkts/250ms yielded composite health penalty H(l)=0.0000 > theta_high=0.05 for 0 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=1.00 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0005",
+      "timestamp": 1796733584.3171659,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.3232,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 0,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 2.2405,
+      "total_convergence_ms": 919.368,
+      "affected_flows": [
+        {
+          "timestamp": 1796733584.1518002,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0103",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4439,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733584.1568813,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0107",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.3714,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733584.1619308,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0115",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4581,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733584.1755748,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0408",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.5073,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733584.180466,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0412",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4598,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s3: loss=0.0%, jitter=0.0 ms, drop_delta=0 pkts/250ms yielded composite health penalty H(l)=0.0000 > theta_high=0.05 for 0 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2.00 and verified loop-free reroutes for 5 flow(s)."
+    },
+    {
+      "report_id": "RCA-0006",
+      "timestamp": 1796733763.9839175,
+      "trigger_type": "HARD_LINK_FAILURE",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.3456,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 1,
+      "detection_time_ms": 5.0,
+      "verification_latency_ms": 27.8032,
+      "total_convergence_ms": 269.265,
+      "affected_flows": [
+        {
+          "timestamp": 1796733763.7329874,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-0420",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4728,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.7461116,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-0713",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4622,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.7509525,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-0717",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4002,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.7559118,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-0725",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4974,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.7688885,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1018",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.5624,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.773721,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1022",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.4703,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.778794,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1030",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.6194,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.7922947,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1323",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.712,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8076375,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1327",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.621,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8130095,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1335",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.7544,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.826179,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1628",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.7851,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8311708,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1632",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.6532,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.837,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1640",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.88,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8435838,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1702",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.9245,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8556893,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1941",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.9943,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.864119,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1945",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.7753,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8700695,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-1953",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.0699,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.876932,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2015",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.082,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.889334,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2254",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.143,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.8945477,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2258",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.834,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9002082,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2266",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.1709,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.90713,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2328",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.2857,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9194193,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2567",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.291,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9281597,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2571",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 0.9743,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9341664,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2579",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.3838,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9412684,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2641",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.382,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9538107,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2880",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.4405,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.959377,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2884",
+          "src_ip": "10.0.0.2",
+          "dst_ip": "10.0.0.3",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.0927,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.965458,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2892",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.5167,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796733763.9727502,
+          "reason": "HARD_LINK_FAILURE",
+          "flow_id": "INTENT-2954",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": true,
+          "verified": true,
+          "verification_latency_ms": 1.5522,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Hard link down on s2<->s3. Proactively verified and rerouted 30 affected flow(s)."
+    }
+  ]
+}

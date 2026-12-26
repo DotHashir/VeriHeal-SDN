@@ -1,0 +1,539 @@
+"""
+Comprehensive Feature & Integration Test Suite for VeriHeal-SDN
+---------------------------------------------------------------
+Authentically tests every implemented module and feature required for Stage 2:
+  1. Intent Parser: All 5 functional categories (ACL, QoS, Rate Limit,
+     Path Preference / Waypoint / Avoidance, Isolation)
+  2. Ambiguous & Malformed Intent Rejection
+  3. Deterministic RuleVerifier: All 7 safety violation classes
+     (SCHEMA_ERROR, UNSAFE_ACTION, CONTROL_TRAFFIC_BLOCKED,
+      PRIORITY_CONFLICT, RULE_SHADOWING, FORWARDING_LOOP, BLACKHOLE)
+  4. Closed-Loop Verified Prompt Programming (3-Retry Repair Loop vs. B3 Ablation)
+  5. Multi-Metric Brownout Telemetry (Eq. 1), 3-Sample Degradation Hysteresis,
+     10-Sample Restoration Hysteresis, and Root-Cause Analysis (RCA) Reports
+  6. Baseline Algorithms: B1 (Static Dijkstra), B2 (tx_bytes Load Balancer
+     Gray-Failure Vulnerability), and B3 (Unverified LLM)
+  7. Hard Link Failure, Switch Removal & Waypoint Relaxation
+  8. End-to-End VeriHealController & REST API Endpoints
+  9. Mininet Topology Blueprint & tc-netem Command Synthesis
+ 10. 100-Intent Dataset & Experimental Hypotheses (H1-H5)
+"""
+
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from evaluation.demo_simulation import MockDatapath
+from evaluation.experiments import run_all_experiments
+from evaluation.intent_dataset import get_intent_benchmark_dataset
+from veriheal.controller import VERIHEAL_INSTANCE_NAME, VeriHealController, VeriHealRestController
+from veriheal.intent_parser import IntentParser
+from veriheal.self_healing import SelfHealingEngine
+from veriheal.topology import (
+    VeriHealDiamondTopo,
+    clear_brownout_netem,
+    inject_brownout_netem,
+    populate_healing_engine_from_blueprint,
+)
+from veriheal.verifier import CandidateFlowRule, RuleVerifier
+
+
+class _MockRestRequest:
+    def __init__(self, payload: dict | None = None) -> None:
+        self.body = json.dumps(payload or {}).encode("utf-8")
+
+
+class TestVeriHealFeatures(unittest.TestCase):
+    """Comprehensive feature-by-feature test suite for VeriHeal-SDN."""
+
+    def test_01_intent_acl_block_and_allow(self) -> None:
+        parser = IntentParser()
+        block_intent = parser.parse("Block HTTP traffic from h1 to h4")
+        self.assertEqual(block_intent.category, "ACL")
+        self.assertEqual(block_intent.action, "BLOCK")
+        self.assertEqual(block_intent.src_ip, "10.0.0.1")
+        self.assertEqual(block_intent.dst_ip, "10.0.0.4")
+        self.assertEqual(block_intent.ip_proto, 6)
+        self.assertEqual(block_intent.tp_dst, 80)
+        self.assertEqual(block_intent.priority, 200)
+        self.assertEqual(block_intent.to_openflow_spec(out_port=3)["actions"], [])
+
+        allow_intent = parser.parse("Allow ICMP between h1 and h3")
+        self.assertEqual(allow_intent.category, "ACL")
+        self.assertEqual(allow_intent.action, "ALLOW")
+        self.assertEqual(allow_intent.priority, 110)
+        self.assertEqual(allow_intent.ip_proto, 1)
+
+    def test_02_intent_qos_ratelimit_waypoint_isolation(self) -> None:
+        parser = IntentParser()
+
+        qos = parser.parse("Prioritize VoIP traffic from h2 to h4")
+        self.assertEqual(qos.category, "QOS")
+        self.assertEqual(qos.action, "PRIORITIZE")
+        self.assertEqual(qos.tp_dst, 5060)
+        qos_spec = qos.to_openflow_spec(out_port=2)
+        self.assertIn({"type": "SET_QUEUE", "queue_id": 1}, qos_spec["actions"])
+
+        rl = parser.parse("Rate limit iperf traffic from h1 to h4 to 10 Mbps")
+        self.assertEqual(rl.category, "RATE_LIMIT")
+        self.assertEqual(rl.action, "RATE_LIMIT")
+        self.assertEqual(rl.rate_kbps, 10000)
+        rl_spec = rl.to_openflow_spec(out_port=3)
+        self.assertIn({"type": "METER", "rate_kbps": 10000}, rl_spec["actions"])
+
+        wp = parser.parse("Route traffic from 10.0.0.1 to 10.0.0.4 avoid s2")
+        self.assertEqual(wp.category, "PATH_PREFERENCE")
+        self.assertEqual(wp.action, "WAYPOINT")
+        self.assertEqual(wp.avoid_dpid, 2)
+        self.assertEqual(wp.waypoint_dpid, 3)
+
+        iso = parser.parse("Isolate host h2 from h3")
+        self.assertEqual(iso.category, "ISOLATION")
+        self.assertEqual(iso.action, "ISOLATE")
+        self.assertEqual(iso.priority, 210)
+
+    def test_03_ambiguous_and_malformed_intent_rejection(self) -> None:
+        parser = IntentParser()
+        with self.assertRaises(ValueError):
+            parser.parse("Make the network faster for everyone")
+        with self.assertRaises(ValueError):
+            parser.parse("Block HTTP traffic from h99 to h100")
+        with self.assertRaises(ValueError):
+            parser.parse("")
+
+    def test_04_verifier_schema_and_unsafe_action(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        verifier = RuleVerifier()
+
+        bad_schema = [
+            CandidateFlowRule(
+                dpid=99,
+                priority=0,
+                match={"hallucinated_field": 123},
+                actions=[{"type": "EXEC_SHELL"}],
+            )
+        ]
+        res = verifier.verify_rule_set(bad_schema, engine.graph, engine.hosts)
+        self.assertFalse(res.passed)
+        invariants = {v.invariant for v in res.violations}
+        self.assertIn("SCHEMA_ERROR", invariants)
+        self.assertIn("UNSAFE_ACTION", invariants)
+
+    def test_05_verifier_control_plane_protection(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        verifier = RuleVerifier()
+
+        for eth_type in (0x88CC, 0x0806):
+            res = verifier.verify_rule_set(
+                [CandidateFlowRule(dpid=1, priority=200, match={"eth_type": eth_type}, actions=[])],
+                engine.graph,
+                engine.hosts,
+                "BLOCK",
+            )
+            self.assertFalse(res.passed)
+            self.assertTrue(any(v.invariant == "CONTROL_TRAFFIC_BLOCKED" for v in res.violations))
+
+    def test_06_verifier_conflict_and_shadowing(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        verifier = RuleVerifier()
+
+        # Install a broad IPv4 rule at priority 180 on switch s1
+        verifier.commit_rules(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=180,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                    actions=[{"type": "OUTPUT", "port": 3}],
+                    rule_id="BROAD-180",
+                )
+            ]
+        )
+
+        # Equal-priority conflict at priority 180 (DROP vs OUTPUT:3)
+        res_conflict = verifier.verify_rule_set(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=180,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                    actions=[],
+                )
+            ],
+            engine.graph,
+            engine.hosts,
+            "BLOCK",
+        )
+        self.assertFalse(res_conflict.passed)
+        self.assertTrue(any(v.invariant == "PRIORITY_CONFLICT" for v in res_conflict.violations))
+
+        # Rule shadowing: more specific TCP port 80 DROP rule at lower priority 120 is masked by BROAD-180!
+        res_shadow = verifier.verify_rule_set(
+            [
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=120,
+                    match={
+                        "eth_type": 0x0800,
+                        "ipv4_src": "10.0.0.1",
+                        "ipv4_dst": "10.0.0.4",
+                        "ip_proto": 6,
+                        "tcp_dst": 80,
+                    },
+                    actions=[],
+                )
+            ],
+            engine.graph,
+            engine.hosts,
+            "BLOCK",
+        )
+        self.assertFalse(res_shadow.passed)
+        self.assertTrue(any(v.invariant == "RULE_SHADOWING" for v in res_shadow.violations))
+
+    def test_07_verifier_forwarding_loop_and_blackhole(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        verifier = RuleVerifier()
+
+        # Forwarding loop s1 -> s2 -> s1
+        loop_rules = [
+            CandidateFlowRule(
+                dpid=1,
+                priority=120,
+                match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                actions=[{"type": "OUTPUT", "port": 3}],
+            ),
+            CandidateFlowRule(
+                dpid=2,
+                priority=120,
+                match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                actions=[{"type": "OUTPUT", "port": 1}],
+            ),
+        ]
+        res_loop = verifier.verify_rule_set(loop_rules, engine.graph, engine.hosts, "WAYPOINT")
+        self.assertFalse(res_loop.passed)
+        self.assertTrue(any(v.invariant == "FORWARDING_LOOP" for v in res_loop.violations))
+
+        # Blackhole to non-existent port 99
+        bh_rules = [
+            CandidateFlowRule(
+                dpid=1,
+                priority=120,
+                match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                actions=[{"type": "OUTPUT", "port": 99}],
+            )
+        ]
+        res_bh = verifier.verify_rule_set(bh_rules, engine.graph, engine.hosts, "ALLOW")
+        self.assertFalse(res_bh.passed)
+        self.assertTrue(any(v.invariant == "BLACKHOLE" for v in res_bh.violations))
+
+    def test_08_closed_loop_repair_vs_b3_ablation(self) -> None:
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        parser = IntentParser()
+
+        # Setup conflict on s1 at priority 110
+        seed = CandidateFlowRule(
+            dpid=1,
+            priority=110,
+            match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+            actions=[{"type": "OUTPUT", "port": 3}],
+            rule_id="SEED-110",
+        )
+        ver_p = RuleVerifier()
+        ver_p.commit_rules([seed])
+        out_p = parser.translate_and_verify(
+            "Block HTTP from h1 to h4 with priority 110 conflict-test",
+            ver_p,
+            engine,
+            max_retries=3,
+            use_verifier=True,
+        )
+        self.assertEqual(out_p["status"], "INSTALLED_VERIFIED")
+        self.assertGreaterEqual(out_p["retries_used"], 1)
+        self.assertFalse(out_p["unsafe_installed"])
+
+        # B3 (no verifier) blindly installs the conflicting priority-110 rule on attempt 0
+        ver_b3 = RuleVerifier()
+        ver_b3.commit_rules([seed])
+        out_b3 = parser.translate_and_verify(
+            "Block HTTP from h1 to h4 with priority 110 conflict-test",
+            ver_b3,
+            engine,
+            max_retries=0,
+            use_verifier=False,
+        )
+        self.assertEqual(out_b3["status"], "INSTALLED_UNVERIFIED")
+        self.assertTrue(out_b3["unsafe_installed"])
+
+    def test_09_brownout_hysteresis_and_rca_report(self) -> None:
+        verifier = RuleVerifier()
+        engine = SelfHealingEngine(verifier=verifier, mode="P")
+        populate_healing_engine_from_blueprint(engine)
+        flow = engine.register_flow("FLOW-1", "10.0.0.1", "10.0.0.4")
+        assert flow is not None
+        self.assertEqual(flow.current_path, [1, 2, 4])
+
+        # Samples 1 & 2: below 3-sample hysteresis count -> no reroute
+        for _ in range(2):
+            ev = engine.ingest_link_telemetry(1, 2, loss_rate=0.20, jitter_ms=10.0, drop_delta=30)
+            self.assertEqual(len(ev), 0)
+            self.assertEqual(flow.current_path, [1, 2, 4])
+
+        # Sample 3: triggers DEGRADED state, reroutes away from (1, 2), emits RCA report
+        ev3 = engine.ingest_link_telemetry(1, 2, loss_rate=0.20, jitter_ms=10.0, drop_delta=30)
+        self.assertEqual(len(ev3), 1)
+        self.assertEqual(ev3[0]["status"], "HEALED")
+        self.assertNotEqual(flow.current_path[:2], [1, 2])
+        self.assertEqual(len(engine.rca_reports), 1)
+        self.assertEqual(engine.rca_reports[0].trigger_type, "BROWNOUT_DEGRADATION")
+
+        # 9 healthy samples: stays DEGRADED due to 10-sample restoration hysteresis
+        for _ in range(9):
+            engine.ingest_link_telemetry(1, 2, loss_rate=0.0, jitter_ms=1.0, drop_delta=0)
+        self.assertEqual(engine.link_health[(1, 2)].state, "DEGRADED")
+
+        # 10th healthy sample: restores link to HEALTHY and returns to [1, 2, 4]
+        ev_rest = engine.ingest_link_telemetry(1, 2, loss_rate=0.0, jitter_ms=1.0, drop_delta=0)
+        self.assertEqual(engine.link_health[(1, 2)].state, "HEALTHY")
+        self.assertEqual(len(ev_rest), 1)
+        self.assertEqual(flow.current_path, [1, 2, 4])
+
+    def test_10_baselines_b1_and_b2_gray_failure_behavior(self) -> None:
+        for baseline_mode in ("B1", "B2"):
+            eng = SelfHealingEngine(mode=baseline_mode)
+            populate_healing_engine_from_blueprint(eng)
+            flow = eng.register_flow("FLOW-BASE", "10.0.0.1", "10.0.0.4")
+            assert flow is not None
+            # Feed 5 severe brownout samples with TCP-backed-off low tx_bytes_mbps=18.0
+            for _ in range(5):
+                ev = eng.ingest_link_telemetry(
+                    1, 2, loss_rate=0.25, jitter_ms=15.0, drop_delta=50, tx_bytes_mbps=18.0
+                )
+                self.assertEqual(len(ev), 0)
+            # Both B1 and B2 remain stuck on the lossy primary link (1, 2)!
+            self.assertEqual(flow.current_path, [1, 2, 4])
+
+    def test_11_hard_failure_and_waypoint_relaxation(self) -> None:
+        engine = SelfHealingEngine(mode="P")
+        populate_healing_engine_from_blueprint(engine)
+        flow = engine.register_flow("FLOW-WP", "10.0.0.1", "10.0.0.4", waypoint_dpid=2)
+        assert flow is not None
+        self.assertEqual(flow.current_path, [1, 2, 4])
+
+        # Completely fail switch s2 -> engine gracefully relaxes waypoint to s3 to preserve connectivity
+        events = engine.remove_switch(2)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["status"], "HEALED")
+        self.assertTrue(events[0]["relaxed_waypoint"])
+        self.assertEqual(flow.current_path, [1, 3, 4])
+
+    def test_12_controller_and_rest_api_end_to_end(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        for dpid in (1, 2, 3, 4):
+            ctrl.datapaths[dpid] = MockDatapath(dpid)
+
+        rest = VeriHealRestController(
+            req=None, link=None, data={VERIHEAL_INSTANCE_NAME: ctrl}
+        )
+
+        # POST /veriheal/intent
+        resp_intent = rest.post_intent(
+            _MockRestRequest({"intent": "Prioritize VoIP traffic from h1 to h4"})
+        )
+        intent_data = json.loads(resp_intent.body.decode("utf-8"))
+        self.assertTrue(intent_data["verification_passed"])
+        self.assertEqual(intent_data["installed_switches"], [1, 2, 4])
+
+        # POST /veriheal/brownout
+        resp_bo = rest.post_brownout(
+            _MockRestRequest(
+                {"u": 1, "v": 2, "loss_rate": 0.20, "jitter_ms": 12.0, "drop_delta": 35, "samples": 3}
+            )
+        )
+        bo_data = json.loads(resp_bo.body.decode("utf-8"))
+        self.assertEqual(len(bo_data["healing_events"]), 1)
+        self.assertEqual(bo_data["healing_events"][0]["status"], "HEALED")
+        self.assertGreaterEqual(len(bo_data["rca_reports"]), 1)
+
+        # GET /veriheal/status
+        resp_status = rest.get_status(_MockRestRequest())
+        status_data = json.loads(resp_status.body.decode("utf-8"))
+        self.assertEqual(sorted(status_data["switches"]), [1, 2, 3, 4])
+        self.assertGreaterEqual(status_data["rca_reports_count"], 1)
+
+    def test_13_topology_and_netem_commands(self) -> None:
+        cmd_add = inject_brownout_netem(
+            None, sw_a="s1", sw_b="s2", intf_a="s1-eth3", loss_pct=20.0, jitter_ms=15.0
+        )
+        self.assertIn("tc qdisc replace dev s1-eth3 root netem", cmd_add)
+        self.assertIn("loss 20.0%", cmd_add)
+        cmd_del = clear_brownout_netem(None, sw_a="s1", intf_a="s1-eth3")
+        self.assertEqual(cmd_del, "tc qdisc del dev s1-eth3 root netem")
+        topo = VeriHealDiamondTopo()
+        self.assertIsNotNone(topo)
+
+    def test_14_dataset_and_all_five_hypotheses(self) -> None:
+        dataset = get_intent_benchmark_dataset()
+        self.assertEqual(len(dataset), 100)
+        results = run_all_experiments(num_trials=10)
+        for h_key, passed in results["hypotheses_summary"].items():
+            self.assertTrue(passed, f"Hypothesis {h_key} failed!")
+
+    def test_15_hardware_probe_jitter_neighbor_loss_and_mode_api(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        for dpid in (1, 2, 3, 4):
+            ctrl.datapaths[dpid] = MockDatapath(dpid)
+
+        # 1. Test active 0x88B5 Ethernet probe jitter tracking
+        import struct
+        from veriheal.controller import ETH_TYPE_VERIHEAL_PROBE, PROBE_MAGIC, PROBE_PAYLOAD_STRUCT
+
+        eth_hdr = b"\x02\x00\x00\x00\x00\xfe\x02\x00\x00\x00\x00\x01" + struct.pack(
+            "!H", ETH_TYPE_VERIHEAL_PROBE
+        )
+        p1 = eth_hdr + PROBE_PAYLOAD_STRUCT.pack(PROBE_MAGIC, 1, 100.000, 3)
+        p2 = eth_hdr + PROBE_PAYLOAD_STRUCT.pack(PROBE_MAGIC, 1, 100.250, 3)
+        ctrl.process_probe_packet(dst_dpid=2, raw_data=p1, recv_perf_ts=100.002)  # 2 ms OWD
+        res = ctrl.process_probe_packet(dst_dpid=2, raw_data=p2, recv_perf_ts=100.267)  # 17 ms OWD (+15 ms spike)
+        self.assertIsNotNone(res)
+        assert res is not None
+        self.assertGreater(res[2], 4.0)  # EWMA jitter recorded > 4 ms
+
+        # 2. Test cross-switch (tx_u - rx_v) packet loss calculation for Linux tc-netem
+        class _Stat:
+            def __init__(self, port_no: int, tx_p: int, rx_p: int, tx_b: int = 100000) -> None:
+                self.port_no = port_no
+                self.tx_packets = tx_p
+                self.rx_packets = rx_p
+                self.tx_bytes = tx_b
+                self.rx_bytes = tx_b
+                self.tx_dropped = 0
+                self.rx_dropped = 0
+                self.rx_errors = 0
+                self.tx_errors = 0
+
+        class _Ev:
+            def __init__(self, dp: object, body: list) -> None:
+                self.msg = type("M", (), {"datapath": dp, "body": body})()
+
+        # Baseline counter snapshot (t=0) for s2(port 1) and s1(port 3)
+        ctrl._port_stats_reply_handler(_Ev(ctrl.datapaths[2], [_Stat(1, 100, 100)]))
+        ctrl._port_stats_reply_handler(_Ev(ctrl.datapaths[1], [_Stat(3, 100, 100)]))
+
+        # Next 250ms window: s1 sent +100 pkts on port 3, but s2 only received +80 pkts on port 1 (20% tc-netem loss, 0 OVS drops!)
+        ctrl._port_stats_reply_handler(_Ev(ctrl.datapaths[2], [_Stat(1, 100, 180)]))
+        ctrl._port_stats_reply_handler(_Ev(ctrl.datapaths[1], [_Stat(3, 200, 100)]))
+        lh = ctrl.healing_engine.link_health[(1, 2)]
+        self.assertAlmostEqual(lh.loss_rate, 0.20, places=2)
+        self.assertGreater(lh.jitter_ms, 4.0)
+
+        # 3. Test POST /veriheal/mode dynamic switching & hex-string LLM match normalization
+        rest = VeriHealRestController(req=None, link=None, data={VERIHEAL_INSTANCE_NAME: ctrl})
+        mode_resp = json.loads(
+            rest.post_mode(
+                _MockRestRequest({"mode": "B2", "llm_model": "qwen2.5-coder:7b", "reset_state": True})
+            ).body.decode("utf-8")
+        )
+        self.assertEqual(mode_resp["mode"], "B2")
+        self.assertEqual(mode_resp["llm_model"], "qwen2.5-coder:7b")
+        self.assertEqual(ctrl.healing_engine.link_health[(1, 2)].loss_rate, 0.0)
+
+        norm = IntentParser._normalize_llm_match({"eth_type": "0x0800", "ip_proto": "6", "tcp_dst": "80"})
+        self.assertEqual(norm, {"eth_type": 0x0800, "ip_proto": 6, "tcp_dst": 80})
+
+    def test_16_live_ollama_isolation_json_retry_and_coercion(self) -> None:
+        from veriheal.intent_parser import SYSTEM_PROMPT_TEMPLATE
+
+        # System prompt must document DROP action and edge-switch isolation placement
+        self.assertIn('{"type": "DROP"}', SYSTEM_PROMPT_TEMPLATE)
+        self.assertIn("BLOCK/ISOLATE", SYSTEM_PROMPT_TEMPLATE)
+
+        engine = SelfHealingEngine()
+        populate_healing_engine_from_blueprint(engine)
+        parser = IntentParser()
+        verifier = RuleVerifier()
+
+        # 1. Truncated JSON (LLM_JSON_PARSE_ERROR) on attempt 0 must retry instead of aborting
+        seen_calls: list[dict] = []
+
+        def fake_query_json_parse_retry(
+            intent_text: str,
+            topology_context: dict,
+            error_feedback: str | None = None,
+            attempt: int = 0,
+            previous_output: str | None = None,
+        ) -> dict:
+            seen_calls.append(
+                {
+                    "attempt": attempt,
+                    "error_feedback": error_feedback,
+                    "previous_output": previous_output,
+                }
+            )
+            parser.llm_client.last_backend_used = "ollama-live"
+            if attempt == 0:
+                parser.llm_client.last_raw_response = '{"category":"ISOLATION","candidate_rules":[{"dpid":1'
+                return {"error": "LLM_JSON_PARSE_ERROR", "candidate_rules": []}
+            return {
+                "category": "ISOLATION",
+                "action": "ISOLATE",
+                "priority": 200,
+                "candidate_rules": [
+                    {
+                        "dpid": "s1",
+                        "priority": 200,
+                        "match": {"eth_type": "0x0800", "ipv4_src": "10.0.0.2", "ipv4_dst": "10.0.0.3"},
+                        "actions": {"type": "DROP"},
+                    },
+                    {
+                        "dpid": "s4",
+                        "priority": 200,
+                        "match": {"eth_type": 2048, "ipv4_src": "10.0.0.3", "ipv4_dst": "10.0.0.2"},
+                        "actions": [],
+                    },
+                ],
+            }
+
+        parser.llm_client.query_json = fake_query_json_parse_retry  # type: ignore[method-assign]
+        out = parser.translate_and_verify(
+            "Isolate host h2 from h3",
+            verifier=verifier,
+            healing_engine=engine,
+            max_retries=3,
+            use_verifier=True,
+        )
+        self.assertEqual(out["status"], "INSTALLED_VERIFIED")
+        self.assertTrue(out["verification_passed"])
+        self.assertEqual(out["retries_used"], 1)
+        self.assertEqual(len(seen_calls), 2)
+        self.assertIn("LLM_JSON_PARSE_ERROR", seen_calls[1]["error_feedback"])
+        self.assertIsNotNone(seen_calls[1]["previous_output"])
+
+        # 2. Explicit MALFORMED_INTENT must still reject immediately at attempt 0
+        def fake_query_malformed(*args, **kwargs) -> dict:
+            parser.llm_client.last_backend_used = "ollama-live"
+            return {"error": "MALFORMED_INTENT", "candidate_rules": []}
+
+        parser.llm_client.query_json = fake_query_malformed  # type: ignore[method-assign]
+        out_bad = parser.translate_and_verify(
+            "Bake a cake",
+            verifier=RuleVerifier(),
+            healing_engine=engine,
+            max_retries=3,
+            use_verifier=True,
+        )
+        self.assertEqual(out_bad["status"], "REJECTED")
+        self.assertEqual(out_bad["retries_used"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

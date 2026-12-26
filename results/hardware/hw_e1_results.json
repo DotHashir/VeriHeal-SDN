@@ -1,0 +1,73 @@
+{
+  "experiment": "E1_Hardware_Intent_Translation_and_Verification",
+  "timestamp": "2026-12-16T17:01:22+0500",
+  "controller_url": "http://192.168.55.1:8080",
+  "dataset_size": 100,
+  "trials_requested": 5,
+  "models": {
+    "llama3.1:8b": {
+      "B3_unverified": {
+        "completed_trials": 5,
+        "llm_backends_observed": [
+          "offline-emulator"
+        ],
+        "accuracy_pct": {
+          "mean": 82.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "unsafe_installed_pct": {
+          "mean": 90.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "verifier_tpr_pct": {
+          "mean": 10.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "false_rejection_fpr_pct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "translation_latency_ms": {
+          "mean": 0.6171,
+          "ci95": 0.0229,
+          "std": 0.0262
+        }
+      },
+      "P_veriheal": {
+        "completed_trials": 5,
+        "llm_backends_observed": [
+          "offline-emulator"
+        ],
+        "accuracy_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "unsafe_installed_pct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "verifier_tpr_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "false_rejection_fpr_pct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "std": 0.0
+        },
+        "translation_latency_ms": {
+          "mean": 0.7534,
+          "ci95": 0.0191,
+          "std": 0.0218
+        }
+      }
+    }
+  }
+}

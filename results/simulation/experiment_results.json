@@ -1,0 +1,333 @@
+{
+  "metadata": {
+    "project": "VeriHeal-SDN",
+    "trials_per_config": 30,
+    "alpha": 0.05,
+    "total_runtime_s": 1.061,
+    "peak_verifier_heap_kb": 752.11,
+    "max_rss_mb": 32.11
+  },
+  "E1_intent_translation": {
+    "llama3.1:8b": {
+      "total_intents": 100,
+      "valid_and_repairable_intents": 50,
+      "P_VeriHeal": {
+        "intent_accuracy_pct": 100.0,
+        "unsafe_rules_installed_count": 0,
+        "unsafe_rule_rate_pct": 0.0,
+        "verifier_interception_tpr_pct": 100.0,
+        "false_rejection_fpr_pct": 0.0,
+        "mean_translation_latency_ms": 0.0807,
+        "mean_retries_on_repairable": 1.0
+      },
+      "B3_LLM_No_Verifier": {
+        "intent_accuracy_pct": 80.0,
+        "unsafe_rules_installed_count": 19,
+        "unsafe_rule_rate_pct": 95.0
+      },
+      "accuracy_gain_pp": 20.0,
+      "H1_passed": true,
+      "H2_passed": true
+    },
+    "qwen2.5-coder:7b": {
+      "total_intents": 100,
+      "valid_and_repairable_intents": 50,
+      "P_VeriHeal": {
+        "intent_accuracy_pct": 100.0,
+        "unsafe_rules_installed_count": 0,
+        "unsafe_rule_rate_pct": 0.0,
+        "verifier_interception_tpr_pct": 100.0,
+        "false_rejection_fpr_pct": 0.0,
+        "mean_translation_latency_ms": 0.0608,
+        "mean_retries_on_repairable": 1.0
+      },
+      "B3_LLM_No_Verifier": {
+        "intent_accuracy_pct": 80.0,
+        "unsafe_rules_installed_count": 19,
+        "unsafe_rule_rate_pct": 95.0
+      },
+      "accuracy_gain_pp": 20.0,
+      "H1_passed": true,
+      "H2_passed": true
+    }
+  },
+  "E2_brownout_healing": {
+    "loss_5pct": {
+      "B1": {
+        "pdr_mean_pct": 96.66,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 86.0,
+        "goodput_ci95": 0.02,
+        "jitter_mean_ms": 3.27,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "B2": {
+        "pdr_mean_pct": 96.66,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 86.0,
+        "goodput_ci95": 0.02,
+        "jitter_mean_ms": 3.26,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "P": {
+        "pdr_mean_pct": 99.85,
+        "pdr_ci95": 0.22,
+        "goodput_mean_mbps": 91.68,
+        "goodput_ci95": 0.4,
+        "jitter_mean_ms": 1.87,
+        "jitter_ci95": 0.1,
+        "convergence_mean_ms": 756.13,
+        "convergence_ci95_ms": 0.46,
+        "mean_reroutes_per_fault": 0.97
+      },
+      "welch_t_test_P_vs_B2_pdr": {
+        "t_stat": 28.9878,
+        "df": 29.16,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      },
+      "welch_t_test_P_vs_B1_pdr": {
+        "t_stat": 28.9665,
+        "df": 29.13,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      }
+    },
+    "loss_10pct": {
+      "B1": {
+        "pdr_mean_pct": 93.33,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 80.33,
+        "goodput_ci95": 0.02,
+        "jitter_mean_ms": 4.6,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "B2": {
+        "pdr_mean_pct": 93.33,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 80.33,
+        "goodput_ci95": 0.02,
+        "jitter_mean_ms": 4.6,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "P": {
+        "pdr_mean_pct": 99.92,
+        "pdr_ci95": 0.0,
+        "goodput_mean_mbps": 91.81,
+        "goodput_ci95": 0.0,
+        "jitter_mean_ms": 1.84,
+        "jitter_ci95": 0.0,
+        "convergence_mean_ms": 756.7,
+        "convergence_ci95_ms": 0.52,
+        "mean_reroutes_per_fault": 1.0
+      },
+      "welch_t_test_P_vs_B2_pdr": {
+        "t_stat": 1567.0596,
+        "df": 29.76,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      },
+      "welch_t_test_P_vs_B1_pdr": {
+        "t_stat": 1089.9766,
+        "df": 29.36,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      }
+    },
+    "loss_20pct": {
+      "B1": {
+        "pdr_mean_pct": 86.66,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 69.89,
+        "goodput_ci95": 0.02,
+        "jitter_mean_ms": 7.27,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "B2": {
+        "pdr_mean_pct": 86.67,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 69.91,
+        "goodput_ci95": 0.01,
+        "jitter_mean_ms": 7.27,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "P": {
+        "pdr_mean_pct": 99.83,
+        "pdr_ci95": 0.0,
+        "goodput_mean_mbps": 91.68,
+        "goodput_ci95": 0.0,
+        "jitter_mean_ms": 1.87,
+        "jitter_ci95": 0.0,
+        "convergence_mean_ms": 756.5,
+        "convergence_ci95_ms": 0.6,
+        "mean_reroutes_per_fault": 1.0
+      },
+      "welch_t_test_P_vs_B2_pdr": {
+        "t_stat": 2477.5506,
+        "df": 29.58,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      },
+      "welch_t_test_P_vs_B1_pdr": {
+        "t_stat": 2095.8706,
+        "df": 29.41,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      }
+    },
+    "loss_30pct": {
+      "B1": {
+        "pdr_mean_pct": 80.01,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 60.71,
+        "goodput_ci95": 0.01,
+        "jitter_mean_ms": 10.6,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "B2": {
+        "pdr_mean_pct": 80.0,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 60.7,
+        "goodput_ci95": 0.01,
+        "jitter_mean_ms": 10.6,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "P": {
+        "pdr_mean_pct": 99.75,
+        "pdr_ci95": 0.0,
+        "goodput_mean_mbps": 91.56,
+        "goodput_ci95": 0.0,
+        "jitter_mean_ms": 1.91,
+        "jitter_ci95": 0.0,
+        "convergence_mean_ms": 756.37,
+        "convergence_ci95_ms": 0.55,
+        "mean_reroutes_per_fault": 1.0
+      },
+      "welch_t_test_P_vs_B2_pdr": {
+        "t_stat": 4103.1165,
+        "df": 29.6,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      },
+      "welch_t_test_P_vs_B1_pdr": {
+        "t_stat": 3646.7838,
+        "df": 29.47,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      }
+    },
+    "jitter_only_15ms": {
+      "B1": {
+        "pdr_mean_pct": 99.87,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 91.74,
+        "goodput_ci95": 0.01,
+        "jitter_mean_ms": 10.6,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "B2": {
+        "pdr_mean_pct": 99.87,
+        "pdr_ci95": 0.01,
+        "goodput_mean_mbps": 91.74,
+        "goodput_ci95": 0.01,
+        "jitter_mean_ms": 10.6,
+        "jitter_ci95": 0.01,
+        "convergence_mean_ms": "INF (Never Rerouted)",
+        "convergence_ci95_ms": null,
+        "mean_reroutes_per_fault": 0.0
+      },
+      "P": {
+        "pdr_mean_pct": 100.0,
+        "pdr_ci95": 0.0,
+        "goodput_mean_mbps": 91.95,
+        "goodput_ci95": 0.0,
+        "jitter_mean_ms": 1.91,
+        "jitter_ci95": 0.0,
+        "convergence_mean_ms": 756.44,
+        "convergence_ci95_ms": 0.51,
+        "mean_reroutes_per_fault": 1.0
+      },
+      "welch_t_test_P_vs_B2_pdr": {
+        "t_stat": 42.9806,
+        "df": 29.8,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      },
+      "welch_t_test_P_vs_B1_pdr": {
+        "t_stat": 38.2967,
+        "df": 29.64,
+        "p_value_approx": 0.0,
+        "significant_at_005": true
+      }
+    },
+    "H4_passed": true,
+    "H5_passed": true
+  },
+  "E3_verifier_overhead": {
+    "100_rules": {
+      "installed_rules": 100,
+      "mean_latency_ms": 0.0809,
+      "std_ms": 0.0029,
+      "ci95_ms": 0.0011
+    },
+    "250_rules": {
+      "installed_rules": 250,
+      "mean_latency_ms": 0.1703,
+      "std_ms": 0.01,
+      "ci95_ms": 0.0037
+    },
+    "500_rules": {
+      "installed_rules": 500,
+      "mean_latency_ms": 0.305,
+      "std_ms": 0.0163,
+      "ci95_ms": 0.0061
+    },
+    "750_rules": {
+      "installed_rules": 750,
+      "mean_latency_ms": 0.4824,
+      "std_ms": 0.0616,
+      "ci95_ms": 0.023
+    },
+    "1000_rules": {
+      "installed_rules": 1000,
+      "mean_latency_ms": 0.6191,
+      "std_ms": 0.0775,
+      "ci95_ms": 0.0289
+    },
+    "H3_passed": true
+  },
+  "hypotheses_summary": {
+    "H1_intent_accuracy_ge_90pct_and_20pp_above_B3": true,
+    "H2_100pct_unsafe_intercepted_fpr_le_5pct": true,
+    "H3_verification_le_100ms_at_500_rules": true,
+    "H4_convergence_le_1000ms_at_10pct_loss": true,
+    "H5_pdr_ge_98pct_at_20pct_loss_single_reroute": true
+  }
+}

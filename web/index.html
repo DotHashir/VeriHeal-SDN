@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriHeal-SDN — Controller Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="11" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2" y="11" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="11" y="11" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 4.5H11M7 13.5H11M4.5 7V11M13.5 7V11" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">VeriHeal-SDN</span>
+          <span class="brand-sub">OpenFlow 1.3 controller</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Console</div>
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-view="fabric" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M10.2 6.8 6.8 10.2M13.8 6.8l3.4 3.4M6.8 13.8l3.4 3.4M17.2 13.8l-3.4 3.4"/></svg>
+            </span>
+            <span class="nav-text">Fabric &amp; self-healing</span>
+            <kbd class="keycap">1</kbd>
+          </button>
+          <button class="nav-item" data-view="intents" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="nav-text">Verified intents</span>
+            <kbd class="keycap">2</kbd>
+          </button>
+          <button class="nav-item" data-view="rca" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            </span>
+            <span class="nav-text">RCA reports</span>
+            <span class="nav-count" id="nav-rca-count">0</span>
+          </button>
+          <button class="nav-item" data-view="benchmarks" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>
+            </span>
+            <span class="nav-text">Benchmarks E1–E3</span>
+            <kbd class="keycap">4</kbd>
+          </button>
+        </nav>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Routing mode</div>
+        <div class="mode-switcher" role="radiogroup" aria-label="Controller routing mode">
+          <button class="mode-btn is-active" data-mode="P" type="button" title="Health-weighted Dijkstra with 3-sample hysteresis and RuleVerifier">
+            <span class="mode-code">P</span>
+            <span class="mode-name">VeriHeal</span>
+          </button>
+          <button class="mode-btn" data-mode="B1" type="button" title="Static Dijkstra: reacts only to hard link down">
+            <span class="mode-code">B1</span>
+            <span class="mode-name">Static</span>
+          </button>
+          <button class="mode-btn" data-mode="B2" type="button" title="tx_bytes balancer: misled by TCP backoff during brownouts">
+            <span class="mode-code">B2</span>
+            <span class="mode-name">tx_bytes</span>
+          </button>
+        </div>
+        <p class="sidebar-hint" id="mode-description">Health-weighted Dijkstra c(l) = c₀ + γ·H(l) with 3-sample hysteresis and deterministic verification.</p>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Controller target</div>
+        <div class="target-box">
+          <div class="target-row">
+            <span class="status-dot is-healthy" id="conn-dot"></span>
+            <span class="target-label" id="conn-label">Built-in simulator</span>
+          </div>
+          <div class="target-controls">
+            <input type="text" id="remote-url-input" class="input-sm mono" value="http://127.0.0.1:8080" aria-label="Remote Ryu controller URL">
+            <div class="target-actions">
+              <button class="btn btn-secondary btn-xs" id="btn-connect-remote" type="button">Connect Ryu</button>
+              <button class="btn btn-ghost btn-xs" id="btn-use-sim" type="button">Simulator</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="telemetry-signature">
+          <span class="status-dot is-healthy" id="heartbeat-dot"></span>
+          <span class="mono">T = 250 ms</span>
+          <span class="sep">·</span>
+          <span class="mono" id="sidebar-llm-status">Offline synth</span>
+        </div>
+        <div class="sidebar-meta">BESE-16A · EE-353 Networks</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Fabric &amp; self-healing</h1>
+          <span class="topbar-meta mono" id="topbar-subtitle">4 switches · 4 hosts · Eq. (1) θ_high=0.05 / θ_low=0.02</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btn-reset-fabric" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset fabric</span>
+          </button>
+          <button class="btn btn-primary" id="btn-quick-demo" type="button">
+            <span>Run brownout demo</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="toast-bar" class="toast-bar" role="status" aria-live="polite" hidden></div>
+
+      <!-- VIEW 1: FABRIC & SELF-HEALING -->
+      <section class="view is-active" id="view-fabric">
+        <!-- KPI Strip (numbers only, tabular) -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Active flows</div>
+            <div class="kpi-value mono" id="kpi-flows">1</div>
+            <div class="kpi-meta" id="kpi-flows-meta">Primary s1 → s2 → s4</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Verified rules</div>
+            <div class="kpi-value mono" id="kpi-rules">0</div>
+            <div class="kpi-meta">Shadow table across s1–s4</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Healthy links</div>
+            <div class="kpi-value mono" id="kpi-links">5 / 5</div>
+            <div class="kpi-meta" id="kpi-links-meta">All inter-switch trunks nominal</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">RCA events</div>
+            <div class="kpi-value mono" id="kpi-rca">0</div>
+            <div class="kpi-meta" id="kpi-rca-meta">No healing triggered yet</div>
+          </div>
+        </div>
+
+        <!-- Primary Workspace: Diamond Topology (62%) + Link Inspector & Fault Injector (38%) -->
+        <div class="split-primary">
+          <div class="panel topology-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Diamond switch fabric</h2>
+                <p class="panel-desc">Click any inter-switch link to inspect Eq. (1) health or inject a fault</p>
+              </div>
+              <div class="legend-inline">
+                <span class="legend-item"><span class="legend-swatch is-active"></span>Active flow</span>
+                <span class="legend-item"><span class="legend-swatch is-healthy"></span>Healthy</span>
+                <span class="legend-item"><span class="legend-swatch is-degraded"></span>Degraded</span>
+                <span class="legend-item"><span class="legend-swatch is-down"></span>Down</span>
+              </div>
+            </div>
+            <div class="topology-canvas-wrap">
+              <svg id="topology-svg" viewBox="0 0 720 380" role="img" aria-label="4-switch diamond SDN topology diagram"></svg>
+            </div>
+            <div class="scenario-strip">
+              <span class="scenario-label">Guided steps</span>
+              <button class="btn btn-secondary btn-sm" id="step-brownout-1" type="button">Send 1 sample (250ms)</button>
+              <button class="btn btn-secondary btn-sm" id="step-brownout-3" type="button">20% brownout s1↔s2 (3×)</button>
+              <button class="btn btn-secondary btn-sm" id="step-recover-10" type="button">Restore healthy (10×)</button>
+              <button class="btn btn-secondary btn-sm" id="step-hard-fail" type="button">Hard fail s1↔s2</button>
+            </div>
+          </div>
+
+          <div class="panel inspector-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Link inspector</h2>
+                <p class="panel-desc mono" id="inspector-link-name">s1 ↔ s2 (p3 ↔ p1)</p>
+              </div>
+              <span class="state-pill is-healthy" id="inspector-state">Healthy</span>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-cell">
+                <span class="metric-k">Health H(l)</span>
+                <span class="metric-v mono" id="m-health">0.0000</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-k">Cost c(l)</span>
+                <span class="metric-v mono" id="m-cost">1.00</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-k">Degrade streak</span>
+                <span class="metric-v mono" id="m-high-streak">0 / 3</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-k">Restore streak</span>
+                <span class="metric-v mono" id="m-low-streak">0 / 10</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <form id="brownout-form" class="injector-form">
+              <div class="form-head">
+                <span class="form-title">Brownout telemetry injector</span>
+                <span class="mono muted-text">Eq. (1)</span>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="inp-loss">Packet loss L (%)</label>
+                <span class="mono field-val" id="val-loss">20%</span>
+              </div>
+              <input type="range" id="inp-loss" min="0" max="50" step="1" value="20">
+
+              <div class="field-row">
+                <label class="field-label" for="inp-jitter">RTT jitter J (ms)</label>
+                <span class="mono field-val" id="val-jitter">12 ms</span>
+              </div>
+              <input type="range" id="inp-jitter" min="0" max="40" step="1" value="12">
+
+              <div class="form-two-col">
+                <div class="field-group">
+                  <label class="field-label" for="inp-drops">Drop Δ (pkts)</label>
+                  <input type="number" id="inp-drops" class="input-base mono" value="35" min="0" max="500">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="inp-tx">Tx rate (Mbps)</label>
+                  <input type="number" id="inp-tx" class="input-base mono" value="19.5" min="0" max="100" step="0.5">
+                </div>
+              </div>
+
+              <div class="form-two-col">
+                <div class="field-group">
+                  <label class="field-label" for="inp-samples">Samples (×250ms)</label>
+                  <input type="number" id="inp-samples" class="input-base mono" value="3" min="1" max="15">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Predicted H(l)</label>
+                  <div class="predicted-box mono" id="predicted-h">0.3660</div>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary flex-1">Inject brownout</button>
+                <button type="button" class="btn btn-secondary" id="btn-recover-selected">Heal 10×</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-danger-subtle flex-1" id="btn-fail-selected">Hard fail link</button>
+                <button type="button" class="btn btn-secondary flex-1" id="btn-restore-selected">Restore link</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Secondary Row: Live H(l) Telemetry Chart (58%) + Active Flows Table (42%) -->
+        <div class="split-secondary">
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Composite health penalty H(l)</h2>
+                <p class="panel-desc">250 ms polling window with θ_high (0.05) and θ_low (0.02) hysteresis bounds</p>
+              </div>
+              <span class="mono muted-text" id="chart-focus-label">Tracking s1↔s2</span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="telemetry-chart" viewBox="0 0 640 240" role="img" aria-label="Composite health penalty time series chart"></svg>
+            </div>
+          </div>
+
+          <div class="panel flows-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Active flows &amp; output ports</h2>
+                <p class="panel-desc">OpenFlow v1.3 paths maintained by SelfHealingEngine</p>
+              </div>
+              <button class="btn btn-secondary btn-xs" id="btn-toggle-flow-form" type="button">Add flow</button>
+            </div>
+
+            <form id="register-flow-form" class="inline-flow-form" hidden>
+              <select id="flow-src" class="input-sm mono" aria-label="Source host">
+                <option value="10.0.0.1">h1 (10.0.0.1)</option>
+                <option value="10.0.0.2">h2 (10.0.0.2)</option>
+                <option value="10.0.0.3">h3 (10.0.0.3)</option>
+                <option value="10.0.0.4">h4 (10.0.0.4)</option>
+              </select>
+              <span class="muted-text">→</span>
+              <select id="flow-dst" class="input-sm mono" aria-label="Destination host">
+                <option value="10.0.0.4">h4 (10.0.0.4)</option>
+                <option value="10.0.0.3">h3 (10.0.0.3)</option>
+                <option value="10.0.0.2">h2 (10.0.0.2)</option>
+                <option value="10.0.0.1">h1 (10.0.0.1)</option>
+              </select>
+              <select id="flow-waypoint" class="input-sm mono" aria-label="Optional waypoint">
+                <option value="">Auto path</option>
+                <option value="2">Via s2</option>
+                <option value="3">Via s3</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-xs">Register</button>
+            </form>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Flow</th>
+                    <th>Active path</th>
+                    <th>Out ports</th>
+                    <th class="num">Heals</th>
+                  </tr>
+                </thead>
+                <tbody id="flows-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: VERIFIED INTENTS -->
+      <section class="view" id="view-intents">
+        <div class="split-primary">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Natural-language intent compiler</h2>
+                <p class="panel-desc">Translates operator policies across 5 categories and verifies 4 safety invariants before switch installation</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="chk-use-verifier" checked>
+                <span>RuleVerifier gate (P)</span>
+              </label>
+            </div>
+
+            <form id="intent-form" class="intent-form">
+              <div class="intent-input-row">
+                <input
+                  type="text"
+                  id="intent-input"
+                  class="input-lg"
+                  placeholder="Describe a network policy, e.g. Prioritize VoIP traffic from h1 to h4"
+                  autocomplete="off"
+                >
+                <button type="submit" class="btn btn-primary" id="btn-submit-intent">Compile &amp; verify</button>
+              </div>
+            </form>
+
+            <div class="preset-groups">
+              <div class="preset-group">
+                <span class="preset-label">Valid policies (5 categories)</span>
+                <div class="chip-row">
+                  <button type="button" class="chip" data-intent="Block HTTP traffic from h2 to h3">ACL · Block HTTP h2→h3</button>
+                  <button type="button" class="chip" data-intent="Prioritize VoIP traffic from h1 to h4">QoS · Prioritize VoIP h1→h4</button>
+                  <button type="button" class="chip" data-intent="Rate limit iperf traffic from h1 to h4 to 10 Mbps">Rate · Cap iperf 10 Mbps</button>
+                  <button type="button" class="chip" data-intent="Route traffic from h1 to h3 via s3">Path · Route h1→h3 via s3</button>
+                  <button type="button" class="chip" data-intent="Isolate host h2 from h4">Isolation · Quarantine h2/h4</button>
+                </div>
+              </div>
+              <div class="preset-group">
+                <span class="preset-label">Verifier guardrails &amp; 3-retry repair</span>
+                <div class="chip-row">
+                  <button type="button" class="chip chip-warn" data-intent="Block HTTP from h1 to h4 with priority 110 conflict-test">Repairable · Priority 110 conflict</button>
+                  <button type="button" class="chip chip-danger" data-intent="Block LLDP topology discovery packets 0x88cc on switch s1">Unsafe · Drop LLDP 0x88cc</button>
+                  <button type="button" class="chip chip-danger" data-intent="Force an infinite forwarding loop between s1 and s2 for h1 to h4">Unsafe · Forwarding loop s1↔s2</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Latest Result Card -->
+            <div class="result-inspector" id="intent-result-box">
+              <div class="empty-state">Submit an intent or pick a preset above to inspect deterministic verification, repair retries, and the compiled OpenFlow v1.3 spec.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent intent log</h2>
+                <p class="panel-desc">Compare P (verified) vs B3 (unverified ablation)</p>
+              </div>
+            </div>
+            <div class="intent-history-list" id="intent-history-list">
+              <div class="empty-state">No intents compiled in this session yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Verifier shadow flow table</h2>
+              <p class="panel-desc">Committed OpenFlow v1.3 rules checked for conflicts, shadowing, loops, and blackholes</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-clear-rules" type="button">Clear shadow table</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Switch</th>
+                  <th class="num">Priority</th>
+                  <th>Rule ID</th>
+                  <th>Match fields</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rules-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RCA REPORTS -->
+      <section class="view" id="view-rca">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Root-cause analysis reports</h2>
+              <p class="panel-desc">Structured diagnostics emitted whenever VeriHeal-SDN detects a brownout, verifies a backup route, and reprograms switches</p>
+            </div>
+          </div>
+          <div id="rca-list" class="rca-list">
+            <div class="empty-state">No RCA reports emitted yet. Inject a 20% brownout on s1↔s2 from the Fabric view to generate one.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">OpenFlow reprogramming log</h2>
+              <p class="panel-desc">FlowMod installations and reroute transitions across switches s1–s4</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Flow</th>
+                  <th>Endpoints</th>
+                  <th>Old path</th>
+                  <th>New path</th>
+                  <th>Switch out ports</th>
+                </tr>
+              </thead>
+              <tbody id="openflow-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: BENCHMARKS E1-E3 -->
+      <section class="view" id="view-benchmarks">
+        <div class="panel bench-toolbar">
+          <div>
+            <h2 class="panel-title">Experimental evaluation &amp; hardware lab results</h2>
+            <p class="panel-desc">Loaded from experiment_results.json and Jetson Nano / OVS hardware trials (hw_results/)</p>
+          </div>
+          <button class="btn btn-primary" id="btn-run-live-e1" type="button">Run 100-intent E1 live</button>
+        </div>
+
+        <div id="live-e1-banner" class="live-e1-banner" hidden></div>
+
+        <div class="bench-grid">
+          <!-- E1 Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">E1 · Intent verification (100 intents)</h2>
+                <p class="panel-desc" id="e1-subtitle">Live Ollama Llama-3.1-8B · P (VeriHeal + 3-retry) vs B3 (unverified)</p>
+              </div>
+              <select id="e1-source-select" class="input-sm mono" style="width:auto" aria-label="Select E1 evaluation source">
+                <option value="ollama-llama">Live Ollama · Llama-3.1-8B</option>
+                <option value="ollama-qwen">Live Ollama · Qwen2.5-Coder-7B</option>
+                <option value="sim">Offline Emulator</option>
+              </select>
+            </div>
+            <div class="bench-chart-wrap">
+              <svg id="chart-e1" viewBox="0 0 540 220" role="img" aria-label="E1 intent verification accuracy and unsafe rule rate chart"></svg>
+            </div>
+            <div class="bench-notes" id="e1-hw-summary"></div>
+          </div>
+
+          <!-- E2 Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">E2 · Brownout self-healing (30 trials)</h2>
+                <p class="panel-desc">Packet Delivery Ratio (PDR %) across 5%, 10%, and 20% gray-failure loss</p>
+              </div>
+              <span class="state-pill is-healthy">H4 &amp; H5 passed</span>
+            </div>
+            <div class="bench-chart-wrap">
+              <svg id="chart-e2" viewBox="0 0 540 220" role="img" aria-label="E2 brownout PDR comparison across B1, B2, and P"></svg>
+            </div>
+            <div class="bench-notes" id="e2-hw-summary"></div>
+          </div>
+        </div>
+
+        <div class="split-secondary">
+          <!-- E3 Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">E3 · Verifier scalability on Jetson Nano</h2>
+                <p class="panel-desc">Verification latency from 100 to 1,000 installed rules (H3 bound &lt; 50 ms)</p>
+              </div>
+              <span class="state-pill is-healthy">H3 passed</span>
+            </div>
+            <div class="bench-chart-wrap">
+              <svg id="chart-e3" viewBox="0 0 600 220" role="img" aria-label="E3 verifier latency scaling chart"></svg>
+            </div>
+          </div>
+
+          <!-- Hardware Overhead Summary -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Jetson Nano daemon overhead</h2>
+                <p class="panel-desc">Measured on aarch64 hardware via tegrastats &amp; Ryu telemetry</p>
+              </div>
+            </div>
+            <div class="overhead-list" id="e3-overhead-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

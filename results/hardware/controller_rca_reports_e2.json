@@ -1,0 +1,6242 @@
+{
+  "rca_reports": [
+    {
+      "report_id": "RCA-0001",
+      "timestamp": 1796735222.3896258,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.6851851851851852,
+      "jitter_ms": 0.0,
+      "drop_delta": 37,
+      "tx_bytes_mbps": 0.08408040756625446,
+      "health_score": 0.59337,
+      "dynamic_cost": 12.8674,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.3964,
+      "total_convergence_ms": 755.186,
+      "affected_flows": [
+        {
+          "timestamp": 1796735222.385177,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3964,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=68.5%, jitter=0.0 ms, drop_delta=37 pkts/250ms yielded composite health penalty H(l)=0.5934 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=12.87 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0002",
+      "timestamp": 1796735226.9070673,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.19047619047619047,
+      "jitter_ms": 0.0,
+      "drop_delta": 8,
+      "tx_bytes_mbps": 0.09929902135459406,
+      "health_score": 0.15581,
+      "dynamic_cost": 4.1162,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4384,
+      "total_convergence_ms": 755.098,
+      "affected_flows": [
+        {
+          "timestamp": 1796735226.902771,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4384,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=19.0%, jitter=0.0 ms, drop_delta=8 pkts/250ms yielded composite health penalty H(l)=0.1558 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4.12 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0003",
+      "timestamp": 1796735319.5863662,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.4523809523809524,
+      "jitter_ms": 0.0,
+      "drop_delta": 19,
+      "tx_bytes_mbps": 0.0738215959398985,
+      "health_score": 0.370048,
+      "dynamic_cost": 8.401,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4397,
+      "total_convergence_ms": 755.08,
+      "affected_flows": [
+        {
+          "timestamp": 1796735319.5820851,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4397,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=45.2%, jitter=0.0 ms, drop_delta=19 pkts/250ms yielded composite health penalty H(l)=0.3700 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=8.40 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0004",
+      "timestamp": 1796735319.7796502,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.04080853703144134,
+      "jitter_ms": 0.0,
+      "drop_delta": 2566,
+      "tx_bytes_mbps": 443713.68416,
+      "health_score": 10.290526,
+      "dynamic_cost": 207.8105,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0548,
+      "total_convergence_ms": 759.84,
+      "affected_flows": [
+        {
+          "timestamp": 1796735319.7706013,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5125,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735319.7756844,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5423,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=4.1%, jitter=0.0 ms, drop_delta=2566 pkts/250ms yielded composite health penalty H(l)=10.2905 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 443713.7 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=207.81 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0005",
+      "timestamp": 1796735322.3607306,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.24074074074074073,
+      "jitter_ms": 0.0,
+      "drop_delta": 13,
+      "tx_bytes_mbps": 0.13403541054810836,
+      "health_score": 0.208481,
+      "dynamic_cost": 5.1696,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9358,
+      "total_convergence_ms": 758.46,
+      "affected_flows": [
+        {
+          "timestamp": 1796735322.352996,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4613,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735322.3573682,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4745,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s3: loss=24.1%, jitter=0.0 ms, drop_delta=13 pkts/250ms yielded composite health penalty H(l)=0.2085 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5.17 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0006",
+      "timestamp": 1796735325.0995939,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.13223126454747788,
+      "jitter_ms": 0.0,
+      "drop_delta": 7783,
+      "tx_bytes_mbps": 49032.70684020343,
+      "health_score": 31.21795,
+      "dynamic_cost": 626.359,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0385,
+      "total_convergence_ms": 806.979,
+      "affected_flows": [
+        {
+          "timestamp": 1796735325.043409,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5346,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735325.094209,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5039,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s3: loss=13.2%, jitter=0.0 ms, drop_delta=7783 pkts/250ms yielded composite health penalty H(l)=31.2179 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 49032.7 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=626.36 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0007",
+      "timestamp": 1796735326.7817397,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.32270394032275934,
+      "jitter_ms": 0.0,
+      "drop_delta": 17477,
+      "tx_bytes_mbps": 50.38473249867824,
+      "health_score": 70.117758,
+      "dynamic_cost": 1404.3552,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9557,
+      "total_convergence_ms": 758.84,
+      "affected_flows": [
+        {
+          "timestamp": 1796735326.7736309,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4614,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735326.7782662,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4943,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s3: loss=32.3%, jitter=0.0 ms, drop_delta=17477 pkts/250ms yielded composite health penalty H(l)=70.1178 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 50.4 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=1404.36 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0008",
+      "timestamp": 1796735341.316661,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.17142857142857143,
+      "jitter_ms": 0.0,
+      "drop_delta": 6,
+      "tx_bytes_mbps": 0.08663407068649107,
+      "health_score": 0.135429,
+      "dynamic_cost": 3.7086,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.864,
+      "total_convergence_ms": 803.301,
+      "affected_flows": [
+        {
+          "timestamp": 1796735341.2639658,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3693,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735341.3131773,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4947,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=17.1%, jitter=0.0 ms, drop_delta=6 pkts/250ms yielded composite health penalty H(l)=0.1354 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3.71 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0009",
+      "timestamp": 1796735341.9662883,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        4
+      ],
+      "loss_rate": 0.3023255813953488,
+      "jitter_ms": 0.0,
+      "drop_delta": 13,
+      "tx_bytes_mbps": 0.3161754564225084,
+      "health_score": 0.248512,
+      "dynamic_cost": 5.9702,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.924,
+      "total_convergence_ms": 758.454,
+      "affected_flows": [
+        {
+          "timestamp": 1796735341.9585085,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4432,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735341.9629343,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4808,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s4: loss=30.2%, jitter=0.0 ms, drop_delta=13 pkts/250ms yielded composite health penalty H(l)=0.2485 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5.97 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0010",
+      "timestamp": 1796735344.275543,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.018730123216083614,
+      "jitter_ms": 0.0,
+      "drop_delta": 1172,
+      "tx_bytes_mbps": 48899.59468832924,
+      "health_score": 4.700175,
+      "dynamic_cost": 96.0035,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.078,
+      "total_convergence_ms": 760.399,
+      "affected_flows": [
+        {
+          "timestamp": 1796735344.2659318,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5084,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735344.2711313,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5696,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s3: loss=1.9%, jitter=0.0 ms, drop_delta=1172 pkts/250ms yielded composite health penalty H(l)=4.7002 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 48899.6 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=96.00 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0011",
+      "timestamp": 1796735344.4617424,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.011936651158419099,
+      "jitter_ms": 0.0,
+      "drop_delta": 762,
+      "tx_bytes_mbps": 47835.26759978635,
+      "health_score": 3.055759,
+      "dynamic_cost": 63.1152,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9917,
+      "total_convergence_ms": 794.067,
+      "affected_flows": [
+        {
+          "timestamp": 1796735344.4184065,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4878,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735344.4232876,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5039,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=1.2%, jitter=0.0 ms, drop_delta=762 pkts/250ms yielded composite health penalty H(l)=3.0558 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 47835.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=63.12 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0012",
+      "timestamp": 1796735347.7774918,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.07366437192344738,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9236,
+      "total_convergence_ms": 2509.153,
+      "affected_flows": [
+        {
+          "timestamp": 1796735347.7690704,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4581,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735347.7734256,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4655,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s1->s2 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0013",
+      "timestamp": 1796735349.6091797,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.9969363440372178,
+      "jitter_ms": 0.0,
+      "drop_delta": 43930,
+      "tx_bytes_mbps": 48.14670966472253,
+      "health_score": 176.368009,
+      "dynamic_cost": 3529.3602,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4592,
+      "total_convergence_ms": 755.056,
+      "affected_flows": [
+        {
+          "timestamp": 1796735349.6049418,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4592,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s3: loss=99.7%, jitter=0.0 ms, drop_delta=43930 pkts/250ms yielded composite health penalty H(l)=176.3680 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 48.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3529.36 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0014",
+      "timestamp": 1796735360.750845,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.35294117647058826,
+      "jitter_ms": 0.0,
+      "drop_delta": 18,
+      "tx_bytes_mbps": 0.10693215660313456,
+      "health_score": 0.301412,
+      "dynamic_cost": 8.0282,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.4077,
+      "total_convergence_ms": 763.507,
+      "affected_flows": [
+        {
+          "timestamp": 1796735360.7381222,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5029,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735360.7428682,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3702,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735360.746926,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5346,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=35.3%, jitter=0.0 ms, drop_delta=18 pkts/250ms yielded composite health penalty H(l)=0.3014 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=8.03 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0015",
+      "timestamp": 1796735360.7602725,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.9987256108279136,
+      "jitter_ms": 0.0,
+      "drop_delta": 45454,
+      "tx_bytes_mbps": 37010.02126174736,
+      "health_score": 182.465172,
+      "dynamic_cost": 3651.3034,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9103,
+      "total_convergence_ms": 759.171,
+      "affected_flows": [
+        {
+          "timestamp": 1796735360.7517784,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4508,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735360.75643,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4595,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=99.9%, jitter=0.0 ms, drop_delta=45454 pkts/250ms yielded composite health penalty H(l)=182.4652 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 37010.0 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3651.30 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0016",
+      "timestamp": 1796735450.6300719,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9992358796935028,
+      "jitter_ms": 0.0,
+      "drop_delta": 47077,
+      "tx_bytes_mbps": 91.740580327243,
+      "health_score": 188.957503,
+      "dynamic_cost": 3780.1501,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4183,
+      "total_convergence_ms": 803.851,
+      "affected_flows": [
+        {
+          "timestamp": 1796735450.5769784,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4183,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.9%, jitter=0.0 ms, drop_delta=47077 pkts/250ms yielded composite health penalty H(l)=188.9575 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 91.7 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3780.15 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0017",
+      "timestamp": 1796735452.4309742,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.5,
+      "jitter_ms": 0.0,
+      "drop_delta": 23,
+      "tx_bytes_mbps": 0.07577452489807907,
+      "health_score": 0.417,
+      "dynamic_cost": 9.34,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4427,
+      "total_convergence_ms": 755.056,
+      "affected_flows": [
+        {
+          "timestamp": 1796735452.426728,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4427,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=50.0%, jitter=0.0 ms, drop_delta=23 pkts/250ms yielded composite health penalty H(l)=0.4170 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=9.34 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0018",
+      "timestamp": 1796735454.5137014,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.5813953488372093,
+      "jitter_ms": 0.0,
+      "drop_delta": 50,
+      "tx_bytes_mbps": 1.1704526764787235,
+      "health_score": 0.577907,
+      "dynamic_cost": 12.5581,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0552,
+      "total_convergence_ms": 759.661,
+      "affected_flows": [
+        {
+          "timestamp": 1796735454.5048249,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5163,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735454.509844,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5389,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=58.1%, jitter=0.0 ms, drop_delta=50 pkts/250ms yielded composite health penalty H(l)=0.5779 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 1.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=12.56 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0019",
+      "timestamp": 1796735464.0027444,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.5185185185185185,
+      "jitter_ms": 0.0,
+      "drop_delta": 28,
+      "tx_bytes_mbps": 0.0813007677164182,
+      "health_score": 0.449037,
+      "dynamic_cost": 9.9807,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9535,
+      "total_convergence_ms": 759.477,
+      "affected_flows": [
+        {
+          "timestamp": 1796735463.994018,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.488,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735463.9988935,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4655,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=51.9%, jitter=0.0 ms, drop_delta=28 pkts/250ms yielded composite health penalty H(l)=0.4490 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=9.98 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0020",
+      "timestamp": 1796735465.8349543,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        4
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.06786297798516198,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4405,
+      "total_convergence_ms": 2504.489,
+      "affected_flows": [
+        {
+          "timestamp": 1796735465.8312404,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4405,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s4 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0021",
+      "timestamp": 1796735471.5314362,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.3333333333333333,
+      "jitter_ms": 0.0,
+      "drop_delta": 23,
+      "tx_bytes_mbps": 0.11545464740792155,
+      "health_score": 0.308667,
+      "dynamic_cost": 7.1733,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.3643,
+      "total_convergence_ms": 754.4,
+      "affected_flows": [
+        {
+          "timestamp": 1796735471.5277383,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3643,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=33.3%, jitter=0.0 ms, drop_delta=23 pkts/250ms yielded composite health penalty H(l)=0.3087 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=7.17 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0022",
+      "timestamp": 1796735478.1697438,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.2130717665615142,
+      "jitter_ms": 0.0,
+      "drop_delta": 10807,
+      "tx_bytes_mbps": 536.0904,
+      "health_score": 43.366497,
+      "dynamic_cost": 869.3299,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.3952,
+      "total_convergence_ms": 754.999,
+      "affected_flows": [
+        {
+          "timestamp": 1796735478.1654935,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3952,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=21.3%, jitter=0.0 ms, drop_delta=10807 pkts/250ms yielded composite health penalty H(l)=43.3665 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 536.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=869.33 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0023",
+      "timestamp": 1796735481.2365224,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 42747.34643453002,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4102,
+      "total_convergence_ms": 2581.334,
+      "affected_flows": [
+        {
+          "timestamp": 1796735481.1559548,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4102,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s1->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0024",
+      "timestamp": 1796735490.1335835,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9993251602744349,
+      "jitter_ms": 0.0,
+      "drop_delta": 53310,
+      "tx_bytes_mbps": 60.06421407001887,
+      "health_score": 213.889561,
+      "dynamic_cost": 4278.7912,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4161,
+      "total_convergence_ms": 754.959,
+      "affected_flows": [
+        {
+          "timestamp": 1796735490.1293836,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4161,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.9%, jitter=0.0 ms, drop_delta=53310 pkts/250ms yielded composite health penalty H(l)=213.8896 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 60.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4278.79 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0025",
+      "timestamp": 1796735581.0345397,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.9967831867896204,
+      "jitter_ms": 0.0,
+      "drop_delta": 9296,
+      "tx_bytes_mbps": 5883.444497042361,
+      "health_score": 37.831909,
+      "dynamic_cost": 757.6382,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.964,
+      "total_convergence_ms": 803.154,
+      "affected_flows": [
+        {
+          "timestamp": 1796735580.9820583,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4409,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735581.0310686,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5231,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=99.7%, jitter=0.0 ms, drop_delta=9296 pkts/250ms yielded composite health penalty H(l)=37.8319 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 5883.4 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=757.64 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0026",
+      "timestamp": 1796735581.4101393,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.9994978200826314,
+      "jitter_ms": 0.0,
+      "drop_delta": 43787,
+      "tx_bytes_mbps": 307706.4112,
+      "health_score": 175.797674,
+      "dynamic_cost": 3517.9535,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9975,
+      "total_convergence_ms": 759.77,
+      "affected_flows": [
+        {
+          "timestamp": 1796735581.4011273,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4858,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735581.4061558,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5117,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=99.9%, jitter=0.0 ms, drop_delta=43787 pkts/250ms yielded composite health penalty H(l)=175.7977 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 307706.4 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3517.95 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0027",
+      "timestamp": 1796735583.2015038,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        2
+      ],
+      "loss_rate": 0.10638297872340426,
+      "jitter_ms": 0.0,
+      "drop_delta": 5,
+      "tx_bytes_mbps": 0.09121195923838886,
+      "health_score": 0.089149,
+      "dynamic_cost": 2.783,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4626,
+      "total_convergence_ms": 757.796,
+      "affected_flows": [
+        {
+          "timestamp": 1796735583.1944442,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4626,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s2: loss=10.6%, jitter=0.0 ms, drop_delta=5 pkts/250ms yielded composite health penalty H(l)=0.0891 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2.78 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0028",
+      "timestamp": 1796735591.5431058,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.6375545851528385,
+      "jitter_ms": 0.0,
+      "drop_delta": 146,
+      "tx_bytes_mbps": 0.19385215650921786,
+      "health_score": 0.99841,
+      "dynamic_cost": 20.9682,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.5292,
+      "total_convergence_ms": 755.6,
+      "affected_flows": [
+        {
+          "timestamp": 1796735591.5393732,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 1.5292,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=63.8%, jitter=0.0 ms, drop_delta=146 pkts/250ms yielded composite health penalty H(l)=0.9984 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=20.97 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0029",
+      "timestamp": 1796735594.855499,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.5952380952380952,
+      "jitter_ms": 0.0,
+      "drop_delta": 25,
+      "tx_bytes_mbps": 0.07442125071295001,
+      "health_score": 0.486905,
+      "dynamic_cost": 10.7381,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.5068,
+      "total_convergence_ms": 755.083,
+      "affected_flows": [
+        {
+          "timestamp": 1796735594.8512783,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5068,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=59.5%, jitter=0.0 ms, drop_delta=25 pkts/250ms yielded composite health penalty H(l)=0.4869 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=10.74 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0030",
+      "timestamp": 1796735602.6260707,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.34210526315789475,
+      "jitter_ms": 0.0,
+      "drop_delta": 13,
+      "tx_bytes_mbps": 0.5843745386840065,
+      "health_score": 0.274368,
+      "dynamic_cost": 6.4874,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.8524,
+      "total_convergence_ms": 758.425,
+      "affected_flows": [
+        {
+          "timestamp": 1796735602.618294,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3937,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735602.6226935,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4587,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=34.2%, jitter=0.0 ms, drop_delta=13 pkts/250ms yielded composite health penalty H(l)=0.2744 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.6 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=6.49 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0031",
+      "timestamp": 1796735602.8146133,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.5972222222222222,
+      "jitter_ms": 0.0,
+      "drop_delta": 43,
+      "tx_bytes_mbps": 0.17295230618358295,
+      "health_score": 0.560194,
+      "dynamic_cost": 12.2039,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4307,
+      "total_convergence_ms": 754.452,
+      "affected_flows": [
+        {
+          "timestamp": 1796735602.8109555,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4307,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=59.7%, jitter=0.0 ms, drop_delta=43 pkts/250ms yielded composite health penalty H(l)=0.5602 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=12.20 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0032",
+      "timestamp": 1796735603.0087116,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.9995750106247344,
+      "jitter_ms": 0.0,
+      "drop_delta": 61152,
+      "tx_bytes_mbps": 30827.87082980896,
+      "health_score": 245.257724,
+      "dynamic_cost": 4907.1545,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0173,
+      "total_convergence_ms": 759.574,
+      "affected_flows": [
+        {
+          "timestamp": 1796735602.9999108,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4946,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735603.004863,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5227,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=100.0%, jitter=0.0 ms, drop_delta=61152 pkts/250ms yielded composite health penalty H(l)=245.2577 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 30827.9 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4907.15 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0033",
+      "timestamp": 1796735603.1462374,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.0784313725490196,
+      "jitter_ms": 0.0,
+      "drop_delta": 4,
+      "tx_bytes_mbps": 0.35252581513648684,
+      "health_score": 0.06698,
+      "dynamic_cost": 3.3396,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.451,
+      "total_convergence_ms": 755.101,
+      "affected_flows": [
+        {
+          "timestamp": 1796735603.1419795,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.451,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=7.8%, jitter=0.0 ms, drop_delta=4 pkts/250ms yielded composite health penalty H(l)=0.0670 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.4 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3.34 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0034",
+      "timestamp": 1796735605.5022364,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.9982303370786517,
+      "jitter_ms": 0.0,
+      "drop_delta": 35537,
+      "tx_bytes_mbps": 376.33536,
+      "health_score": 142.79685,
+      "dynamic_cost": 2857.937,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4481,
+      "total_convergence_ms": 755.075,
+      "affected_flows": [
+        {
+          "timestamp": 1796735605.4979937,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4481,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=99.8%, jitter=0.0 ms, drop_delta=35537 pkts/250ms yielded composite health penalty H(l)=142.7969 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 376.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2857.94 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0035",
+      "timestamp": 1796735609.7191327,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9988153818115546,
+      "jitter_ms": 0.0,
+      "drop_delta": 43844,
+      "tx_bytes_mbps": 39.73216872618673,
+      "health_score": 176.02523,
+      "dynamic_cost": 3521.5046,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4167,
+      "total_convergence_ms": 754.543,
+      "affected_flows": [
+        {
+          "timestamp": 1796735609.7154136,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4167,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.9%, jitter=0.0 ms, drop_delta=43844 pkts/250ms yielded composite health penalty H(l)=176.0252 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 39.7 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3521.50 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0036",
+      "timestamp": 1796735614.4010506,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 200.93806322639588,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 1.3055,
+      "total_convergence_ms": 2513.7,
+      "affected_flows": [
+        {
+          "timestamp": 1796735614.388105,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4845,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735614.392781,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3766,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735614.397281,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4444,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s1 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0037",
+      "timestamp": 1796735616.472185,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9988281519266561,
+      "jitter_ms": 0.0,
+      "drop_delta": 43470,
+      "tx_bytes_mbps": 115.9699770276798,
+      "health_score": 174.529238,
+      "dynamic_cost": 3491.5848,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4056,
+      "total_convergence_ms": 754.492,
+      "affected_flows": [
+        {
+          "timestamp": 1796735616.468447,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4056,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.9%, jitter=0.0 ms, drop_delta=43470 pkts/250ms yielded composite health penalty H(l)=174.5292 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 116.0 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3491.58 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0038",
+      "timestamp": 1796735616.5280519,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.12690736344785009,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9327,
+      "total_convergence_ms": 2546.212,
+      "affected_flows": [
+        {
+          "timestamp": 1796735616.4824996,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4266,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735616.5245268,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5061,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s1->s2 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0039",
+      "timestamp": 1796735616.5392153,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.2765957446808511,
+      "jitter_ms": 0.0,
+      "drop_delta": 13,
+      "tx_bytes_mbps": 1.0976,
+      "health_score": 0.231787,
+      "dynamic_cost": 5.6357,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.8673,
+      "total_convergence_ms": 758.238,
+      "affected_flows": [
+        {
+          "timestamp": 1796735616.531604,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.414,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735616.5358331,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4533,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s3: loss=27.7%, jitter=0.0 ms, drop_delta=13 pkts/250ms yielded composite health penalty H(l)=0.2318 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 1.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5.64 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0040",
+      "timestamp": 1796735713.1931884,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.9987410013881267,
+      "jitter_ms": 0.0,
+      "drop_delta": 30938,
+      "tx_bytes_mbps": 74.23482542280117,
+      "health_score": 124.401182,
+      "dynamic_cost": 2489.0236,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.3998,
+      "total_convergence_ms": 754.47,
+      "affected_flows": [
+        {
+          "timestamp": 1796735713.1894515,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3998,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=99.9%, jitter=0.0 ms, drop_delta=30938 pkts/250ms yielded composite health penalty H(l)=124.4012 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 74.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2489.02 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0041",
+      "timestamp": 1796735716.9043224,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.15151515151515152,
+      "jitter_ms": 0.0,
+      "drop_delta": 5,
+      "tx_bytes_mbps": 0.0845389787790454,
+      "health_score": 0.118485,
+      "dynamic_cost": 3.3697,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.3992,
+      "total_convergence_ms": 763.596,
+      "affected_flows": [
+        {
+          "timestamp": 1796735716.8915656,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5178,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735716.8963938,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3767,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735716.900482,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5047,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=15.2%, jitter=0.0 ms, drop_delta=5 pkts/250ms yielded composite health penalty H(l)=0.1185 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3.37 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0042",
+      "timestamp": 1796735724.4992857,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.07375485092713356,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4378,
+      "total_convergence_ms": 2504.995,
+      "affected_flows": [
+        {
+          "timestamp": 1796735724.4950824,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4378,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s1->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0043",
+      "timestamp": 1796735733.5094426,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9984940164044641,
+      "jitter_ms": 0.0,
+      "drop_delta": 37129,
+      "tx_bytes_mbps": 66.81789304491119,
+      "health_score": 149.165021,
+      "dynamic_cost": 2984.3004,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4004,
+      "total_convergence_ms": 830.75,
+      "affected_flows": [
+        {
+          "timestamp": 1796735733.4294019,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4004,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.8%, jitter=0.0 ms, drop_delta=37129 pkts/250ms yielded composite health penalty H(l)=149.1650 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 66.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2984.30 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0044",
+      "timestamp": 1796735735.09073,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.11904761904761904,
+      "jitter_ms": 0.0,
+      "drop_delta": 5,
+      "tx_bytes_mbps": 0.91472,
+      "health_score": 0.097381,
+      "dynamic_cost": 2.9476,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4282,
+      "total_convergence_ms": 754.45,
+      "affected_flows": [
+        {
+          "timestamp": 1796735735.0870469,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4282,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s3: loss=11.9%, jitter=0.0 ms, drop_delta=5 pkts/250ms yielded composite health penalty H(l)=0.0974 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.9 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2.95 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0045",
+      "timestamp": 1796735735.713437,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.9945348554772893,
+      "jitter_ms": 0.0,
+      "drop_delta": 40945,
+      "tx_bytes_mbps": 182.82558121088212,
+      "health_score": 164.426448,
+      "dynamic_cost": 3289.529,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.443,
+      "total_convergence_ms": 755.086,
+      "affected_flows": [
+        {
+          "timestamp": 1796735735.7091544,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.443,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=99.5%, jitter=0.0 ms, drop_delta=40945 pkts/250ms yielded composite health penalty H(l)=164.4264 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 182.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3289.53 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0046",
+      "timestamp": 1796735735.8206594,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.9997240110395584,
+      "jitter_ms": 0.0,
+      "drop_delta": 54335,
+      "tx_bytes_mbps": 63192.750363240826,
+      "health_score": 217.989821,
+      "dynamic_cost": 4360.7964,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0353,
+      "total_convergence_ms": 759.635,
+      "affected_flows": [
+        {
+          "timestamp": 1796735735.8118145,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.509,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735735.8167849,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5263,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=100.0%, jitter=0.0 ms, drop_delta=54335 pkts/250ms yielded composite health penalty H(l)=217.9898 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 63192.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4360.80 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0047",
+      "timestamp": 1796735740.874305,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9988411204386783,
+      "jitter_ms": 0.0,
+      "drop_delta": 35338,
+      "tx_bytes_mbps": 39.348788100589935,
+      "health_score": 142.001247,
+      "dynamic_cost": 2841.0249,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.3954,
+      "total_convergence_ms": 763.471,
+      "affected_flows": [
+        {
+          "timestamp": 1796735740.8616307,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.512,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735740.8663828,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3717,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735740.8704545,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5117,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.9%, jitter=0.0 ms, drop_delta=35338 pkts/250ms yielded composite health penalty H(l)=142.0012 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 39.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2841.02 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0048",
+      "timestamp": 1796735741.4438324,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.83104,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 1.076,
+      "total_convergence_ms": 2541.669,
+      "affected_flows": [
+        {
+          "timestamp": 1796735741.4029496,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5114,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735741.439747,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5646,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s4->s2 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0049",
+      "timestamp": 1796735745.0806367,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.66624,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.3961,
+      "total_convergence_ms": 2550.765,
+      "affected_flows": [
+        {
+          "timestamp": 1796735745.0306113,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3961,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0050",
+      "timestamp": 1796735749.842786,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.6666666666666666,
+      "jitter_ms": 0.0,
+      "drop_delta": 32,
+      "tx_bytes_mbps": 0.11903390934936277,
+      "health_score": 0.561333,
+      "dynamic_cost": 12.2267,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0084,
+      "total_convergence_ms": 800.958,
+      "affected_flows": [
+        {
+          "timestamp": 1796735749.7925327,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4505,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735749.839161,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5579,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s3: loss=66.7%, jitter=0.0 ms, drop_delta=32 pkts/250ms yielded composite health penalty H(l)=0.5613 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=12.23 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0051",
+      "timestamp": 1796735750.6678493,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.9986867065518751,
+      "jitter_ms": 0.0,
+      "drop_delta": 34220,
+      "tx_bytes_mbps": 33.192319940201635,
+      "health_score": 137.529146,
+      "dynamic_cost": 2751.5829,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9032,
+      "total_convergence_ms": 762.647,
+      "affected_flows": [
+        {
+          "timestamp": 1796735750.655953,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4879,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735750.661543,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4153,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=99.9%, jitter=0.0 ms, drop_delta=34220 pkts/250ms yielded composite health penalty H(l)=137.5291 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 33.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2751.58 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0052",
+      "timestamp": 1796735845.3630257,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.9995485072521023,
+      "jitter_ms": 0.0,
+      "drop_delta": 53133,
+      "tx_bytes_mbps": 40714.899620714394,
+      "health_score": 213.181707,
+      "dynamic_cost": 4264.6341,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9057,
+      "total_convergence_ms": 758.451,
+      "affected_flows": [
+        {
+          "timestamp": 1796735845.355305,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4679,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735845.359672,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4378,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=100.0%, jitter=0.0 ms, drop_delta=53133 pkts/250ms yielded composite health penalty H(l)=213.1817 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 40714.9 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4264.63 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0053",
+      "timestamp": 1796735847.995307,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.9972276617747365,
+      "jitter_ms": 0.0,
+      "drop_delta": 45323,
+      "tx_bytes_mbps": 139.60514823821276,
+      "health_score": 181.940198,
+      "dynamic_cost": 3639.804,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4678,
+      "total_convergence_ms": 755.044,
+      "affected_flows": [
+        {
+          "timestamp": 1796735847.9910908,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4678,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=99.7%, jitter=0.0 ms, drop_delta=45323 pkts/250ms yielded composite health penalty H(l)=181.9402 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 139.6 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3639.80 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0054",
+      "timestamp": 1796735848.1436355,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.9993073939543188,
+      "jitter_ms": 0.0,
+      "drop_delta": 64927,
+      "tx_bytes_mbps": 92331.22759266727,
+      "health_score": 260.35755,
+      "dynamic_cost": 5209.151,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9443,
+      "total_convergence_ms": 758.92,
+      "affected_flows": [
+        {
+          "timestamp": 1796735848.1355014,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4739,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735848.13994,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4704,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=99.9%, jitter=0.0 ms, drop_delta=64927 pkts/250ms yielded composite health penalty H(l)=260.3576 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 92331.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5209.15 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0055",
+      "timestamp": 1796735851.672167,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        4
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.05888486641401957,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9602,
+      "total_convergence_ms": 2509.478,
+      "affected_flows": [
+        {
+          "timestamp": 1796735851.6634767,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4929,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735851.668349,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4673,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s4 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0056",
+      "timestamp": 1796735858.4256513,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9967387202846207,
+      "jitter_ms": 0.0,
+      "drop_delta": 36981,
+      "tx_bytes_mbps": 45.160987356336456,
+      "health_score": 148.57188,
+      "dynamic_cost": 2972.4376,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4074,
+      "total_convergence_ms": 754.831,
+      "affected_flows": [
+        {
+          "timestamp": 1796735858.4215903,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4074,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.7%, jitter=0.0 ms, drop_delta=36981 pkts/250ms yielded composite health penalty H(l)=148.5719 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 45.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2972.44 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0057",
+      "timestamp": 1796735864.0742803,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.9873301703687729,
+      "jitter_ms": 0.0,
+      "drop_delta": 36626,
+      "tx_bytes_mbps": 391.88768,
+      "health_score": 147.145765,
+      "dynamic_cost": 2943.9153,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4377,
+      "total_convergence_ms": 755.03,
+      "affected_flows": [
+        {
+          "timestamp": 1796735864.0700467,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4377,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=98.7%, jitter=0.0 ms, drop_delta=36626 pkts/250ms yielded composite health penalty H(l)=147.1458 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 391.9 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2943.92 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0058",
+      "timestamp": 1796735865.6791716,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.9940784603997039,
+      "jitter_ms": 0.0,
+      "drop_delta": 6715,
+      "tx_bytes_mbps": 6807.946121328209,
+      "health_score": 27.506151,
+      "dynamic_cost": 551.123,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0152,
+      "total_convergence_ms": 759.636,
+      "affected_flows": [
+        {
+          "timestamp": 1796735865.6702983,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4833,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735865.6752937,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5319,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=99.4%, jitter=0.0 ms, drop_delta=6715 pkts/250ms yielded composite health penalty H(l)=27.5062 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 6807.9 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=551.12 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0059",
+      "timestamp": 1796735867.2047915,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        2
+      ],
+      "loss_rate": 0.9995319499855128,
+      "jitter_ms": 0.0,
+      "drop_delta": 44846,
+      "tx_bytes_mbps": 42.763460985327576,
+      "health_score": 180.033696,
+      "dynamic_cost": 3601.6739,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.3982,
+      "total_convergence_ms": 754.442,
+      "affected_flows": [
+        {
+          "timestamp": 1796735867.2010858,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3982,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s2: loss=100.0%, jitter=0.0 ms, drop_delta=44846 pkts/250ms yielded composite health penalty H(l)=180.0337 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 42.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3601.67 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0060",
+      "timestamp": 1796735867.9652634,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.9993660708763683,
+      "jitter_ms": 0.0,
+      "drop_delta": 64635,
+      "tx_bytes_mbps": 104324.4528539707,
+      "health_score": 259.189588,
+      "dynamic_cost": 5185.7918,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9574,
+      "total_convergence_ms": 759.596,
+      "affected_flows": [
+        {
+          "timestamp": 1796735867.9564145,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4918,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735867.9612765,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4656,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s3: loss=99.9%, jitter=0.0 ms, drop_delta=64635 pkts/250ms yielded composite health penalty H(l)=259.1896 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 104324.5 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5185.79 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0061",
+      "timestamp": 1796735873.3513715,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.08987251066557037,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.5554,
+      "total_convergence_ms": 2505.311,
+      "affected_flows": [
+        {
+          "timestamp": 1796735873.347053,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5554,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s3->s1 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0062",
+      "timestamp": 1796735880.6752875,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.9984865162355531,
+      "jitter_ms": 0.0,
+      "drop_delta": 43542,
+      "tx_bytes_mbps": 45.34061149825693,
+      "health_score": 174.817016,
+      "dynamic_cost": 3498.3403,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.2736,
+      "total_convergence_ms": 762.186,
+      "affected_flows": [
+        {
+          "timestamp": 1796735880.6638215,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4573,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735880.6679964,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3659,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735880.6719797,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4504,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=99.8%, jitter=0.0 ms, drop_delta=43542 pkts/250ms yielded composite health penalty H(l)=174.8170 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 45.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3498.34 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0063",
+      "timestamp": 1796735880.8057928,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.4848,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 1.0356,
+      "total_convergence_ms": 2509.631,
+      "affected_flows": [
+        {
+          "timestamp": 1796735880.7969575,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.503,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735880.8018906,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5326,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0064",
+      "timestamp": 1796735884.4624374,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        3,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.4715198225766804,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4027,
+      "total_convergence_ms": 2505.207,
+      "affected_flows": [
+        {
+          "timestamp": 1796735884.4579837,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4027,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s3->s2 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0065",
+      "timestamp": 1796735891.0292933,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.0196590826600334,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9543,
+      "total_convergence_ms": 2553.483,
+      "affected_flows": [
+        {
+          "timestamp": 1796735890.976565,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4893,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735890.9814482,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.465,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s1->s2 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0066",
+      "timestamp": 1796735891.993273,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.9991149869406609,
+      "jitter_ms": 0.0,
+      "drop_delta": 46286,
+      "tx_bytes_mbps": 65.98021094624958,
+      "health_score": 185.793425,
+      "dynamic_cost": 3717.8685,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.452,
+      "total_convergence_ms": 755.067,
+      "affected_flows": [
+        {
+          "timestamp": 1796735891.9890394,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.452,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s3: loss=99.9%, jitter=0.0 ms, drop_delta=46286 pkts/250ms yielded composite health penalty H(l)=185.7934 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 66.0 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3717.87 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0067",
+      "timestamp": 1796735892.9888768,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.06453097582181819,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4114,
+      "total_convergence_ms": 2537.018,
+      "affected_flows": [
+        {
+          "timestamp": 1796735892.9526381,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4114,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s3->s1 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0068",
+      "timestamp": 1796735894.7940328,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.5227272727272727,
+      "jitter_ms": 0.0,
+      "drop_delta": 23,
+      "tx_bytes_mbps": 0.10094628779663667,
+      "health_score": 0.431773,
+      "dynamic_cost": 9.6355,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9158,
+      "total_convergence_ms": 758.402,
+      "affected_flows": [
+        {
+          "timestamp": 1796735894.786336,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4593,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735894.7907057,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4565,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=52.3%, jitter=0.0 ms, drop_delta=23 pkts/250ms yielded composite health penalty H(l)=0.4318 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=9.64 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0069",
+      "timestamp": 1796735895.8837023,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.0007626966560985822,
+      "jitter_ms": 0.0,
+      "drop_delta": 51,
+      "tx_bytes_mbps": 467878.764,
+      "health_score": 0.204496,
+      "dynamic_cost": 6.0899,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0215,
+      "total_convergence_ms": 759.602,
+      "affected_flows": [
+        {
+          "timestamp": 1796735895.8748975,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4967,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735895.879845,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5248,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=0.1%, jitter=0.0 ms, drop_delta=51 pkts/250ms yielded composite health penalty H(l)=0.2045 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 467878.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=6.09 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0070",
+      "timestamp": 1796735897.4923313,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        2
+      ],
+      "loss_rate": 0.7782066474803905,
+      "jitter_ms": 0.0,
+      "drop_delta": 68953,
+      "tx_bytes_mbps": 345173.00656,
+      "health_score": 276.317834,
+      "dynamic_cost": 5527.3567,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.914,
+      "total_convergence_ms": 797.738,
+      "affected_flows": [
+        {
+          "timestamp": 1796735897.4453108,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4553,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735897.4497135,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4587,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s2: loss=77.8%, jitter=0.0 ms, drop_delta=68953 pkts/250ms yielded composite health penalty H(l)=276.3178 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 345173.0 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5527.36 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0071",
+      "timestamp": 1796735899.1259925,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.12609605044480315,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4555,
+      "total_convergence_ms": 2508.423,
+      "affected_flows": [
+        {
+          "timestamp": 1796735899.1184475,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4555,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s3->s4 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0072",
+      "timestamp": 1796735900.9988348,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.32432432432432434,
+      "jitter_ms": 0.0,
+      "drop_delta": 12,
+      "tx_bytes_mbps": 0.4683613310123802,
+      "health_score": 0.258811,
+      "dynamic_cost": 7.1762,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9658,
+      "total_convergence_ms": 759.362,
+      "affected_flows": [
+        {
+          "timestamp": 1796735900.990217,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4838,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735900.9950535,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.482,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=32.4%, jitter=0.0 ms, drop_delta=12 pkts/250ms yielded composite health penalty H(l)=0.2588 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.5 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=7.18 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0073",
+      "timestamp": 1796735901.8006694,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.017857142857142856,
+      "jitter_ms": 0.0,
+      "drop_delta": 1,
+      "tx_bytes_mbps": 1.04992,
+      "health_score": 0.015607,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9184,
+      "total_convergence_ms": 2545.726,
+      "affected_flows": [
+        {
+          "timestamp": 1796735901.755675,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4648,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735901.7600515,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4536,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s1 restored after 10 consecutive samples with H(l)=0.0156 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0074",
+      "timestamp": 1796735905.3259392,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.9981901941428102,
+      "jitter_ms": 0.0,
+      "drop_delta": 36402,
+      "tx_bytes_mbps": 31.76236369598058,
+      "health_score": 146.256824,
+      "dynamic_cost": 2927.1365,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9397,
+      "total_convergence_ms": 759.273,
+      "affected_flows": [
+        {
+          "timestamp": 1796735905.317412,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.479,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735905.3221405,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4607,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=99.8%, jitter=0.0 ms, drop_delta=36402 pkts/250ms yielded composite health penalty H(l)=146.2568 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 31.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=2927.14 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0075",
+      "timestamp": 1796735908.9557686,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.9985574148874784,
+      "jitter_ms": 0.0,
+      "drop_delta": 41532,
+      "tx_bytes_mbps": 35.59105143247475,
+      "health_score": 166.777062,
+      "dynamic_cost": 3336.5412,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.3993,
+      "total_convergence_ms": 763.389,
+      "affected_flows": [
+        {
+          "timestamp": 1796735908.9431705,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.53,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735908.9478762,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3688,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735908.9519422,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5005,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=99.9%, jitter=0.0 ms, drop_delta=41532 pkts/250ms yielded composite health penalty H(l)=166.7771 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 35.6 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3336.54 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0076",
+      "timestamp": 1796735909.8961904,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.98272,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9643,
+      "total_convergence_ms": 2533.382,
+      "affected_flows": [
+        {
+          "timestamp": 1796735909.86355,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4584,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735909.8927052,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5059,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0077",
+      "timestamp": 1796735910.2986174,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.125,
+      "jitter_ms": 0.0,
+      "drop_delta": 6,
+      "tx_bytes_mbps": 0.7282991262944888,
+      "health_score": 0.10525,
+      "dynamic_cost": 3.105,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0219,
+      "total_convergence_ms": 759.627,
+      "affected_flows": [
+        {
+          "timestamp": 1796735910.2897727,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5016,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735910.2947514,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5203,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s3: loss=12.5%, jitter=0.0 ms, drop_delta=6 pkts/250ms yielded composite health penalty H(l)=0.1052 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.7 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3.10 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0078",
+      "timestamp": 1796735911.2715049,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.999574784734772,
+      "jitter_ms": 0.0,
+      "drop_delta": 47015,
+      "tx_bytes_mbps": 53.28662954631191,
+      "health_score": 188.709724,
+      "dynamic_cost": 3776.1945,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4093,
+      "total_convergence_ms": 795.939,
+      "affected_flows": [
+        {
+          "timestamp": 1796735911.2262766,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4093,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s3: loss=100.0%, jitter=0.0 ms, drop_delta=47015 pkts/250ms yielded composite health penalty H(l)=188.7097 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 53.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3776.19 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0079",
+      "timestamp": 1796735914.919477,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.1388888888888889,
+      "jitter_ms": 0.0,
+      "drop_delta": 5,
+      "tx_bytes_mbps": 0.07720301436036575,
+      "health_score": 0.110278,
+      "dynamic_cost": 3.2056,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.401,
+      "total_convergence_ms": 754.606,
+      "affected_flows": [
+        {
+          "timestamp": 1796735914.9156432,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.401,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=13.9%, jitter=0.0 ms, drop_delta=5 pkts/250ms yielded composite health penalty H(l)=0.1103 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3.21 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0080",
+      "timestamp": 1796735926.3729913,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        4
+      ],
+      "loss_rate": 0.08379758228457038,
+      "jitter_ms": 0.0,
+      "drop_delta": 5400,
+      "tx_bytes_mbps": 33890.06314849428,
+      "health_score": 21.654468,
+      "dynamic_cost": 435.0894,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0319,
+      "total_convergence_ms": 759.748,
+      "affected_flows": [
+        {
+          "timestamp": 1796735926.3640206,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5032,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735926.3690062,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5287,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s4: loss=8.4%, jitter=0.0 ms, drop_delta=5400 pkts/250ms yielded composite health penalty H(l)=21.6545 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 33890.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=435.09 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0081",
+      "timestamp": 1796735927.3619635,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 36.33643123669498,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 1.2826,
+      "total_convergence_ms": 2513.713,
+      "affected_flows": [
+        {
+          "timestamp": 1796735927.3489816,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4661,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735927.3534236,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3685,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735927.3580782,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.448,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s4->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0082",
+      "timestamp": 1796735929.8155253,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        4,
+        3
+      ],
+      "loss_rate": 0.9991855657185816,
+      "jitter_ms": 0.0,
+      "drop_delta": 47847,
+      "tx_bytes_mbps": 166.8477030434617,
+      "health_score": 192.037471,
+      "dynamic_cost": 3842.7494,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.0413,
+      "total_convergence_ms": 761.103,
+      "affected_flows": [
+        {
+          "timestamp": 1796735929.80522,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5086,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735929.8106825,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            4,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5327,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s4->s3: loss=99.9%, jitter=0.0 ms, drop_delta=47847 pkts/250ms yielded composite health penalty H(l)=192.0375 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 166.8 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=3842.75 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0083",
+      "timestamp": 1796735943.4581528,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.07843437250405272,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.913,
+      "total_convergence_ms": 2509.194,
+      "affected_flows": [
+        {
+          "timestamp": 1796735943.449661,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4601,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735943.4543734,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4529,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s3 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0084",
+      "timestamp": 1796735948.594302,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        4
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.09311967451396908,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9461,
+      "total_convergence_ms": 2509.403,
+      "affected_flows": [
+        {
+          "timestamp": 1796735948.585653,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4881,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735948.5904663,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.458,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s4 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0085",
+      "timestamp": 1796735951.5230482,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.06984540360567425,
+      "health_score": 0.0,
+      "dynamic_cost": 2.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4111,
+      "total_convergence_ms": 2504.458,
+      "affected_flows": [
+        {
+          "timestamp": 1796735951.5193706,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4111,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s3->s1 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0086",
+      "timestamp": 1796735962.6122928,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.018867924528301886,
+      "jitter_ms": 0.0,
+      "drop_delta": 1,
+      "tx_bytes_mbps": 0.07598823518478345,
+      "health_score": 0.016264,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 1.2627,
+      "total_convergence_ms": 2512.189,
+      "affected_flows": [
+        {
+          "timestamp": 1796735962.600826,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4545,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735962.6050205,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3671,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735962.6090002,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4411,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s1 restored after 10 consecutive samples with H(l)=0.0163 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0087",
+      "timestamp": 1796735966.9818397,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        1
+      ],
+      "loss_rate": 0.4406779661016949,
+      "jitter_ms": 0.0,
+      "drop_delta": 26,
+      "tx_bytes_mbps": 1.18864,
+      "health_score": 0.390441,
+      "dynamic_cost": 8.8088,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4364,
+      "total_convergence_ms": 755.035,
+      "affected_flows": [
+        {
+          "timestamp": 1796735966.9775999,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4364,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s1: loss=44.1%, jitter=0.0 ms, drop_delta=26 pkts/250ms yielded composite health penalty H(l)=0.3904 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 1.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=8.81 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0088",
+      "timestamp": 1796735975.0700011,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        3,
+        1
+      ],
+      "loss_rate": 0.38461538461538464,
+      "jitter_ms": 0.0,
+      "drop_delta": 20,
+      "tx_bytes_mbps": 0.27283128585351807,
+      "health_score": 0.33,
+      "dynamic_cost": 8.6,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.4318,
+      "total_convergence_ms": 755.046,
+      "affected_flows": [
+        {
+          "timestamp": 1796735975.0657494,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            3,
+            1
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4318,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s3->s1: loss=38.5%, jitter=0.0 ms, drop_delta=20 pkts/250ms yielded composite health penalty H(l)=0.3300 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=8.60 and verified loop-free reroutes for 1 flow(s)."
+    },
+    {
+      "report_id": "RCA-0089",
+      "timestamp": 1796735991.6622937,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        3,
+        2
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.11962942820346224,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.9795,
+      "total_convergence_ms": 2552.422,
+      "affected_flows": [
+        {
+          "timestamp": 1796735991.610626,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4749,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735991.6583157,
+          "reason": "LINK_RESTORED",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            3,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5046,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s3->s2 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0090",
+      "timestamp": 1796735997.692305,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        3
+      ],
+      "loss_rate": 0.22580645161290322,
+      "jitter_ms": 0.0,
+      "drop_delta": 7,
+      "tx_bytes_mbps": 0.08677946974674156,
+      "health_score": 0.174774,
+      "dynamic_cost": 5.4955,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9957,
+      "total_convergence_ms": 759.488,
+      "affected_flows": [
+        {
+          "timestamp": 1796735997.6836007,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4848,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796735997.688437,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.5109,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s3: loss=22.6%, jitter=0.0 ms, drop_delta=7 pkts/250ms yielded composite health penalty H(l)=0.1748 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.1 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=5.50 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0091",
+      "timestamp": 1796736007.260383,
+      "trigger_type": "LINK_RESTORED",
+      "link": [
+        2,
+        4
+      ],
+      "loss_rate": 0.0,
+      "jitter_ms": 0.0,
+      "drop_delta": 0,
+      "tx_bytes_mbps": 0.3273226857588841,
+      "health_score": 0.0,
+      "dynamic_cost": 1.0,
+      "consecutive_samples": 10,
+      "detection_time_ms": 2500.0,
+      "verification_latency_ms": 0.4006,
+      "total_convergence_ms": 2504.584,
+      "affected_flows": [
+        {
+          "timestamp": 1796736007.2565477,
+          "reason": "LINK_RESTORED",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4006,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Link s2->s4 restored after 10 consecutive samples with H(l)=0.0000 < theta_low=0.02."
+    },
+    {
+      "report_id": "RCA-0092",
+      "timestamp": 1796736012.344238,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        4
+      ],
+      "loss_rate": 0.19230769230769232,
+      "jitter_ms": 0.0,
+      "drop_delta": 10,
+      "tx_bytes_mbps": 0.15207513480757134,
+      "health_score": 0.165,
+      "dynamic_cost": 4.3,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 1.2662,
+      "total_convergence_ms": 816.794,
+      "affected_flows": [
+        {
+          "timestamp": 1796736012.2781484,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4534,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796736012.2823443,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.4->10.0.0.1",
+          "src_ip": "10.0.0.4",
+          "dst_ip": "10.0.0.1",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "new_path": [
+            4,
+            3,
+            1
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.3718,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796736012.286832,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            4
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.441,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s4: loss=19.2%, jitter=0.0 ms, drop_delta=10 pkts/250ms yielded composite health penalty H(l)=0.1650 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.2 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4.30 and verified loop-free reroutes for 3 flow(s)."
+    },
+    {
+      "report_id": "RCA-0093",
+      "timestamp": 1796736012.3542745,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        2,
+        3
+      ],
+      "loss_rate": 0.2391304347826087,
+      "jitter_ms": 0.0,
+      "drop_delta": 11,
+      "tx_bytes_mbps": 0.6498394395525559,
+      "health_score": 0.199435,
+      "dynamic_cost": 4.9887,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9125,
+      "total_convergence_ms": 758.293,
+      "affected_flows": [
+        {
+          "timestamp": 1796736012.3466575,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4398,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796736012.3509412,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            2,
+            3
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            3,
+            4
+          ],
+          "new_path": [
+            1,
+            2,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4727,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s2->s3: loss=23.9%, jitter=0.0 ms, drop_delta=11 pkts/250ms yielded composite health penalty H(l)=0.1994 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.6 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=4.99 and verified loop-free reroutes for 2 flow(s)."
+    },
+    {
+      "report_id": "RCA-0094",
+      "timestamp": 1796736013.524502,
+      "trigger_type": "BROWNOUT_DEGRADATION",
+      "link": [
+        1,
+        2
+      ],
+      "loss_rate": 0.5416666666666666,
+      "jitter_ms": 0.0,
+      "drop_delta": 26,
+      "tx_bytes_mbps": 0.32923351083940244,
+      "health_score": 0.456083,
+      "dynamic_cost": 10.1217,
+      "consecutive_samples": 3,
+      "detection_time_ms": 750.0,
+      "verification_latency_ms": 0.9189,
+      "total_convergence_ms": 759.135,
+      "affected_flows": [
+        {
+          "timestamp": 1796736013.5167232,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "FLOW-10.0.0.1->10.0.0.4",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4642,
+          "status": "HEALED"
+        },
+        {
+          "timestamp": 1796736013.521124,
+          "reason": "BROWNOUT_DEGRADATION",
+          "flow_id": "INTENT-0005",
+          "src_ip": "10.0.0.1",
+          "dst_ip": "10.0.0.4",
+          "failed_link": [
+            1,
+            2
+          ],
+          "failed_node": null,
+          "old_path": [
+            1,
+            2,
+            4
+          ],
+          "new_path": [
+            1,
+            3,
+            4
+          ],
+          "relaxed_waypoint": false,
+          "verified": true,
+          "verification_latency_ms": 0.4547,
+          "status": "HEALED"
+        }
+      ],
+      "root_cause_summary": "Gray-failure brownout detected on link s1->s2: loss=54.2%, jitter=0.0 ms, drop_delta=26 pkts/250ms yielded composite health penalty H(l)=0.4561 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 0.3 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=10.12 and verified loop-free reroutes for 2 flow(s)."
+    }
+  ]
+}

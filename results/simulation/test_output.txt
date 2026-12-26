@@ -1,0 +1,7 @@
+test_all (test_veriheal.TestVeriHealSuite.test_all) ... [ALERT] Hard link failure detected: s1 <-> s2
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.381s
+
+OK

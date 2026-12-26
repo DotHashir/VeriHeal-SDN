@@ -1,0 +1,63 @@
+{
+  "experiment": "E3_Hardware_Verifier_and_Controller_Overhead",
+  "timestamp": "2026-12-08T13:27:38+0100",
+  "platform": {
+    "machine": "aarch64",
+    "processor": "aarch64",
+    "python": "3.8.10",
+    "node": "nano"
+  },
+  "verifier_scalability": {
+    "100_rules": {
+      "installed_rules": 100,
+      "mean_latency_ms": 0.7762,
+      "std_ms": 0.0523,
+      "ci95_ms": 0.0195
+    },
+    "250_rules": {
+      "installed_rules": 250,
+      "mean_latency_ms": 1.4722,
+      "std_ms": 0.0455,
+      "ci95_ms": 0.017
+    },
+    "500_rules": {
+      "installed_rules": 500,
+      "mean_latency_ms": 2.588,
+      "std_ms": 0.0692,
+      "ci95_ms": 0.0259
+    },
+    "750_rules": {
+      "installed_rules": 750,
+      "mean_latency_ms": 3.7285,
+      "std_ms": 0.0735,
+      "ci95_ms": 0.0275
+    },
+    "1000_rules": {
+      "installed_rules": 1000,
+      "mean_latency_ms": 4.9079,
+      "std_ms": 0.1211,
+      "ci95_ms": 0.0452
+    },
+    "H3_passed": true
+  },
+  "daemon_overhead": {
+    "ryu_controller": {
+      "running": true,
+      "mean_cpu_pct": 5.263,
+      "max_rss_mb": 55.38
+    },
+    "ollama_server": {
+      "running": false,
+      "mean_cpu_pct": 0.0,
+      "max_rss_mb": 0.0
+    }
+  },
+  "jetson_tegrastats": {
+    "available": true,
+    "samples": 187,
+    "peak_ram_mb": 1042,
+    "mean_ram_mb": 1006.0,
+    "peak_gpu_util_pct": 0,
+    "mean_power_watts": null
+  }
+}

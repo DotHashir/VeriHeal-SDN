@@ -1,0 +1,263 @@
+{
+  "experiment": "E2_Hardware_Brownout_Comparison",
+  "timestamp": "2026-12-21T11:29:39+0500",
+  "controller_url": "http://192.168.10.20:8080",
+  "duration_s": 20,
+  "fault_window_s": [
+    4,
+    16
+  ],
+  "interface": "s1-eth3",
+  "scenarios": {
+    "5pct_loss_4ms_jitter": {
+      "B1": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 25030.7849,
+          "ci95": 961.594
+        },
+        "pdr_pct": {
+          "mean": 99.998,
+          "ci95": 0.0002
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "B2": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 52437.0399,
+          "ci95": 15350.2035
+        },
+        "pdr_pct": {
+          "mean": 99.9993,
+          "ci95": 0.0006
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "P": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 26476.5163,
+          "ci95": 2862.1099
+        },
+        "pdr_pct": {
+          "mean": 99.9814,
+          "ci95": 0.0129
+        },
+        "convergence_ms": {
+          "mean": 759.0055,
+          "ci95": 0.3244
+        },
+        "reroute_triggered_count": 2
+      }
+    },
+    "10pct_loss_6ms_jitter": {
+      "B1": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 25742.4529,
+          "ci95": 225.1784
+        },
+        "pdr_pct": {
+          "mean": 99.999,
+          "ci95": 0.0004
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "B2": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 60415.7678,
+          "ci95": 2095.1552
+        },
+        "pdr_pct": {
+          "mean": 99.9989,
+          "ci95": 0.0007
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "P": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 38722.2104,
+          "ci95": 11524.1295
+        },
+        "pdr_pct": {
+          "mean": 99.9953,
+          "ci95": 0.004
+        },
+        "convergence_ms": {
+          "mean": 1629.724,
+          "ci95": 1714.5394
+        },
+        "reroute_triggered_count": 2
+      }
+    },
+    "20pct_loss_10ms_jitter": {
+      "B1": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 25037.1338,
+          "ci95": 93.0942
+        },
+        "pdr_pct": {
+          "mean": 99.999,
+          "ci95": 0.0006
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "B2": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 56065.1567,
+          "ci95": 2587.3715
+        },
+        "pdr_pct": {
+          "mean": 99.9977,
+          "ci95": 0.0022
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "P": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 32773.7065,
+          "ci95": 421.3227
+        },
+        "pdr_pct": {
+          "mean": 99.9937,
+          "ci95": 0.001
+        },
+        "convergence_ms": {
+          "mean": 756.6605,
+          "ci95": 3.0919
+        },
+        "reroute_triggered_count": 2
+      }
+    },
+    "30pct_loss_15ms_jitter": {
+      "B1": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 23718.6421,
+          "ci95": 63.6469
+        },
+        "pdr_pct": {
+          "mean": 99.9987,
+          "ci95": 0.0001
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "B2": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 54930.0565,
+          "ci95": 2702.2984
+        },
+        "pdr_pct": {
+          "mean": 99.9956,
+          "ci95": 0.0037
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "P": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 30376.273,
+          "ci95": 3705.8027
+        },
+        "pdr_pct": {
+          "mean": 99.9931,
+          "ci95": 0.0065
+        },
+        "convergence_ms": {
+          "mean": 1633.821,
+          "ci95": 1707.501
+        },
+        "reroute_triggered_count": 2
+      }
+    },
+    "0pct_loss_15ms_jitter_only": {
+      "B1": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 26021.2772,
+          "ci95": 109.0156
+        },
+        "pdr_pct": {
+          "mean": 99.999,
+          "ci95": 0.0004
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "B2": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 57562.4666,
+          "ci95": 11359.6738
+        },
+        "pdr_pct": {
+          "mean": 99.9981,
+          "ci95": 0.0018
+        },
+        "convergence_ms": {
+          "mean": null,
+          "ci95": null
+        },
+        "reroute_triggered_count": 0
+      },
+      "P": {
+        "completed_trials": 2,
+        "goodput_mbps": {
+          "mean": 47385.2924,
+          "ci95": 22108.8656
+        },
+        "pdr_pct": {
+          "mean": 99.9966,
+          "ci95": 0.0026
+        },
+        "convergence_ms": {
+          "mean": 1630.1185,
+          "ci95": 1715.1735
+        },
+        "reroute_triggered_count": 2
+      }
+    }
+  }
+}

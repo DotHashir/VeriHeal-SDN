@@ -1,0 +1,28 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Large local bundles, LLM weights & archives (never push to Git)
+offline_usb_bundle/
+archives/
+*.gguf
+*.tar.gz
+*.tgz
+
+# Editor & office lock files
+.~lock.*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

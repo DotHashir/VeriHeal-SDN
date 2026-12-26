@@ -1,0 +1,44 @@
+============================================================================
+  VeriHeal-SDN: Verified Intent & Multi-Metric Self-Healing Simulation
+============================================================================
+
+[STEP 1] Verified Intent Translation (5 Categories + Closed-Loop Repair)
+  * Intent: "Block HTTP traffic from h2 to h3"
+    -> [INSTALLED_VERIFIED] category=ACL, action=BLOCK, priority=200, retries=0, verify_latency=0.024 ms
+  * Intent: "Prioritize VoIP traffic from h1 to h4"
+    -> [INSTALLED_VERIFIED] category=QOS, action=PRIORITIZE, priority=150, retries=0, verify_latency=0.060 ms
+  * Intent: "Rate limit iperf traffic from h1 to h4 to 10 Mbps"
+    -> [INSTALLED_VERIFIED] category=RATE_LIMIT, action=RATE_LIMIT, priority=160, retries=0, verify_latency=0.042 ms
+  * Intent: "Route traffic from h1 to h3 via s3"
+    -> [INSTALLED_VERIFIED] category=PATH_PREFERENCE, action=WAYPOINT, priority=120, retries=0, verify_latency=0.034 ms
+  * Intent: "Isolate host h2 from h4"
+    -> [INSTALLED_VERIFIED] category=ISOLATION, action=ISOLATE, priority=210, retries=0, verify_latency=0.019 ms
+
+[STEP 2] Deterministic Rule Verifier Guardrail Demonstration
+  * Unsafe Prompt : "Block LLDP topology discovery packets 0x88cc on switch s1"
+    -> [REJECTED_BY_VERIFIER] Intercepted invariant=CONTROL_TRAFFIC_BLOCKED: Rule on s1 targets LLDP control frames (eth_type=0x88cc).
+  * Unsafe Prompt : "Force an infinite forwarding loop between s1 and s2 for h1 to h4"
+    -> [REJECTED_BY_VERIFIER] Intercepted invariant=FORWARDING_LOOP: Forwarding loop detected in flow (10.0.0.1 -> 10.0.0.4): s1 -> s2 -> s1.
+
+[STEP 3] Computing Optimal Primary Path for Flow h1 (10.0.0.1) -> h4 (10.0.0.4)
+  * Active Primary Path : ['s1', 's2', 's4']
+  * Per-Switch OutPorts : {'s1': 3, 's2': 2, 's4': 2}
+
+[STEP 4] Injecting Gray-Failure Brownout on Primary Link s1 <-> s2 (20% Loss, 12ms Jitter)
+  * Sample 1 (t=250 ms): H(l)=0.3660, state=HEALTHY, dynamic_cost c(l)=1.00
+  * Sample 2 (t=500 ms): H(l)=0.3660, state=HEALTHY, dynamic_cost c(l)=1.00
+  [OPENFLOW-REPROGRAM] Flow FLOW-h1->h4 (10.0.0.1 -> 10.0.0.4)
+    - Removing stale flow rules on old path: [1, 2, 4]
+    - Installing Verified OpenFlow v1.3 FlowMod on s1: match(ipv4_src=10.0.0.1, ipv4_dst=10.0.0.4) -> OUTPUT:4
+    - Installing Verified OpenFlow v1.3 FlowMod on s3: match(ipv4_src=10.0.0.1, ipv4_dst=10.0.0.4) -> OUTPUT:3
+    - Installing Verified OpenFlow v1.3 FlowMod on s2: match(ipv4_src=10.0.0.1, ipv4_dst=10.0.0.4) -> OUTPUT:2
+    - Installing Verified OpenFlow v1.3 FlowMod on s4: match(ipv4_src=10.0.0.1, ipv4_dst=10.0.0.4) -> OUTPUT:2
+  * Sample 3 (t=750 ms): H(l)=0.3660, state=DEGRADED, dynamic_cost c(l)=8.32
+    -> [SELF-HEALED] HEALED via verified path [1, 3, 2, 4] (verify=0.040 ms)
+
+  [ROOT-CAUSE REPORT RCA-0001]:
+    Gray-failure brownout detected on link s1->s2: loss=20.0%, jitter=12.0 ms, drop_delta=35 pkts/250ms yielded composite health penalty H(l)=0.3660 > theta_high=0.05 for 3 consecutive 250ms samples (750 ms). Note: measured throughput fell to 19.5 Mbps due to TCP backoff, which would mislead a tx_bytes balancer (B2), whereas VeriHeal-SDN raised link cost to c(l)=8.32 and verified loop-free reroutes for 1 flow(s).
+    Total Convergence Time: 750.10 ms
+  * New Active Path     : ['s1', 's3', 's2', 's4']
+  * New Switch OutPorts : {'s1': 4, 's3': 3, 's2': 2, 's4': 2}
+============================================================================
