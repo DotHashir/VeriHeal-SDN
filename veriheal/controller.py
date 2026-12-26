@@ -27,6 +27,7 @@ Usage with Ryu Manager:
 """
 
 from dataclasses import asdict
+import hashlib
 import json
 import logging
 import os
@@ -103,6 +104,7 @@ except ImportError:  # pragma: no cover - fallback stubs when Ryu is not install
         OFPCML_NO_BUFFER = 0xFFFF
         OFPIT_APPLY_ACTIONS = 1
         OFPFC_DELETE = 3
+        OFPTT_ALL = 0xFF
         OFPP_ANY = 0xFFFFFFFF
         OFPG_ANY = 0xFFFFFFFF
 
@@ -230,6 +232,13 @@ class VeriHealController(app_manager.RyuApp):
         self.add_flow(datapath, priority=50, match=probe_match, actions=actions)
         self.logger.info("Installed table-miss & active probe flow entries on switch s%s", datapath.id)
 
+    @staticmethod
+    def _cookie_for_id(identifier: str) -> int:
+        """Derives a deterministic non-zero 64-bit OpenFlow cookie for a flow/intent ID."""
+        digest = hashlib.blake2b(identifier.encode("utf-8"), digest_size=8).digest()
+        cookie = int.from_bytes(digest, "big")
+        return cookie if cookie != 0 else 1
+
     def add_flow(
         self,
         datapath: Any,
@@ -239,6 +248,7 @@ class VeriHealController(app_manager.RyuApp):
         buffer_id: Optional[int] = None,
         idle_timeout: int = 0,
         hard_timeout: int = 0,
+        cookie: int = 0,
     ) -> None:
         """Helper to push an OpenFlow v1.3 OFPFlowMod rule to a switch."""
         ofproto = datapath.ofproto
@@ -250,6 +260,7 @@ class VeriHealController(app_manager.RyuApp):
         if buffer_id is not None:
             mod = parser.OFPFlowMod(
                 datapath=datapath,
+                cookie=cookie,
                 buffer_id=buffer_id,
                 priority=priority,
                 idle_timeout=idle_timeout,
@@ -260,12 +271,29 @@ class VeriHealController(app_manager.RyuApp):
         else:
             mod = parser.OFPFlowMod(
                 datapath=datapath,
+                cookie=cookie,
                 priority=priority,
                 idle_timeout=idle_timeout,
                 hard_timeout=hard_timeout,
                 match=match,
                 instructions=inst,
             )
+        datapath.send_msg(mod)
+
+    def delete_flow_by_cookie(self, datapath: Any, cookie: int) -> None:
+        """Deletes only OpenFlow rules tagged with `cookie`, preserving unrelated ACL/security rules."""
+        ofproto = datapath.ofproto
+        parser = datapath.ofproto_parser
+        mod = parser.OFPFlowMod(
+            datapath=datapath,
+            cookie=cookie,
+            cookie_mask=0xFFFFFFFFFFFFFFFF,
+            table_id=getattr(ofproto, "OFPTT_ALL", 0xFF),
+            command=ofproto.OFPFC_DELETE,
+            out_port=ofproto.OFPP_ANY,
+            out_group=ofproto.OFPG_ANY,
+            match=parser.OFPMatch(),
+        )
         datapath.send_msg(mod)
 
     def delete_flow_between(self, datapath: Any, src_ip: str, dst_ip: str) -> None:
@@ -823,7 +851,8 @@ class VeriHealController(app_manager.RyuApp):
         path: List[int],
         intent: Optional[ParsedIntent] = None,
     ) -> None:
-        """Installs forward OpenFlow rules along every hop in `path`."""
+        """Installs forward OpenFlow rules along every hop in `path`, preserving QoS/rate-limit/L4 metadata."""
+        cookie = flow.metadata.setdefault("cookie", self._cookie_for_id(flow.flow_id))
         hop_ports = self.healing_engine.get_Path_ports(path, flow.dst_ip)
         for dpid, out_port in hop_ports.items():
             dp = self.datapaths.get(dpid)
@@ -831,18 +860,35 @@ class VeriHealController(app_manager.RyuApp):
                 continue
             if intent is not None:
                 self.intent_parser.install_on_datapath(
-                    dp, intent, out_port=out_port
+                    dp, intent, out_port=out_port, cookie=cookie
                 )
             else:
                 parser = dp.ofproto_parser
-                match = parser.OFPMatch(
-                    eth_type=0x0800,
-                    ipv4_src=flow.src_ip,
-                    ipv4_dst=flow.dst_ip,
+                match_fields = dict(
+                    flow.metadata.get(
+                        "match",
+                        {
+                            "eth_type": 0x0800,
+                            "ipv4_src": flow.src_ip,
+                            "ipv4_dst": flow.dst_ip,
+                        },
+                    )
                 )
-                actions = [parser.OFPActionOutput(out_port)]
+                match = parser.OFPMatch(**match_fields)
+                actions: List[Any] = []
+                for act in flow.metadata.get("prefix_actions", []):
+                    act_type = str(act.get("type", "")).upper()
+                    if act_type == "SET_QUEUE":
+                        actions.append(parser.OFPActionSetQueue(act["queue_id"]))
+                    elif act_type == "METER" and hasattr(parser, "OFPActionSetQueue"):
+                        actions.append(parser.OFPActionSetQueue(2))
+                actions.append(parser.OFPActionOutput(out_port))
                 self.add_flow(
-                    dp, priority=flow.priority, match=match, actions=actions
+                    dp,
+                    priority=flow.priority,
+                    match=match,
+                    actions=actions,
+                    cookie=cookie,
                 )
 
     def _on_flow_rerouted(
@@ -852,10 +898,14 @@ class VeriHealController(app_manager.RyuApp):
         Callback invoked by `SelfHealingEngine` when a link failure or brownout
         invalidates `old_path` and a verified backup path `new_path` is selected.
         """
+        cookie = flow.metadata.get("cookie")
         for dpid in old_path:
             dp = self.datapaths.get(dpid)
             if dp is not None:
-                self.delete_flow_between(dp, flow.src_ip, flow.dst_ip)
+                if cookie is not None:
+                    self.delete_flow_by_cookie(dp, cookie)
+                else:
+                    self.delete_flow_between(dp, flow.src_ip, flow.dst_ip)
 
         self._program_path_flows(flow, new_path)
 

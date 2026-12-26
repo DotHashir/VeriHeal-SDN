@@ -1154,6 +1154,7 @@ class IntentParser:
         datapath: Any,
         intent: ParsedIntent,
         out_port: Optional[int] = None,
+        cookie: int = 0,
     ) -> Any:
         """
         Builds and sends an OpenFlow v1.3 OFPFlowMod message onto a live Ryu datapath.
@@ -1178,6 +1179,7 @@ class IntentParser:
         inst = [parser.OFPInstructionActions(ofproto.OFPIT_APPLY_ACTIONS, of_actions)]
         mod = parser.OFPFlowMod(
             datapath=datapath,
+            cookie=cookie,
             priority=spec["priority"],
             match=match,
             instructions=inst,

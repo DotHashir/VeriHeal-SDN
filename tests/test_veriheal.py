@@ -534,6 +534,57 @@ class TestVeriHealFeatures(unittest.TestCase):
         self.assertEqual(out_bad["status"], "REJECTED")
         self.assertEqual(out_bad["retries_used"], 0)
 
+    def test_17_reroute_preserves_qos_and_uses_cookie_deletion(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        for dpid in (1, 2, 3, 4):
+            ctrl.datapaths[dpid] = MockDatapath(dpid)
+
+        # Install a VoIP QoS flow (UDP/5060 + SET_QUEUE:1) between h1 and h4
+        res = ctrl.apply_natural_language_intent(
+            "Prioritize VoIP traffic from h1 to h4", use_verifier=True
+        )
+        self.assertTrue(res["verification_passed"])
+        self.assertEqual(res["installed_switches"], [1, 2, 4])
+
+        # Record initial cookie and clear message history before triggering brownout reroute
+        flow = next(iter(ctrl.healing_engine.active_flows.values()))
+        cookie = flow.metadata.get("cookie")
+        self.assertIsNotNone(cookie)
+        for dp in ctrl.datapaths.values():
+            dp.installed_msgs.clear()
+
+        # Trigger brownout on s1->s2 so flow reroutes to [1, 3, 4]
+        events = ctrl.inject_brownout_telemetry(
+            1, 2, loss_rate=0.20, jitter_ms=15.0, drop_delta=35, samples=3
+        )
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["status"], "HEALED")
+
+        # 1. Old path deletion on s2 must be cookie-scoped (never wildcard-deleting ACLs for h1->h4)
+        s2_deletes = [
+            m
+            for m in ctrl.datapaths[2].installed_msgs
+            if m.get("command") == ctrl.datapaths[2].ofproto.OFPFC_DELETE
+        ]
+        self.assertEqual(len(s2_deletes), 1)
+        self.assertEqual(s2_deletes[0]["cookie"], cookie)
+        self.assertEqual(s2_deletes[0]["cookie_mask"], 0xFFFFFFFFFFFFFFFF)
+
+        # 2. New path rule on s3 must preserve L4 VoIP match (ip_proto=17, udp_dst=5060) and SET_QUEUE:1
+        s3_adds = [
+            m
+            for m in ctrl.datapaths[3].installed_msgs
+            if m.get("command") != ctrl.datapaths[3].ofproto.OFPFC_DELETE
+        ]
+        self.assertEqual(len(s3_adds), 1)
+        self.assertEqual(s3_adds[0]["match"].get("ip_proto"), 17)
+        self.assertEqual(s3_adds[0]["match"].get("udp_dst"), 5060)
+        self.assertEqual(s3_adds[0]["cookie"], cookie)
+        s3_actions = s3_adds[0]["instructions"][0]["actions"]
+        self.assertIn({"type": "SET_QUEUE", "queue_id": 1}, s3_actions)
+        self.assertTrue(any(a.get("type") == "OUTPUT" for a in s3_actions))
+
 
 if __name__ == "__main__":
     unittest.main()

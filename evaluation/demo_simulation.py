@@ -36,6 +36,7 @@ class MockDatapath:
     class _OfProto:
         OFPIT_APPLY_ACTIONS = 1
         OFPFC_DELETE = 3
+        OFPTT_ALL = 0xFF
         OFPP_ANY = 0xFFFFFFFF
         OFPG_ANY = 0xFFFFFFFF
         OFPP_CONTROLLER = 0xFFFFFFFD
