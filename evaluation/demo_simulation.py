@@ -37,6 +37,9 @@ class MockDatapath:
         OFPIT_APPLY_ACTIONS = 1
         OFPFC_DELETE = 3
         OFPTT_ALL = 0xFF
+        OFPMC_ADD = 0
+        OFPMC_MODIFY = 1
+        OFPMF_KBPS = 1
         OFPP_ANY = 0xFFFFFFFF
         OFPG_ANY = 0xFFFFFFFF
         OFPP_CONTROLLER = 0xFFFFFFFD
@@ -62,6 +65,18 @@ class MockDatapath:
         @staticmethod
         def OFPInstructionActions(inst_type: int, actions: List[Any]) -> Dict[str, Any]:
             return {"inst_type": inst_type, "actions": actions}
+
+        @staticmethod
+        def OFPInstructionMeter(meter_id: int) -> Dict[str, Any]:
+            return {"inst_type": "METER", "meter_id": meter_id}
+
+        @staticmethod
+        def OFPMeterBandDrop(rate: int, burst_size: int = 0) -> Dict[str, Any]:
+            return {"type": "DROP", "rate": rate, "burst_size": burst_size}
+
+        @staticmethod
+        def OFPMeterMod(**kwargs: Any) -> Dict[str, Any]:
+            return {"msg_type": "OFPMeterMod", **kwargs}
 
         @staticmethod
         def OFPFlowMod(**kwargs: Any) -> Dict[str, Any]:

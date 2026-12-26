@@ -717,6 +717,67 @@ class TestVeriHealFeatures(unittest.TestCase):
             {"FLOW-ROLLBACK-s1", "FLOW-ROLLBACK-s2", "FLOW-ROLLBACK-s4"},
         )
 
+    def test_20_openflow_meter_mod_and_instruction_preserved_on_reroute(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        for dpid in (1, 2, 3, 4):
+            ctrl.datapaths[dpid] = MockDatapath(dpid)
+
+        # Install a 10 Mbps (10000 kbps) rate-limit intent from h1 to h4
+        res = ctrl.apply_natural_language_intent(
+            "Rate limit iperf traffic from h1 to h4 to 10 Mbps", use_verifier=True
+        )
+        self.assertTrue(res["verification_passed"])
+        self.assertEqual(res["installed_switches"], [1, 2, 4])
+
+        # Verify OFPMeterMod (rate=10000 kbps) and OFPInstructionMeter were sent to s1
+        s1_meters = [
+            m for m in ctrl.datapaths[1].installed_msgs if m.get("msg_type") == "OFPMeterMod"
+        ]
+        s1_flows = [
+            m for m in ctrl.datapaths[1].installed_msgs if m.get("msg_type") != "OFPMeterMod"
+        ]
+        self.assertEqual(len(s1_meters), 1)
+        self.assertEqual(s1_meters[0]["bands"][0]["rate"], 10000)
+        self.assertEqual(s1_meters[0]["command"], ctrl.datapaths[1].ofproto.OFPMC_ADD)
+        self.assertEqual(len(s1_flows), 1)
+        self.assertTrue(
+            any(
+                inst.get("inst_type") == "METER"
+                and inst.get("meter_id") == s1_meters[0]["meter_id"]
+                for inst in s1_flows[0]["instructions"]
+            )
+        )
+
+        # Trigger brownout on s1->s2 -> reroute to s3 must also install OFPMeterMod + OFPInstructionMeter on s3
+        for dp in ctrl.datapaths.values():
+            dp.installed_msgs.clear()
+        events = ctrl.inject_brownout_telemetry(
+            1, 2, loss_rate=0.20, jitter_ms=15.0, drop_delta=35, samples=3
+        )
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["status"], "HEALED")
+
+        s3_meters = [
+            m for m in ctrl.datapaths[3].installed_msgs if m.get("msg_type") == "OFPMeterMod"
+        ]
+        s3_flows = [
+            m
+            for m in ctrl.datapaths[3].installed_msgs
+            if m.get("msg_type") != "OFPMeterMod"
+            and m.get("command") != ctrl.datapaths[3].ofproto.OFPFC_DELETE
+        ]
+        self.assertEqual(len(s3_meters), 1)
+        self.assertEqual(s3_meters[0]["bands"][0]["rate"], 10000)
+        self.assertEqual(len(s3_flows), 1)
+        self.assertTrue(
+            any(
+                inst.get("inst_type") == "METER"
+                and inst.get("meter_id") == s3_meters[0]["meter_id"]
+                for inst in s3_flows[0]["instructions"]
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1154,6 +1154,54 @@ class IntentParser:
             "attempt_history": attempt_history,
         }
 
+    @staticmethod
+    def install_meter_on_datapath(
+        datapath: Any,
+        rate_kbps: int,
+        meter_id: Optional[int] = None,
+    ) -> Optional[int]:
+        """
+        Installs or updates an OpenFlow v1.3 OFPMeterMod drop band for `rate_kbps`
+        on `datapath` and returns the meter_id, or None if the datapath parser
+        does not support OpenFlow 1.3 meters.
+        """
+        ofproto = datapath.ofproto
+        parser = datapath.ofproto_parser
+        if not (
+            hasattr(parser, "OFPMeterMod")
+            and hasattr(parser, "OFPMeterBandDrop")
+            and hasattr(parser, "OFPInstructionMeter")
+        ):
+            return None
+
+        resolved_rate = max(1, int(rate_kbps))
+        resolved_id = (
+            int(meter_id)
+            if meter_id is not None and int(meter_id) > 0
+            else min(resolved_rate, 0xFFFF0000)
+        )
+        installed_set = getattr(datapath, "_veriheal_installed_meters", None)
+        if installed_set is None:
+            installed_set = set()
+            setattr(datapath, "_veriheal_installed_meters", installed_set)
+
+        if resolved_id in installed_set:
+            command = getattr(ofproto, "OFPMC_MODIFY", 1)
+        else:
+            command = getattr(ofproto, "OFPMC_ADD", 0)
+            installed_set.add(resolved_id)
+
+        band = parser.OFPMeterBandDrop(rate=resolved_rate, burst_size=0)
+        meter_mod = parser.OFPMeterMod(
+            datapath=datapath,
+            command=command,
+            flags=getattr(ofproto, "OFPMF_KBPS", 1),
+            meter_id=resolved_id,
+            bands=[band],
+        )
+        datapath.send_msg(meter_mod)
+        return resolved_id
+
     def install_on_datapath(
         self,
         datapath: Any,
@@ -1162,7 +1210,8 @@ class IntentParser:
         cookie: int = 0,
     ) -> Any:
         """
-        Builds and sends an OpenFlow v1.3 OFPFlowMod message onto a live Ryu datapath.
+        Builds and sends an OpenFlow v1.3 OFPFlowMod (and OFPMeterMod when
+        rate-limiting) onto a live Ryu datapath.
         Returns the constructed OFPFlowMod message for logging/testing.
         """
         ofproto = datapath.ofproto
@@ -1171,17 +1220,28 @@ class IntentParser:
 
         match = parser.OFPMatch(**spec["match"])
         of_actions = []
+        meter_ids: List[int] = []
         for act in spec["actions"]:
             if act["type"] == "SET_QUEUE":
                 of_actions.append(parser.OFPActionSetQueue(act["queue_id"]))
             elif act["type"] == "METER":
-                if hasattr(parser, "OFPActionSetQueue"):
-                    # Fallback queue mapping when hardware meter instruction is emulated
+                rate = int(act.get("rate_kbps", intent.rate_kbps or 10000))
+                mid = self.install_meter_on_datapath(
+                    datapath, rate_kbps=rate, meter_id=act.get("meter_id")
+                )
+                if mid is not None:
+                    meter_ids.append(mid)
+                elif hasattr(parser, "OFPActionSetQueue"):
                     of_actions.append(parser.OFPActionSetQueue(2))
             elif act["type"] == "OUTPUT":
                 of_actions.append(parser.OFPActionOutput(act["port"]))
 
-        inst = [parser.OFPInstructionActions(ofproto.OFPIT_APPLY_ACTIONS, of_actions)]
+        inst: List[Any] = [
+            parser.OFPInstructionActions(ofproto.OFPIT_APPLY_ACTIONS, of_actions)
+        ]
+        for mid in meter_ids:
+            inst.append(parser.OFPInstructionMeter(mid))
+
         mod = parser.OFPFlowMod(
             datapath=datapath,
             cookie=cookie,

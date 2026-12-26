@@ -105,6 +105,9 @@ except ImportError:  # pragma: no cover - fallback stubs when Ryu is not install
         OFPIT_APPLY_ACTIONS = 1
         OFPFC_DELETE = 3
         OFPTT_ALL = 0xFF
+        OFPMC_ADD = 0
+        OFPMC_MODIFY = 1
+        OFPMF_KBPS = 1
         OFPP_ANY = 0xFFFFFFFF
         OFPG_ANY = 0xFFFFFFFF
 
@@ -249,14 +252,17 @@ class VeriHealController(app_manager.RyuApp):
         idle_timeout: int = 0,
         hard_timeout: int = 0,
         cookie: int = 0,
+        extra_instructions: Optional[List[Any]] = None,
     ) -> None:
         """Helper to push an OpenFlow v1.3 OFPFlowMod rule to a switch."""
         ofproto = datapath.ofproto
         parser = datapath.ofproto_parser
 
-        inst = [
+        inst: List[Any] = [
             parser.OFPInstructionActions(ofproto.OFPIT_APPLY_ACTIONS, actions)
         ]
+        if extra_instructions:
+            inst.extend(extra_instructions)
         if buffer_id is not None:
             mod = parser.OFPFlowMod(
                 datapath=datapath,
@@ -728,12 +734,20 @@ class VeriHealController(app_manager.RyuApp):
                     parser = dp.ofproto_parser
                     match = parser.OFPMatch(**rule.match)
                     actions: List[Any] = []
+                    extra_inst: List[Any] = []
                     for act in rule.actions:
                         act_type = str(act.get("type", "")).upper()
                         if act_type == "SET_QUEUE":
                             actions.append(parser.OFPActionSetQueue(act["queue_id"]))
-                        elif act_type == "METER" and hasattr(parser, "OFPActionSetQueue"):
-                            actions.append(parser.OFPActionSetQueue(2))
+                        elif act_type == "METER":
+                            rate = int(act.get("rate_kbps", 10000))
+                            mid = IntentParser.install_meter_on_datapath(
+                                dp, rate_kbps=rate, meter_id=act.get("meter_id")
+                            )
+                            if mid is not None:
+                                extra_inst.append(parser.OFPInstructionMeter(mid))
+                            elif hasattr(parser, "OFPActionSetQueue"):
+                                actions.append(parser.OFPActionSetQueue(2))
                         elif act_type == "OUTPUT" and "port" in act:
                             actions.append(parser.OFPActionOutput(act["port"]))
                     self.add_flow(
@@ -742,6 +756,7 @@ class VeriHealController(app_manager.RyuApp):
                         match=match,
                         actions=actions,
                         cookie=cookie,
+                        extra_instructions=extra_inst,
                     )
                     installed_switches.append(rule.dpid)
                 except Exception:
@@ -901,12 +916,20 @@ class VeriHealController(app_manager.RyuApp):
                 )
                 match = parser.OFPMatch(**match_fields)
                 actions: List[Any] = []
+                extra_inst: List[Any] = []
                 for act in flow.metadata.get("prefix_actions", []):
                     act_type = str(act.get("type", "")).upper()
                     if act_type == "SET_QUEUE":
                         actions.append(parser.OFPActionSetQueue(act["queue_id"]))
-                    elif act_type == "METER" and hasattr(parser, "OFPActionSetQueue"):
-                        actions.append(parser.OFPActionSetQueue(2))
+                    elif act_type == "METER":
+                        rate = int(act.get("rate_kbps", 10000))
+                        mid = IntentParser.install_meter_on_datapath(
+                            dp, rate_kbps=rate, meter_id=act.get("meter_id")
+                        )
+                        if mid is not None:
+                            extra_inst.append(parser.OFPInstructionMeter(mid))
+                        elif hasattr(parser, "OFPActionSetQueue"):
+                            actions.append(parser.OFPActionSetQueue(2))
                 actions.append(parser.OFPActionOutput(out_port))
                 self.add_flow(
                     dp,
@@ -914,6 +937,7 @@ class VeriHealController(app_manager.RyuApp):
                     match=match,
                     actions=actions,
                     cookie=cookie,
+                    extra_instructions=extra_inst,
                 )
 
     def _on_flow_rerouted(
