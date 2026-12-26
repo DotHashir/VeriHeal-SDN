@@ -40,6 +40,13 @@ async function apiPost(url, payload) {
   return data;
 }
 
+async function apiDelete(url) {
+  const res = await fetch(url, { method: "DELETE" });
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
 function showToast(msg, isError = false) {
   const el = document.getElementById("toast-bar");
   el.textContent = msg;
@@ -527,6 +534,11 @@ function renderIntentHistory(s) {
     list.innerHTML = `<div class="empty-state">No intents compiled in this session yet.</div>`;
     return;
   }
+  const activeIntentIds = new Set(
+    (s.installed_rules_list || []).map((r) => r.intent_id).filter(Boolean)
+  );
+  Object.keys(s.active_flows || {}).forEach((fid) => activeIntentIds.add(fid));
+
   list.innerHTML = items
     .map((item, idx) => {
       const rejected =
@@ -536,15 +548,38 @@ function renderIntentHistory(s) {
         : item.unsafe_installed
         ? "is-degraded"
         : "is-healthy";
+      const canUninstall =
+        !rejected && item.intent_id && activeIntentIds.has(item.intent_id);
+      const uninstallBtn = canUninstall
+        ? `<button type="button" class="btn-uninstall" data-intent-id="${escapeHtml(item.intent_id)}">Uninstall</button>`
+        : "";
       return `<div class="history-item" data-idx="${idx}">
         <div class="history-top">
           <span class="state-pill ${cls}" style="font-size:11px;padding:2px 7px">${escapeHtml(item.status)}</span>
           <span class="mono history-sub">${item.use_verifier ? "P (verified)" : "B3 (unverified)"} · retries=${item.retries_used ?? 0}</span>
+          ${uninstallBtn}
         </div>
         <div class="history-prompt">${escapeHtml(item.prompt)}</div>
       </div>`;
     })
     .join("");
+
+  list.querySelectorAll(".btn-uninstall").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const intentId = btn.dataset.intentId;
+      if (!intentId) return;
+      try {
+        const res = await apiDelete(`/api/intent/${encodeURIComponent(intentId)}`);
+        showToast(
+          `Uninstalled ${intentId} (${res.removed_rules_count ?? 0} rule(s) removed).`
+        );
+        await refreshStatus();
+      } catch (err) {
+        showToast(`Failed to uninstall ${intentId}: ${err.message}`, true);
+      }
+    });
+  });
 
   list.querySelectorAll(".history-item").forEach((el) => {
     el.addEventListener("click", () => {
