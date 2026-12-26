@@ -171,6 +171,7 @@ class ActiveFlowPath:
     dst_dpid: int
     current_path: List[int]
     waypoint_dpid: Optional[int] = None
+    avoid_dpid: Optional[int] = None
     priority: int = 100
     last_healed_ts: Optional[float] = None
     heal_count: int = 0
@@ -439,44 +440,66 @@ class SelfHealingEngine:
     # ------------------------------------------------------------------
     # Path Computation
     # ------------------------------------------------------------------
+    def _graph_excluding(self, excluded_dpid: int) -> Any:
+        """Returns a DiGraph view/copy without `excluded_dpid` (works with NetworkX and fallback)."""
+        g = nx.DiGraph()
+        for n in self.graph.nodes():
+            if n != excluded_dpid:
+                g.add_node(n)
+        for u, v, edata in self.graph.edges(data=True):
+            if u != excluded_dpid and v != excluded_dpid:
+                g.add_edge(u, v, **edata)
+        return g
+
     def compute_path(
         self,
         src_dpid: int,
         dst_dpid: int,
         waypoint_dpid: Optional[int] = None,
+        avoid_dpid: Optional[int] = None,
     ) -> Optional[List[int]]:
         """
         Computes a loop-free shortest path from `src_dpid` to `dst_dpid` using
         Dijkstra's algorithm on the current edge `weight` (`c(l)`).
-        If `waypoint_dpid` is specified, computes `src -> waypoint -> dst`.
+        Supports optional `waypoint_dpid` (`src -> waypoint -> dst`) and
+        topology-agnostic `avoid_dpid` exclusion.
         Returns None if no loop-free path exists.
         """
         if src_dpid not in self.graph or dst_dpid not in self.graph:
             return None
 
+        if avoid_dpid is not None:
+            if avoid_dpid in (src_dpid, dst_dpid) or (
+                waypoint_dpid is not None and avoid_dpid == waypoint_dpid
+            ):
+                return None
+            target_graph = self._graph_excluding(avoid_dpid)
+        else:
+            target_graph = self.graph
+
         try:
             if waypoint_dpid is not None:
-                if waypoint_dpid not in self.graph:
+                if waypoint_dpid not in target_graph:
                     return None
                 leg1 = nx.shortest_path(
-                    self.graph, source=src_dpid, target=waypoint_dpid, weight="weight"
+                    target_graph, source=src_dpid, target=waypoint_dpid, weight="weight"
                 )
                 leg2 = nx.shortest_path(
-                    self.graph, source=waypoint_dpid, target=dst_dpid, weight="weight"
+                    target_graph, source=waypoint_dpid, target=dst_dpid, weight="weight"
                 )
                 combined = leg1[:-1] + leg2
                 # Ensure combined waypoint path is loop-free; if leg1 and leg2 share an intermediate
                 # switch (e.g. bouncing via s2), compute simple path via waypoint excluding duplicates
                 if len(combined) != len(set(combined)):
                     if (
-                        self.graph.has_edge(src_dpid, waypoint_dpid)
-                        and self.graph.has_edge(waypoint_dpid, dst_dpid)
+                        target_graph.has_edge(src_dpid, waypoint_dpid)
+                        and target_graph.has_edge(waypoint_dpid, dst_dpid)
                     ):
                         return [src_dpid, waypoint_dpid, dst_dpid]
                     return None
                 return combined
             return nx.shortest_path(
-                self.graph, source=src_dpid, target=dst_dpid, weight="weight"
+                target_graph, source=src_dpid, target=dst_dpid, weight="weight"
             )
         except (nx.NetworkXNoPath, nx.NodeNotFound):
             return None
@@ -511,6 +534,7 @@ class SelfHealingEngine:
         dst_ip: str,
         waypoint_dpid: Optional[int] = None,
         priority: int = 100,
+        avoid_dpid: Optional[int] = None,
     ) -> Optional[ActiveFlowPath]:
         """
         Computes the initial optimal path for a flow between `src_ip` and `dst_ip`
@@ -522,7 +546,12 @@ class SelfHealingEngine:
 
         src_dpid = self.hosts[src_ip][0]
         dst_dpid = self.hosts[dst_ip][0]
-        path = self.compute_path(src_dpid, dst_dpid, waypoint_dpid=waypoint_dpid)
+        path = self.compute_path(
+            src_dpid,
+            dst_dpid,
+            waypoint_dpid=waypoint_dpid,
+            avoid_dpid=avoid_dpid,
+        )
         if not path:
             logger.error("No initial path available for flow %s", flow_id)
             return None
@@ -535,6 +564,7 @@ class SelfHealingEngine:
             dst_dpid=dst_dpid,
             current_path=path,
             waypoint_dpid=waypoint_dpid,
+            avoid_dpid=avoid_dpid,
             priority=priority,
         )
         self.active_flows[flow_id] = flow
@@ -582,12 +612,17 @@ class SelfHealingEngine:
         for flow_id, flow in self.active_flows.items():
             path_valid = self._is_path_valid(flow.current_path)
             optimal_path = self.compute_path(
-                flow.src_dpid, flow.dst_dpid, waypoint_dpid=flow.waypoint_dpid
+                flow.src_dpid,
+                flow.dst_dpid,
+                waypoint_dpid=flow.waypoint_dpid,
+                avoid_dpid=flow.avoid_dpid,
             )
             relaxed_waypoint = False
-            if optimal_path is None and flow.waypoint_dpid is not None:
+            if optimal_path is None and (
+                flow.waypoint_dpid is not None or flow.avoid_dpid is not None
+            ):
                 optimal_path = self.compute_path(
-                    flow.src_dpid, flow.dst_dpid, waypoint_dpid=None
+                    flow.src_dpid, flow.dst_dpid, waypoint_dpid=None, avoid_dpid=None
                 )
                 relaxed_waypoint = optimal_path is not None
 

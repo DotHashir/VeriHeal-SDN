@@ -914,6 +914,58 @@ class TestVeriHealFeatures(unittest.TestCase):
         self.assertFalse(res_cidr_conflict.passed)
         self.assertTrue(any(v.invariant == "PRIORITY_CONFLICT" for v in res_cidr_conflict.violations))
 
+    def test_23_arbitrary_6_switch_topology_avoid_dpid_and_waypoint_recovery(self) -> None:
+        # Build a 6-switch topology with 3 disjoint core switches (s2, s3, s5) between s1 and s6
+        verifier = RuleVerifier()
+        engine = SelfHealingEngine(verifier=verifier, mode="P")
+        for dpid in (1, 2, 3, 4, 5, 6):
+            engine.add_switch(dpid)
+        engine.register_host("10.0.0.1", 1, 1, "00:00:00:00:00:01")
+        engine.register_host("10.0.0.6", 6, 1, "00:00:00:00:00:06")
+        # Upper cheap path: s1 -> s5 -> s6 (total cost 2)
+        engine.add_link(1, 5, src_port=2, dst_port=1, weight=1.0)
+        engine.add_link(5, 6, src_port=2, dst_port=2, weight=1.0)
+        # Middle path: s1 -> s4 -> s6 (total cost 4)
+        engine.add_link(1, 4, src_port=3, dst_port=1, weight=2.0)
+        engine.add_link(4, 6, src_port=2, dst_port=3, weight=2.0)
+        # Lower path: s1 -> s3 -> s2 -> s6 (total cost 6)
+        engine.add_link(1, 3, src_port=4, dst_port=1, weight=2.0)
+        engine.add_link(3, 2, src_port=2, dst_port=1, weight=2.0)
+        engine.add_link(2, 6, src_port=2, dst_port=4, weight=2.0)
+
+        # 1. Default shortest path uses s5
+        self.assertEqual(engine.compute_path(1, 6), [1, 5, 6])
+
+        # 2. Topology-agnostic `avoid_dpid=5` routes via s4 ([1, 4, 6]) without hardcoding s2/s3
+        self.assertEqual(engine.compute_path(1, 6, avoid_dpid=5), [1, 4, 6])
+
+        # 3. IntentParser `avoid s5` compiles and verifies cleanly on the 6-switch topology
+        parser = IntentParser(host_map={"h1": "10.0.0.1", "h6": "10.0.0.6"})
+        res_avoid = parser.translate_and_verify(
+            "Route TCP traffic from h1 to h6 avoid s5",
+            verifier=verifier,
+            healing_engine=engine,
+            max_retries=3,
+            use_verifier=True,
+        )
+        self.assertTrue(res_avoid["verification_passed"])
+        installed_dpids = [r.dpid for r in res_avoid["candidate_rules"]]
+        self.assertEqual(installed_dpids, [1, 4, 6])
+        self.assertNotIn(5, installed_dpids)
+
+        # 4. Invalid waypoint recovery (`via s99`) clears invalid waypoint and picks optimal [1, 5, 6]
+        verifier.clear_installed_rules()
+        res_wp = parser.translate_and_verify(
+            "Forward ICMP from h1 to h6 via s99",
+            verifier=verifier,
+            healing_engine=engine,
+            max_retries=3,
+            use_verifier=True,
+        )
+        self.assertTrue(res_wp["verification_passed"])
+        self.assertGreaterEqual(res_wp["retries_used"], 1)
+        self.assertEqual([r.dpid for r in res_wp["candidate_rules"]], [1, 5, 6])
+
 
 if __name__ == "__main__":
     unittest.main()

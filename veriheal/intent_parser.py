@@ -838,6 +838,11 @@ class IntentParser:
         src_dpid = healing_engine.hosts[parsed.src_ip][0]
         dst_dpid = healing_engine.hosts[parsed.dst_ip][0]
 
+        # On arbitrary topologies (>4 switches), let `avoid_dpid` drive path exclusion directly
+        # instead of forcing a 4-switch diamond fallback waypoint.
+        if parsed.avoid_dpid is not None and len(healing_engine.graph.nodes()) != 4:
+            wp = override_waypoint
+
         # If waypoint switch does not exist in topology, return a rule referencing it so Verifier flags SCHEMA_ERROR
         if wp is not None and wp not in healing_engine.graph:
             return [
@@ -851,7 +856,12 @@ class IntentParser:
                 )
             ]
 
-        path = healing_engine.compute_path(src_dpid, dst_dpid, waypoint_dpid=wp)
+        path = healing_engine.compute_path(
+            src_dpid,
+            dst_dpid,
+            waypoint_dpid=wp,
+            avoid_dpid=parsed.avoid_dpid,
+        )
         if not path:
             # No path exists (e.g., blackhole / partitioned topology)
             return [
@@ -1033,10 +1043,14 @@ class IntentParser:
                         override_prio = max(parsed_obj.priority + 15 * attempt, max_existing + 10)
                         parsed_obj.priority = override_prio
                     if "BLACKHOLE" in feedback or "SCHEMA_ERROR" in feedback:
-                        # If waypoint switch was invalid or unreachable, relax to valid core switch
-                        if parsed_obj.waypoint_dpid not in healing_engine.graph:
-                            override_wp = 2
-                            parsed_obj.waypoint_dpid = 2
+                        # If waypoint switch was invalid or unreachable, clear it so Dijkstra selects
+                        # an optimal valid path on any topology
+                        if (
+                            parsed_obj.waypoint_dpid is not None
+                            and parsed_obj.waypoint_dpid not in healing_engine.graph
+                        ):
+                            override_wp = None
+                            parsed_obj.waypoint_dpid = None
 
                 raw_rules = self.build_candidate_rules(
                     parsed_obj,

@@ -162,6 +162,13 @@ class VeriHealController(app_manager.RyuApp):
             mode=initial_mode,
         )
 
+        # Topology customization hooks (defaults match the 4-switch diamond lab testbed
+        # while allowing arbitrary topologies to disable seeding or supply custom link weights)
+        self.seed_default_hosts: bool = os.environ.get(
+            "VERIHEAL_SEED_DEFAULT_HOSTS", "1"
+        ).strip().lower() in ("1", "true", "yes")
+        self.switch_link_weights: Dict[int, float] = {3: 2.0}
+
         # Port stats snapshots & latest 250ms deltas: (dpid, port_no) -> stats dict
         self._port_stats_prev: Dict[Tuple[int, int], Dict[str, float]] = {}
         self._port_stats_deltas: Dict[Tuple[int, int], Dict[str, float]] = {}
@@ -213,13 +220,14 @@ class VeriHealController(app_manager.RyuApp):
         self.datapaths[datapath.id] = datapath
         self.healing_engine.add_switch(datapath.id)
 
-        # Register known edge hosts attached to ingress/egress switches s1 and s4
-        if datapath.id == 1:
-            self.healing_engine.register_host("10.0.0.1", 1, 1, "00:00:00:00:00:01")
-            self.healing_engine.register_host("10.0.0.2", 1, 2, "00:00:00:00:00:02")
-        elif datapath.id == 4:
-            self.healing_engine.register_host("10.0.0.3", 4, 1, "00:00:00:00:00:03")
-            self.healing_engine.register_host("10.0.0.4", 4, 2, "00:00:00:00:00:04")
+        # Optionally seed default 4-switch diamond hosts (can be disabled for arbitrary topologies)
+        if self.seed_default_hosts:
+            if datapath.id == 1:
+                self.healing_engine.register_host("10.0.0.1", 1, 1, "00:00:00:00:00:01")
+                self.healing_engine.register_host("10.0.0.2", 1, 2, "00:00:00:00:00:02")
+            elif datapath.id == 4:
+                self.healing_engine.register_host("10.0.0.3", 4, 1, "00:00:00:00:00:03")
+                self.healing_engine.register_host("10.0.0.4", 4, 2, "00:00:00:00:00:04")
 
         # Priority 0: Table-miss -> punt unknown flows to controller
         match = parser.OFPMatch()
@@ -332,8 +340,14 @@ class VeriHealController(app_manager.RyuApp):
         link = ev.link
         u, v = link.src.dpid, link.dst.dpid
         src_port, dst_port = link.src.port_no, link.dst.port_no
-        # Assign weight 1.0 to primary core s2 links and 2.0 to backup s3 links
-        default_w = 2.0 if (u == 3 or v == 3) and not (u == 2 or v == 2) else 1.0
+        # Apply configurable per-switch backup weights (defaults to s3=2.0 on diamond topology)
+        default_w = 1.0
+        if u in self.switch_link_weights and v not in self.switch_link_weights:
+            default_w = self.switch_link_weights[u]
+        elif v in self.switch_link_weights and u not in self.switch_link_weights:
+            default_w = self.switch_link_weights[v]
+        if u == 2 or v == 2:
+            default_w = 1.0
         self.healing_engine.add_link(
             u,
             v,
@@ -798,6 +812,7 @@ class VeriHealController(app_manager.RyuApp):
                 dst_ip=parsed.dst_ip,
                 waypoint_dpid=parsed.waypoint_dpid,
                 priority=parsed.priority,
+                avoid_dpid=parsed.avoid_dpid,
             )
             if flow:
                 flow.metadata["match"] = spec_no_port["match"]
