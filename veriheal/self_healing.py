@@ -632,7 +632,13 @@ class SelfHealingEngine:
                     )
                     for sw, out_p in hop_ports.items()
                 ]
-                # Remove old flow rules from shadow table before verifying new path
+                # Snapshot old flow rules so we can roll back if reroute verification fails
+                prior_rules = [
+                    r
+                    for rules in self.verifier.installed_rules.values()
+                    for r in rules
+                    if r.intent_id == flow_id
+                ]
                 self.verifier.remove_rules_by_intent(flow_id)
                 ver_res = self.verifier.verify_rule_set(
                     candidate_rules=cand_rules,
@@ -645,6 +651,8 @@ class SelfHealingEngine:
                 verified_ok = ver_res.passed
                 if verified_ok:
                     self.verifier.commit_rules(cand_rules)
+                elif prior_rules:
+                    self.verifier.commit_rules(prior_rules)
 
             event_record: Dict[str, Any] = {
                 "timestamp": time.time(),

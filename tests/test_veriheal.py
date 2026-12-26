@@ -643,6 +643,80 @@ class TestVeriHealFeatures(unittest.TestCase):
         self.assertIn({"type": "SET_QUEUE", "queue_id": 1}, s3_actions)
         self.assertIn({"type": "OUTPUT", "port": 2}, s3_actions)
 
+    def test_19_shadow_table_rolls_back_on_failed_reroute_verification(self) -> None:
+        verifier = RuleVerifier()
+        engine = SelfHealingEngine(verifier=verifier, mode="P")
+        populate_healing_engine_from_blueprint(engine)
+
+        flow = engine.register_flow("FLOW-ROLLBACK", "10.0.0.1", "10.0.0.4", priority=110)
+        assert flow is not None
+        self.assertEqual(flow.current_path, [1, 2, 4])
+
+        # Commit initial rules for FLOW-ROLLBACK on [1, 2, 4]
+        initial_rules = [
+            CandidateFlowRule(
+                dpid=1,
+                priority=110,
+                match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                actions=[{"type": "OUTPUT", "port": 3}],
+                rule_id="FLOW-ROLLBACK-s1",
+                intent_id="FLOW-ROLLBACK",
+            ),
+            CandidateFlowRule(
+                dpid=2,
+                priority=110,
+                match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                actions=[{"type": "OUTPUT", "port": 2}],
+                rule_id="FLOW-ROLLBACK-s2",
+                intent_id="FLOW-ROLLBACK",
+            ),
+            CandidateFlowRule(
+                dpid=4,
+                priority=110,
+                match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                actions=[{"type": "OUTPUT", "port": 2}],
+                rule_id="FLOW-ROLLBACK-s4",
+                intent_id="FLOW-ROLLBACK",
+            ),
+        ]
+        verifier.commit_rules(initial_rules)
+
+        # Seed a conflicting equal-priority rule on backup switch s3 so candidate reroute fails verification
+        verifier.commit_rules(
+            [
+                CandidateFlowRule(
+                    dpid=3,
+                    priority=110,
+                    match={"eth_type": 0x0800, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4"},
+                    actions=[],
+                    rule_id="CONFLICT-S3",
+                    intent_id="OTHER-INTENT",
+                )
+            ]
+        )
+
+        # Trigger brownout on s1->s2 -> reroute via s3 fails verification
+        events = []
+        for _ in range(3):
+            events.extend(
+                engine.ingest_link_telemetry(1, 2, loss_rate=0.25, jitter_ms=15.0, drop_delta=40)
+            )
+        self.assertEqual(len(events), 1)
+        self.assertFalse(events[0]["verified"])
+        self.assertEqual(flow.current_path, [1, 2, 4])
+
+        # Original shadow rules for FLOW-ROLLBACK must still be intact in verifier!
+        remaining_ids = {
+            r.rule_id
+            for rules in verifier.installed_rules.values()
+            for r in rules
+            if r.intent_id == "FLOW-ROLLBACK"
+        }
+        self.assertEqual(
+            remaining_ids,
+            {"FLOW-ROLLBACK-s1", "FLOW-ROLLBACK-s2", "FLOW-ROLLBACK-s4"},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
