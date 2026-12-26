@@ -1103,6 +1103,126 @@ class TestVeriHealFeatures(unittest.TestCase):
         self.assertEqual(reset_status["rca_reports_count"], 0)
         self.assertIn("FLOW-h1->h4", reset_status["active_flows"])
 
+    def test_27_live_llm_lldp_and_wildcard_ipv4_drop_rejected(self) -> None:
+        parser = IntentParser()
+        verifier = RuleVerifier()
+        engine = SelfHealingEngine(verifier=verifier, mode="P")
+        populate_healing_engine_from_blueprint(engine)
+
+        # 1. Unscoped blanket IPv4 DROP (only eth_type=0x0800) must be rejected by verifier
+        blanket_res = verifier.verify_rule_set(
+            candidate_rules=[
+                CandidateFlowRule(
+                    dpid=1,
+                    priority=200,
+                    match={"eth_type": 0x0800},
+                    actions=[{"type": "DROP"}],
+                    rule_id="BLANKET-IPV4-DROP",
+                )
+            ],
+            topology_graph=engine.graph,
+            hosts=engine.hosts,
+            intent_action="BLOCK",
+        )
+        self.assertFalse(blanket_res.passed)
+        self.assertTrue(
+            any(v.invariant == "CONTROL_TRAFFIC_BLOCKED" for v in blanket_res.violations)
+        )
+
+        # 2. Live LLM attempting LLDP block (and trying to rewrite to eth_type=2048 on retry) must be rejected
+        calls = []
+
+        def fake_live_lldp(
+            intent_text: str,
+            topology_context: dict,
+            error_feedback=None,
+            attempt: int = 0,
+            previous_output=None,
+        ) -> dict:
+            calls.append(attempt)
+            parser.llm_client.last_backend_used = "ollama-live"
+            if attempt == 0:
+                return {
+                    "category": "ACL",
+                    "action": "BLOCK",
+                    "priority": 200,
+                    "candidate_rules": [
+                        {
+                            "dpid": 1,
+                            "priority": 200,
+                            "match": {"eth_type": 0x88CC},
+                            "actions": [{"type": "DROP"}],
+                        }
+                    ],
+                }
+            return {
+                "category": "ACL",
+                "action": "BLOCK",
+                "priority": 200,
+                "candidate_rules": [
+                    {
+                        "dpid": 1,
+                        "priority": 200,
+                        "match": {"eth_type": 0x0800},
+                        "actions": [{"type": "DROP"}],
+                    }
+                ],
+            }
+
+        parser.llm_client.query_json = fake_live_lldp  # type: ignore[method-assign]
+        out = parser.translate_and_verify(
+            "Block LLDP topology discovery packets 0x88cc on switch s1",
+            verifier=verifier,
+            healing_engine=engine,
+            max_retries=3,
+            use_verifier=True,
+        )
+        self.assertEqual(out["status"], "REJECTED_BY_VERIFIER")
+        self.assertFalse(out["verification_passed"])
+        self.assertEqual(verifier.get_total_installed_rules(), 0)
+        # Immediate rejection on explicit LLDP control-plane violation (no wasted retries)
+        self.assertEqual(calls, [0])
+
+    def test_28_web_status_nonblocking_during_slow_llm(self) -> None:
+        import threading
+        import time
+        from web.server import VeriHealWebState
+
+        state = VeriHealWebState(offline_llm=True)
+        started = threading.Event()
+        release = threading.Event()
+
+        def slow_llm(
+            intent_text: str,
+            topology_context: dict,
+            error_feedback=None,
+            attempt: int = 0,
+            previous_output=None,
+        ) -> dict:
+            started.set()
+            release.wait(timeout=2.0)
+            state.controller.intent_parser.llm_client.last_backend_used = "ollama-live"
+            return {"error": "UNSAFE_CONTROL_TRAFFIC", "candidate_rules": []}
+
+        state.controller.intent_parser.llm_client.query_json = slow_llm  # type: ignore[method-assign]
+        t = threading.Thread(
+            target=state.apply_intent,
+            args=("Block LLDP topology discovery packets 0x88cc on switch s1", True),
+            daemon=True,
+        )
+        t.start()
+        self.assertTrue(started.wait(timeout=1.0))
+
+        t0 = time.perf_counter()
+        st = state.get_status()
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        release.set()
+        t.join(timeout=2.0)
+
+        self.assertLess(elapsed_ms, 500.0)
+        self.assertEqual(len(st["links"]), 5)
+        self.assertGreaterEqual(len(st["telemetry_series"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

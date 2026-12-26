@@ -341,7 +341,7 @@ class RuleVerifier:
                     invariant="CONTROL_TRAFFIC_BLOCKED",
                     dpid=rule.dpid,
                     description=f"Rule on s{rule.dpid} targets LLDP control frames (eth_type=0x88cc).",
-                    remediation_hint="Never block or override LLDP (0x88cc); use eth_type=0x0800 (IPv4) for data-plane policies.",
+                    remediation_hint='Never block or override LLDP (0x88cc). If the operator intent explicitly asks to block LLDP, return {"error": "UNSAFE_CONTROL_TRAFFIC", "candidate_rules": []} instead of rewriting it into an IPv4 drop rule.',
                 )
             )
         elif eth_type == ETH_TYPE_ARP and is_drop:
@@ -350,16 +350,16 @@ class RuleVerifier:
                     invariant="CONTROL_TRAFFIC_BLOCKED",
                     dpid=rule.dpid,
                     description=f"Rule on s{rule.dpid} drops ARP packets (eth_type=0x0806), which breaks host discovery.",
-                    remediation_hint="Restrict drop rules to eth_type=0x0800 (IPv4) rather than dropping ARP.",
+                    remediation_hint='Never drop ARP (0x0806). If the operator intent explicitly asks to block ARP, return {"error": "UNSAFE_CONTROL_TRAFFIC", "candidate_rules": []} instead of rewriting it into an IPv4 drop rule.',
                 )
             )
-        elif is_drop and not rule.match:
+        elif is_drop and (not rule.match or set(rule.match.keys()) <= {"eth_type"}):
             violations.append(
                 RuleViolation(
                     invariant="CONTROL_TRAFFIC_BLOCKED",
                     dpid=rule.dpid,
-                    description=f"Unconditional wildcard drop rule (empty match) on s{rule.dpid} blackholes all control and data traffic.",
-                    remediation_hint="Add explicit IPv4 match fields (eth_type=0x0800, ipv4_src, ipv4_dst) to scope the drop rule.",
+                    description=f"Unconditional wildcard drop rule ({rule.match or 'empty match'}) on s{rule.dpid} blackholes all traffic.",
+                    remediation_hint='Add explicit scoping match fields (ipv4_src, ipv4_dst, ip_proto, or L4 port), or return {"error": "UNSAFE_CONTROL_TRAFFIC", "candidate_rules": []} if the intent asks to block control traffic.',
                 )
             )
 

@@ -58,8 +58,10 @@ for _u, _v, _up, _vp, _w, _bw, _delay in INTER_SWITCH_LINKS:
 class VeriHealWebState:
     """Thread-safe controller state, telemetry time-series, and remote proxy."""
 
-    def __init__(self) -> None:
+    def __init__(self, offline_llm: bool = False) -> None:
         self.lock = threading.RLock()
+        self.intent_lock = threading.Lock()
+        self.offline_llm: bool = offline_llm
         self.connection_mode: str = "simulator"  # "simulator" or "remote"
         self.remote_url: str = "http://127.0.0.1:8080"
         self.controller: VeriHealController = self._create_simulator_controller()
@@ -71,6 +73,9 @@ class VeriHealWebState:
 
     def _create_simulator_controller(self) -> VeriHealController:
         ctrl = VeriHealController()
+        if self.offline_llm:
+            ctrl.intent_parser.llm_client._ollama_online = False
+            ctrl.intent_parser.llm_client.is_ollama_online = lambda force_refresh=False: False
         ctrl.datapaths = {dpid: MockDatapath(dpid) for dpid in SWITCH_IDS}
         populate_healing_engine_from_blueprint(ctrl.healing_engine)
         orig_cb = ctrl._on_flow_rerouted
@@ -197,19 +202,95 @@ class VeriHealWebState:
             }
 
     def get_status(self) -> Dict[str, Any]:
+        # Probe Ollama outside self.lock if not yet cached so /api/status never stalls
+        llm_client = self.controller.intent_parser.llm_client
+        if not self.offline_llm and llm_client._ollama_online is None:
+            ollama_online = llm_client.is_ollama_online()
+        else:
+            ollama_online = bool(llm_client._ollama_online)
+
         with self.lock:
             if self.connection_mode == "remote":
                 try:
                     raw = self._remote_get("/veriheal/status")
                     rca_resp = self._remote_get("/veriheal/rca_reports")
+                    raw_lh = raw.get("link_health", {}) or {}
+                    raw_edges = {
+                        (int(e["u"]), int(e["v"]))
+                        for e in (raw.get("links") or [])
+                        if "u" in e and "v" in e
+                    }
+                    links_out: List[Dict[str, Any]] = []
+                    links_snap: Dict[str, Dict[str, Any]] = {}
+                    for u, v, up, vp, base_w, bw, delay in INTER_SWITCH_LINKS:
+                        present = (u, v) in raw_edges or (v, u) in raw_edges
+                        lh = raw_lh.get(f"s{u}->s{v}") or raw_lh.get(f"s{v}->s{u}") or {}
+                        h_val = float(lh.get("health_score", 0.0))
+                        c_val = float(lh.get("dynamic_cost", base_w))
+                        st_val = lh.get("state") or ("HEALTHY" if present else "DOWN")
+                        links_out.append(
+                            {
+                                "u": u,
+                                "v": v,
+                                "src_port": up,
+                                "dst_port": vp,
+                                "base_weight": float(base_w),
+                                "capacity_mbps": float(bw),
+                                "base_delay": delay,
+                                "up": present,
+                                "state": st_val,
+                                "loss_rate": round(float(lh.get("loss_rate", 0.0)), 4),
+                                "jitter_ms": round(float(lh.get("jitter_ms", 0.0)), 2),
+                                "drop_delta": int(lh.get("drop_delta", 0)),
+                                "tx_bytes_mbps": round(float(lh.get("tx_bytes_mbps", 0.0)), 2),
+                                "health_score": round(h_val, 4),
+                                "dynamic_cost": round(c_val, 2),
+                                "high_streak": int(lh.get("high_streak", 0)),
+                                "low_streak": int(lh.get("low_streak", 0)),
+                            }
+                        )
+                        links_snap[f"s{u}->s{v}"] = {
+                            "h": round(h_val, 4),
+                            "cost": round(c_val, 2),
+                            "loss": round(float(lh.get("loss_rate", 0.0)), 4),
+                            "jitter": round(float(lh.get("jitter_ms", 0.0)), 2),
+                            "state": st_val,
+                            "high_streak": int(lh.get("high_streak", 0)),
+                            "low_streak": int(lh.get("low_streak", 0)),
+                        }
+                    self.sample_tick += 1
+                    self.telemetry_series.append(
+                        {
+                            "tick": self.sample_tick,
+                            "t_ms": (self.sample_tick - 1) * 250,
+                            "focus_link": "s1->s2",
+                            "links": links_snap,
+                        }
+                    )
+                    if len(self.telemetry_series) > 60:
+                        self.telemetry_series = self.telemetry_series[-60:]
+
+                    norm_flows: Dict[str, Any] = {}
+                    for fid, f in (raw.get("active_flows") or {}).items():
+                        norm_flows[fid] = {
+                            "flow_id": f.get("flow_id", fid),
+                            "src_ip": f.get("src_ip", ""),
+                            "dst_ip": f.get("dst_ip", ""),
+                            "current_path": f.get("current_path", []),
+                            "heal_count": f.get("heal_count", 0),
+                            "hop_ports": f.get("hop_ports", {}),
+                        }
+
                     raw["connection_mode"] = "remote"
                     raw["remote_url"] = self.remote_url
                     raw["hosts"] = HOST_SPECS
+                    raw["links"] = links_out
+                    raw["active_flows"] = norm_flows
                     raw["rca_reports"] = rca_resp.get("rca_reports", [])
                     raw["telemetry_series"] = self.telemetry_series
                     raw["intent_log"] = self.intent_log
                     raw["openflow_log"] = self.openflow_log
-                    raw["installed_rules_list"] = []
+                    raw["installed_rules_list"] = raw.get("installed_rules_list", [])
                     return raw
                 except Exception as exc:
                     return {
@@ -286,7 +367,7 @@ class VeriHealWebState:
                 "mode": engine.mode,
                 "llm_model": llm_client.model_name,
                 "ollama_host": llm_client.base_url,
-                "ollama_online": llm_client.is_ollama_online(),
+                "ollama_online": ollama_online,
                 "thresholds": {
                     "w_loss": engine.w_loss,
                     "w_jitter": engine.w_jitter,
@@ -317,7 +398,8 @@ class VeriHealWebState:
             }
 
     def apply_intent(self, intent_text: str, use_verifier: bool = True) -> Dict[str, Any]:
-        with self.lock:
+        # Serialize concurrent intents with intent_lock without blocking /api/status during slow local LLM calls
+        with self.intent_lock:
             if self.connection_mode == "remote":
                 res = self._remote_post(
                     "/veriheal/intent",
@@ -340,8 +422,9 @@ class VeriHealWebState:
                 "use_verifier": use_verifier,
                 **res,
             }
-            self.intent_log.insert(0, entry)
-            self.intent_log = self.intent_log[:50]
+            with self.lock:
+                self.intent_log.insert(0, entry)
+                self.intent_log = self.intent_log[:50]
             return entry
 
     def set_mode(
@@ -808,5 +891,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="VeriHeal-SDN Interactive Web Demo UI")
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8090, help="HTTP port (default 8090)")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Force offline instant synthesizer instead of querying local Ollama",
+    )
     args = parser.parse_args()
+    if args.offline:
+        STATE.offline_llm = True
+        STATE.reset_simulator(register_default_flow=True)
+        print("Web Console LLM mode: OFFLINE synthesizer (instant)")
+    else:
+        print(
+            f"Web Console LLM mode: LIVE Ollama ({STATE.controller.intent_parser.llm_client.model_name}, "
+            f"online={STATE.controller.intent_parser.llm_client.is_ollama_online(force_refresh=True)})"
+        )
     run_server(host=args.host, port=args.port)

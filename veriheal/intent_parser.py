@@ -82,7 +82,9 @@ Translate the operator's natural-language network intent into strict JSON contai
     }
   ]
 }
-Never block LLDP (0x88cc) or ARP (0x0806). Ensure forwarding paths are loop-free and output ports exist and are UP.
+Never block LLDP (0x88cc) or ARP (0x0806), and never emit a blanket DROP rule matching only eth_type without host/IP/protocol/port fields.
+If the operator explicitly asks to block LLDP (0x88cc) or ARP (0x0806), do NOT rewrite it into an unrelated IPv4 drop rule—return {"error": "UNSAFE_CONTROL_TRAFFIC", "candidate_rules": []}.
+Ensure forwarding paths are loop-free and output ports exist and are UP.
 For BLOCK/ISOLATE intents, use "actions": [{"type": "DROP"}] (or []) with "eth_type": 2048 (IPv4) on the relevant edge switch(es) only—do not emit rules on core switches or forwarding rules for unrelated traffic (e.g., to isolate h2 from h3: one rule on s1 dropping 10.0.0.2->10.0.0.3 and one rule on s4 dropping 10.0.0.3->10.0.0.2).
 For forwarding/QoS/rate-limit/waypoint intents, consult switch_ports in the topology context and include a rule for EVERY switch along the path INCLUDING the final egress switch outputting to the destination host's port (e.g., h1->h4: s1->port 3, s2->port 2, s4->port 2; reverse h3->h1: s4->port 3, s2->port 1, s1->port 1).
 Output compact minified JSON (no extra whitespace or comments). For malformed/non-networking prompts, return {"error": "MALFORMED_INTENT", "candidate_rules": []}.
@@ -1142,6 +1144,36 @@ class IntentParser:
                     "violations": [],
                     "candidate_rules": raw_rules,
                     "parsed_intent": parsed_obj,
+                    "attempt_history": attempt_history,
+                }
+
+            # If the operator explicitly asked to block LLDP (0x88cc) or ARP (0x0806) and the verifier
+            # caught CONTROL_TRAFFIC_BLOCKED, reject immediately instead of retrying and tempting a
+            # live LLM to rewrite the unsafe request into an unrelated IPv4 rule.
+            lower_intent = intent_text.lower()
+            explicit_ctrl_block = (
+                ("lldp" in lower_intent or "0x88cc" in lower_intent)
+                or (
+                    ("arp" in lower_intent or "0x0806" in lower_intent)
+                    and any(w in lower_intent for w in ("block", "drop", "deny", "forbid"))
+                )
+            )
+            if explicit_ctrl_block and any(
+                v.invariant == "CONTROL_TRAFFIC_BLOCKED" for v in ver_res.violations
+            ):
+                elapsed_ms = (time.perf_counter() - t_start) * 1000.0
+                return {
+                    "status": "REJECTED_BY_VERIFIER",
+                    "reason": ver_res.llm_feedback_prompt
+                    or "Blocked control-plane traffic (LLDP/ARP) is forbidden.",
+                    "retries_used": attempt,
+                    "translation_latency_ms": round(elapsed_ms, 4),
+                    "verification_latency_ms": ver_res.verification_latency_ms,
+                    "llm_backend": self.llm_client.last_backend_used,
+                    "llm_model": self.llm_client.model_name,
+                    "verification_passed": False,
+                    "unsafe_installed": False,
+                    "violations": attempt_history[-1]["violations"],
                     "attempt_history": attempt_history,
                 }
 

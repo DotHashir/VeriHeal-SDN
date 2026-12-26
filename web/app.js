@@ -87,13 +87,16 @@ function setView(viewName) {
     btn.classList.toggle("is-active", btn.dataset.view === viewName);
   });
   document.getElementById("page-title").textContent = VIEW_TITLES[viewName] || "VeriHeal-SDN";
+  if (!state.status) {
+    refreshStatus();
+  }
   if (viewName === "benchmarks" && !state.benchmarks) {
     loadBenchmarks();
   }
 }
 
 /* Status Refresh & Render */
-async function refreshStatus() {
+async function refreshStatus(retryCount = 0) {
   try {
     const data = await apiGet("/api/status");
     if (data.error) {
@@ -104,6 +107,9 @@ async function refreshStatus() {
     renderAll();
   } catch (err) {
     showToast(`Failed to reach controller: ${err.message}`, true);
+    if (!state.status && retryCount < 3) {
+      setTimeout(() => refreshStatus(retryCount + 1), 2000);
+    }
   }
 }
 
@@ -141,9 +147,10 @@ function renderAll() {
   document.getElementById("kpi-flows").textContent = String(flows.length);
   if (flows.length > 0) {
     const primary = flows[0];
-    document.getElementById("kpi-flows-meta").textContent = `${primary.flow_id}: ${primary.current_path
-      .map((d) => `s${d}`)
-      .join(" → ")}`;
+    const pathStr = Array.isArray(primary.current_path)
+      ? primary.current_path.map((d) => `s${d}`).join(" → ")
+      : "—";
+    document.getElementById("kpi-flows-meta").textContent = `${primary.flow_id || "Flow"}: ${pathStr}`;
   } else {
     document.getElementById("kpi-flows-meta").textContent = "No active flows registered";
   }
@@ -176,13 +183,21 @@ function renderAll() {
     document.getElementById("kpi-rca-meta").textContent = "No healing triggered yet";
   }
 
-  renderTopology(s);
-  renderLinkInspector(s);
-  renderTelemetryChart(s);
-  renderFlowsTable(s);
-  renderIntentHistory(s);
-  renderRulesTable(s);
-  renderRcaView(s);
+  for (const fn of [
+    renderTopology,
+    renderLinkInspector,
+    renderTelemetryChart,
+    renderFlowsTable,
+    renderIntentHistory,
+    renderRulesTable,
+    renderRcaView,
+  ]) {
+    try {
+      fn(s);
+    } catch (err) {
+      console.error(`Render error in ${fn.name}:`, err);
+    }
+  }
 }
 
 /* Topology SVG (Main Visual Moment) */
@@ -1065,6 +1080,10 @@ function bindEvents() {
     const intent = document.getElementById("intent-input").value.trim();
     if (!intent) return;
     const useVerifier = document.getElementById("chk-use-verifier").checked;
+    const submitBtn = document.getElementById("btn-submit-intent");
+    const origText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Compiling…";
     try {
       const res = await apiPost("/api/intent", { intent, use_verifier: useVerifier });
       state.lastIntentResult = res;
@@ -1072,6 +1091,9 @@ function bindEvents() {
       await refreshStatus();
     } catch (err) {
       showToast(err.message, true);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
     }
   });
 

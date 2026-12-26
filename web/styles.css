@@ -617,6 +617,7 @@ html, body {
 #topology-svg {
   width: 100%;
   height: auto;
+  aspect-ratio: 720 / 380;
   display: block;
 }
 
@@ -811,6 +812,10 @@ input[type="range"] {
   height: auto;
   display: block;
 }
+
+#telemetry-chart { aspect-ratio: 640 / 240; }
+#chart-e1, #chart-e2 { aspect-ratio: 540 / 220; }
+#chart-e3 { aspect-ratio: 600 / 220; }
 
 /* Tables */
 .table-wrap {
