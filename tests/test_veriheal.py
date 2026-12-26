@@ -585,6 +585,64 @@ class TestVeriHealFeatures(unittest.TestCase):
         self.assertIn({"type": "SET_QUEUE", "queue_id": 1}, s3_actions)
         self.assertTrue(any(a.get("type") == "OUTPUT" for a in s3_actions))
 
+    def test_18_live_llm_verified_rules_installed_directly_without_double_parse(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        for dpid in (1, 2, 3, 4):
+            ctrl.datapaths[dpid] = MockDatapath(dpid)
+
+        # 1. Offline deterministic path: should only parse once (INTENT-0001) and install BLOCK only on s1
+        res_block = ctrl.apply_natural_language_intent("Block HTTP traffic from h1 to h4")
+        self.assertEqual(res_block["intent_id"], "INTENT-0001")
+        self.assertEqual(res_block["installed_switches"], [1])
+        self.assertEqual(len(ctrl.datapaths[1].installed_msgs), 1)
+        self.assertEqual(len(ctrl.datapaths[2].installed_msgs), 0)
+        self.assertEqual(len(ctrl.datapaths[3].installed_msgs), 0)
+        self.assertEqual(len(ctrl.datapaths[4].installed_msgs), 0)
+
+        # 2. Live Ollama path: must install the exact verified LLM candidate_rules (s1->s3->s4 with SET_QUEUE:1)
+        #    rather than re-parsing and overwriting with default s1->s2->s4!
+        for dp in ctrl.datapaths.values():
+            dp.installed_msgs.clear()
+
+        def fake_live_ollama(*args, **kwargs) -> dict:
+            ctrl.intent_parser.llm_client.last_backend_used = "ollama-live"
+            return {
+                "category": "QOS",
+                "action": "PRIORITIZE",
+                "priority": 155,
+                "candidate_rules": [
+                    {
+                        "dpid": 1,
+                        "priority": 155,
+                        "match": {"eth_type": 2048, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4", "ip_proto": 17, "udp_dst": 5060},
+                        "actions": [{"type": "SET_QUEUE", "queue_id": 1}, {"type": "OUTPUT", "port": 4}],
+                    },
+                    {
+                        "dpid": 3,
+                        "priority": 155,
+                        "match": {"eth_type": 2048, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4", "ip_proto": 17, "udp_dst": 5060},
+                        "actions": [{"type": "SET_QUEUE", "queue_id": 1}, {"type": "OUTPUT", "port": 2}],
+                    },
+                    {
+                        "dpid": 4,
+                        "priority": 155,
+                        "match": {"eth_type": 2048, "ipv4_src": "10.0.0.1", "ipv4_dst": "10.0.0.4", "ip_proto": 17, "udp_dst": 5060},
+                        "actions": [{"type": "SET_QUEUE", "queue_id": 1}, {"type": "OUTPUT", "port": 2}],
+                    },
+                ],
+            }
+
+        ctrl.intent_parser.llm_client.query_json = fake_live_ollama  # type: ignore[method-assign]
+        res_live = ctrl.apply_natural_language_intent("Prioritize VoIP traffic from h1 to h4")
+        self.assertTrue(res_live["verification_passed"])
+        self.assertEqual(res_live["installed_switches"], [1, 3, 4])
+        self.assertEqual(len(ctrl.datapaths[3].installed_msgs), 1)
+        self.assertEqual(len(ctrl.datapaths[2].installed_msgs), 0)
+        s3_actions = ctrl.datapaths[3].installed_msgs[0]["instructions"][0]["actions"]
+        self.assertIn({"type": "SET_QUEUE", "queue_id": 1}, s3_actions)
+        self.assertIn({"type": "OUTPUT", "port": 2}, s3_actions)
+
 
 if __name__ == "__main__":
     unittest.main()

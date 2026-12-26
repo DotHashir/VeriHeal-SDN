@@ -713,43 +713,67 @@ class VeriHealController(app_manager.RyuApp):
             return ver_outcome
 
         installed_switches: List[int] = []
-        try:
-            parsed: Optional[ParsedIntent] = self.intent_parser.parse(intent_text)
-        except ValueError:
-            parsed = None
+        parsed: Optional[ParsedIntent] = ver_outcome.get("parsed_intent")
+        verified_rules = ver_outcome.get("candidate_rules", [])
 
         if parsed is None:
-            # Raw LLM candidate_rules path (e.g., live Ollama JSON or B3 raw rule set)
-            for rule in ver_outcome.get("candidate_rules", []):
+            # Live LLM / raw candidate_rules path: install the exact verified rules directly
+            intent_id = ver_outcome.get("intent_id", "LLM-RAW")
+            cookie = self._cookie_for_id(intent_id)
+            for rule in verified_rules:
                 dp = self.datapaths.get(rule.dpid)
-                if dp is not None:
-                    try:
-                        parser = dp.ofproto_parser
-                        match = parser.OFPMatch(**rule.match)
-                        actions = [
-                            parser.OFPActionOutput(a["port"])
-                            for a in rule.actions
-                            if a.get("type") == "OUTPUT" and "port" in a
-                        ]
-                        self.add_flow(dp, priority=rule.priority, match=match, actions=actions)
-                        installed_switches.append(rule.dpid)
-                    except Exception:
-                        pass
-            out_dict = dict(ver_outcome)
+                if dp is None:
+                    continue
+                try:
+                    parser = dp.ofproto_parser
+                    match = parser.OFPMatch(**rule.match)
+                    actions: List[Any] = []
+                    for act in rule.actions:
+                        act_type = str(act.get("type", "")).upper()
+                        if act_type == "SET_QUEUE":
+                            actions.append(parser.OFPActionSetQueue(act["queue_id"]))
+                        elif act_type == "METER" and hasattr(parser, "OFPActionSetQueue"):
+                            actions.append(parser.OFPActionSetQueue(2))
+                        elif act_type == "OUTPUT" and "port" in act:
+                            actions.append(parser.OFPActionOutput(act["port"]))
+                    self.add_flow(
+                        dp,
+                        priority=rule.priority,
+                        match=match,
+                        actions=actions,
+                        cookie=cookie,
+                    )
+                    installed_switches.append(rule.dpid)
+                except Exception:
+                    pass
+            out_dict = {k: v for k, v in ver_outcome.items() if k != "parsed_intent"}
             out_dict["installed_switches"] = installed_switches
-            out_dict["candidate_rules"] = [asdict(r) for r in ver_outcome.get("candidate_rules", [])]
+            out_dict["candidate_rules"] = [asdict(r) for r in verified_rules]
             return out_dict
 
         commit_intent_id = ver_outcome.get("intent_id", parsed.intent_id)
+        cookie = self._cookie_for_id(commit_intent_id)
 
         datapath_errors: List[str] = []
         if parsed.action in ("BLOCK", "ISOLATE"):
-            for dpid, dp in self.datapaths.items():
+            # Install only on the specific target switches verified in candidate_rules
+            for rule in verified_rules:
+                dp = self.datapaths.get(rule.dpid)
+                if dp is None:
+                    continue
                 try:
-                    self.intent_parser.install_on_datapath(dp, parsed, out_port=None)
-                    installed_switches.append(dpid)
+                    parser = dp.ofproto_parser
+                    match = parser.OFPMatch(**rule.match)
+                    self.add_flow(
+                        dp,
+                        priority=rule.priority,
+                        match=match,
+                        actions=[],
+                        cookie=cookie,
+                    )
+                    installed_switches.append(rule.dpid)
                 except Exception as exc:
-                    datapath_errors.append(f"s{dpid}: {exc}")
+                    datapath_errors.append(f"s{rule.dpid}: {exc}")
         elif parsed.src_ip and parsed.dst_ip:
             flow_id = commit_intent_id
             spec_no_port = parsed.to_openflow_spec(out_port=None)
@@ -765,6 +789,7 @@ class VeriHealController(app_manager.RyuApp):
                 flow.metadata["prefix_actions"] = [
                     a for a in spec_no_port["actions"] if a.get("type") != "OUTPUT"
                 ]
+                flow.metadata["cookie"] = cookie
                 try:
                     self._program_path_flows(
                         flow, flow.current_path, intent=parsed

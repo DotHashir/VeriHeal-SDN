@@ -906,6 +906,7 @@ class IntentParser:
         feedback: Optional[str] = None
         previous_output: Optional[str] = None
         attempt_history: List[Dict[str, Any]] = []
+        cached_parsed_obj: Optional[ParsedIntent] = None
 
         switch_ports: Dict[str, Dict[str, str]] = {}
         for sw in sorted(healing_engine.graph.nodes()):
@@ -991,22 +992,24 @@ class IntentParser:
                 action_name = str(llm_out.get("action", "ALLOW")).upper()
                 parsed_obj: Optional[ParsedIntent] = None
             else:
-                # Case C: Parse structured intent and synthesize candidate rules
-                try:
-                    parsed_obj = self.parse(intent_text)
-                except ValueError as exc:
-                    elapsed_ms = (time.perf_counter() - t_start) * 1000.0
-                    return {
-                        "status": "REJECTED",
-                        "reason": str(exc),
-                        "retries_used": attempt,
-                        "translation_latency_ms": round(elapsed_ms, 4),
-                        "llm_backend": self.llm_client.last_backend_used,
-                        "llm_model": self.llm_client.model_name,
-                        "verification_passed": False,
-                        "violations": [{"invariant": "SCHEMA_ERROR", "description": str(exc)}],
-                        "attempt_history": attempt_history,
-                    }
+                # Case C: Parse structured intent once and synthesize candidate rules
+                if cached_parsed_obj is None:
+                    try:
+                        cached_parsed_obj = self.parse(intent_text)
+                    except ValueError as exc:
+                        elapsed_ms = (time.perf_counter() - t_start) * 1000.0
+                        return {
+                            "status": "REJECTED",
+                            "reason": str(exc),
+                            "retries_used": attempt,
+                            "translation_latency_ms": round(elapsed_ms, 4),
+                            "llm_backend": self.llm_client.last_backend_used,
+                            "llm_model": self.llm_client.model_name,
+                            "verification_passed": False,
+                            "violations": [{"invariant": "SCHEMA_ERROR", "description": str(exc)}],
+                            "attempt_history": attempt_history,
+                        }
+                parsed_obj = cached_parsed_obj
 
                 action_name = parsed_obj.action
                 override_prio: Optional[int] = None
@@ -1088,7 +1091,7 @@ class IntentParser:
                     "status": "INSTALLED_UNVERIFIED",
                     "intent_id": parsed_obj.intent_id if parsed_obj else "LLM-RAW",
                     "action": action_name,
-                    "category": parsed_obj.category if parsed_obj else "RAW",
+                    "category": parsed_obj.category if parsed_obj else str(llm_out.get("category", "RAW")),
                     "retries_used": 0,
                     "translation_latency_ms": round(elapsed_ms, 4),
                     "llm_backend": self.llm_client.last_backend_used,
@@ -1097,6 +1100,7 @@ class IntentParser:
                     "unsafe_installed": not ver_res.passed,
                     "violations": attempt_history[-1]["violations"],
                     "candidate_rules": raw_rules,
+                    "parsed_intent": parsed_obj,
                     "attempt_history": attempt_history,
                 }
 
@@ -1113,7 +1117,7 @@ class IntentParser:
                     "status": "INSTALLED_VERIFIED",
                     "intent_id": parsed_obj.intent_id if parsed_obj else "LLM-RAW",
                     "action": action_name,
-                    "category": parsed_obj.category if parsed_obj else "RAW",
+                    "category": parsed_obj.category if parsed_obj else str(llm_out.get("category", "RAW")),
                     "retries_used": attempt,
                     "translation_latency_ms": round(elapsed_ms, 4),
                     "verification_latency_ms": ver_res.verification_latency_ms,
@@ -1123,6 +1127,7 @@ class IntentParser:
                     "unsafe_installed": False,
                     "violations": [],
                     "candidate_rules": raw_rules,
+                    "parsed_intent": parsed_obj,
                     "attempt_history": attempt_history,
                 }
 
