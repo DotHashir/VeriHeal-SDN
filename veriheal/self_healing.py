@@ -504,7 +504,7 @@ class SelfHealingEngine:
         except (nx.NetworkXNoPath, nx.NodeNotFound):
             return None
 
-    def get_Path_ports(self, path: List[int], dst_ip: str) -> Dict[int, int]:
+    def get_path_ports(self, path: List[int], dst_ip: str) -> Dict[int, int]:
         """
         Given an ordered switch path `[s1, s2, s4]` and destination IP,
         returns `{dpid: out_port}` for each switch along the path.
@@ -523,6 +523,9 @@ class SelfHealingEngine:
             if path and path[-1] == edge_dpid:
                 hop_ports[edge_dpid] = host_port
         return hop_ports
+
+    # Backwards-compatible alias for legacy callers
+    get_Path_ports = get_path_ports
 
     # ------------------------------------------------------------------
     # Flow Registration & Self-Healing Control Loop
@@ -644,7 +647,7 @@ class SelfHealingEngine:
             if new_path and self.verifier is not None:
                 from veriheal.verifier import CandidateFlowRule
 
-                hop_ports = self.get_Path_ports(new_path, flow.dst_ip)
+                hop_ports = self.get_path_ports(new_path, flow.dst_ip)
                 base_match = dict(
                     flow.metadata.get(
                         "match",

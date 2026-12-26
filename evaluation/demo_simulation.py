@@ -108,7 +108,7 @@ def run_simulation() -> None:
             f"  [OPENFLOW-REPROGRAM] Flow {flow.flow_id} ({flow.src_ip} -> {flow.dst_ip})"
         )
         print(f"    - Removing stale flow rules on old path: {old_path}")
-        hop_ports = engine.get_Path_ports(new_path, flow.dst_ip)
+        hop_ports = engine.get_path_ports(new_path, flow.dst_ip)
         for sw, out_port in hop_ports.items():
             print(
                 f"    - Installing Verified OpenFlow v1.3 FlowMod on s{sw}: "
@@ -171,7 +171,7 @@ def run_simulation() -> None:
     verifier.clear_installed_rules()
     flow = engine.register_flow("FLOW-h1->h4", "10.0.0.1", "10.0.0.4", priority=110)
     assert flow is not None
-    primary_ports = engine.get_Path_ports(flow.current_path, flow.dst_ip)
+    primary_ports = engine.get_path_ports(flow.current_path, flow.dst_ip)
     print(f"  * Active Primary Path : {['s' + str(s) for s in flow.current_path]}")
     print(f"  * Per-Switch OutPorts : { {f's{k}': v for k, v in primary_ports.items()} }")
 
@@ -204,7 +204,7 @@ def run_simulation() -> None:
         print(f"    {rca.root_cause_summary}")
         print(f"    Total Convergence Time: {rca.total_convergence_ms:.2f} ms")
 
-    backup_ports = engine.get_Path_ports(flow.current_path, flow.dst_ip)
+    backup_ports = engine.get_path_ports(flow.current_path, flow.dst_ip)
     print(f"  * New Active Path     : {['s' + str(s) for s in flow.current_path]}")
     print(f"  * New Switch OutPorts : { {f's{k}': v for k, v in backup_ports.items()} }")
     print("=" * 76)

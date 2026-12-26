@@ -1071,6 +1071,38 @@ class TestVeriHealFeatures(unittest.TestCase):
             else:
                 os.environ["VERIHEAL_API_TOKEN"] = prev_token
 
+    def test_26_web_server_state_and_endpoints(self) -> None:
+        from web.server import VeriHealWebState
+
+        state = VeriHealWebState()
+        status = state.get_status()
+        self.assertEqual(status["connection_mode"], "simulator")
+        self.assertEqual(status["mode"], "P")
+        self.assertIn("FLOW-h1->h4", status["active_flows"])
+
+        # Compile and then uninstall an intent via web state
+        intent_res = state.apply_intent("Block HTTP traffic from h1 to h4", use_verifier=True)
+        self.assertTrue(intent_res["verification_passed"])
+        intent_id = intent_res["intent_id"]
+        rm_res = state.remove_intent(intent_id)
+        self.assertEqual(rm_res["status"], "REMOVED")
+
+        # Inject 3-sample brownout on s1->s2 -> heals FLOW-h1->h4 and records RCA report
+        bo_res = state.inject_brownout(
+            u=1, v=2, loss_rate=0.20, jitter_ms=15.0, drop_delta=35, tx_bytes_mbps=18.0, samples=3
+        )
+        self.assertEqual(len(bo_res["healing_events"]), 1)
+        self.assertEqual(bo_res["healing_events"][0]["status"], "HEALED")
+        self.assertGreaterEqual(len(bo_res["rca_reports"]), 1)
+
+        # Fail & restore link, then reset simulator
+        state.fail_link(1, 2)
+        restore_res = state.restore_link(1, 2)
+        self.assertEqual(restore_res["restored"], "s1<->s2")
+        reset_status = state.reset_simulator()
+        self.assertEqual(reset_status["rca_reports_count"], 0)
+        self.assertIn("FLOW-h1->h4", reset_status["active_flows"])
+
 
 if __name__ == "__main__":
     unittest.main()

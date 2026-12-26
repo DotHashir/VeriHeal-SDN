@@ -875,7 +875,7 @@ class IntentParser:
                 )
             ]
 
-        hop_ports = healing_engine.get_Path_ports(path, parsed.dst_ip)
+        hop_ports = healing_engine.get_path_ports(path, parsed.dst_ip)
         for sw in path:
             out_port = hop_ports[sw]
             sw_spec = parsed.to_openflow_spec(out_port=out_port)

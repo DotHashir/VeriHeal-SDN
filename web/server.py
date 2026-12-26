@@ -79,7 +79,7 @@ class VeriHealWebState:
             flow: ActiveFlowPath, old_path: List[int], new_path: List[int]
         ) -> None:
             orig_cb(flow, old_path, new_path)
-            hop_ports = ctrl.healing_engine.get_Path_ports(new_path, flow.dst_ip)
+            hop_ports = ctrl.healing_engine.get_path_ports(new_path, flow.dst_ip)
             self.openflow_log.insert(
                 0,
                 {
@@ -108,7 +108,7 @@ class VeriHealWebState:
                 "FLOW-h1->h4", "10.0.0.1", "10.0.0.4", priority=110
             )
             if flow:
-                hop_ports = self.controller.healing_engine.get_Path_ports(
+                hop_ports = self.controller.healing_engine.get_path_ports(
                     flow.current_path, flow.dst_ip
                 )
                 self.openflow_log.insert(
@@ -224,7 +224,7 @@ class VeriHealWebState:
             active_flows: Dict[str, Any] = {}
             for fid, f in engine.active_flows.items():
                 try:
-                    hop_ports = engine.get_Path_ports(f.current_path, f.dst_ip)
+                    hop_ports = engine.get_path_ports(f.current_path, f.dst_ip)
                 except Exception:
                     hop_ports = {}
                 active_flows[fid] = {
@@ -381,7 +381,7 @@ class VeriHealWebState:
             )
             if flow is None:
                 return {"error": f"No valid path found between {src_ip} and {dst_ip}"}
-            hop_ports = self.controller.healing_engine.get_Path_ports(
+            hop_ports = self.controller.healing_engine.get_path_ports(
                 flow.current_path, flow.dst_ip
             )
             self.openflow_log.insert(

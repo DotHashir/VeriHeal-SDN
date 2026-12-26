@@ -658,7 +658,7 @@ class VeriHealController(app_manager.RyuApp):
                     )
                 if flow:
                     self._program_path_flows(flow, flow.current_path)
-                    hop_ports = self.healing_engine.get_Path_ports(
+                    hop_ports = self.healing_engine.get_path_ports(
                         flow.current_path, ip_pkt.dst
                     )
                     if dpid in hop_ports:
@@ -961,7 +961,7 @@ class VeriHealController(app_manager.RyuApp):
     ) -> None:
         """Installs forward OpenFlow rules along every hop in `path`, preserving QoS/rate-limit/L4 metadata."""
         cookie = flow.metadata.setdefault("cookie", self._cookie_for_id(flow.flow_id))
-        hop_ports = self.healing_engine.get_Path_ports(path, flow.dst_ip)
+        hop_ports = self.healing_engine.get_path_ports(path, flow.dst_ip)
         for dpid, out_port in hop_ports.items():
             dp = self.datapaths.get(dpid)
             if dp is None:
