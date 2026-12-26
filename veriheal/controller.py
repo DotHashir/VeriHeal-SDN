@@ -28,6 +28,7 @@ Usage with Ryu Manager:
 
 from dataclasses import asdict
 import hashlib
+import hmac
 import json
 import logging
 import os
@@ -1089,82 +1090,139 @@ class VeriHealRestController(ControllerBase):
         super().__init__(req, link, data, **config)
         self.controller: VeriHealController = data[VERIHEAL_INSTANCE_NAME]
 
-    @route("veriheal", "/veriheal/intent", methods=["POST"])
-    def post_intent(self, req: Any, **kwargs: Any) -> Any:
-        body = json.loads(req.body.decode("utf-8"))
-        intent_text = body.get("intent", "")
-        use_verifier = bool(body.get("use_verifier", True))
-        result = self.controller.apply_natural_language_intent(
-            intent_text, use_verifier=use_verifier
-        )
-        return Response(
-            content_type="application/json",
-            body=json.dumps(result, indent=2, default=str).encode("utf-8"),
-        )
-
-    @route("veriheal", "/veriheal/intent/{intent_id}", methods=["DELETE"])
-    def delete_intent(self, req: Any, intent_id: str, **kwargs: Any) -> Any:
-        result = self.controller.remove_intent(intent_id)
-        status = 200 if result.get("status") == "REMOVED" else 404
+    @staticmethod
+    def _json_response(payload: Dict[str, Any], status: int = 200) -> Any:
         return Response(
             status=status,
             content_type="application/json",
-            body=json.dumps(result, indent=2).encode("utf-8"),
+            body=json.dumps(payload, indent=2, default=str).encode("utf-8"),
         )
+
+    def _check_auth(self, req: Any) -> Optional[Any]:
+        """Enforces optional bearer/header token auth when VERIHEAL_API_TOKEN is set."""
+        expected = os.environ.get("VERIHEAL_API_TOKEN", "").strip()
+        if not expected:
+            return None
+        headers = getattr(req, "headers", {}) or {}
+        provided = headers.get("X-VeriHeal-Token") or headers.get("x-veriheal-token") or ""
+        if not provided:
+            auth_hdr = headers.get("Authorization") or headers.get("authorization") or ""
+            if auth_hdr.lower().startswith("bearer "):
+                provided = auth_hdr[7:].strip()
+        if not provided or not hmac.compare_digest(provided, expected):
+            return self._json_response(
+                {"error": "Unauthorized: missing or invalid API token"}, status=401
+            )
+        return None
+
+    @staticmethod
+    def _parse_json_body(req: Any) -> Dict[str, Any]:
+        raw = getattr(req, "body", b"")
+        if not raw:
+            return {}
+        try:
+            parsed = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Malformed JSON request body: {exc}") from exc
+        if not isinstance(parsed, dict):
+            raise ValueError("JSON request body must be an object.")
+        return parsed
+
+    @route("veriheal", "/veriheal/intent", methods=["POST"])
+    def post_intent(self, req: Any, **kwargs: Any) -> Any:
+        auth_err = self._check_auth(req)
+        if auth_err is not None:
+            return auth_err
+        try:
+            body = self._parse_json_body(req)
+            intent_text = body.get("intent")
+            if not isinstance(intent_text, str):
+                raise ValueError("Field 'intent' must be a string.")
+            use_verifier = bool(body.get("use_verifier", True))
+            result = self.controller.apply_natural_language_intent(
+                intent_text, use_verifier=use_verifier
+            )
+            return self._json_response(result, status=200)
+        except (ValueError, KeyError, TypeError) as exc:
+            return self._json_response({"error": str(exc)}, status=400)
+
+    @route("veriheal", "/veriheal/intent/{intent_id}", methods=["DELETE"])
+    def delete_intent(self, req: Any, intent_id: str, **kwargs: Any) -> Any:
+        auth_err = self._check_auth(req)
+        if auth_err is not None:
+            return auth_err
+        result = self.controller.remove_intent(intent_id)
+        status = 200 if result.get("status") == "REMOVED" else 404
+        return self._json_response(result, status=status)
 
     @route("veriheal", "/veriheal/mode", methods=["POST"])
     def post_mode(self, req: Any, **kwargs: Any) -> Any:
-        body = json.loads(req.body.decode("utf-8"))
-        result = self.controller.set_controller_mode(
-            mode=body.get("mode"),
-            llm_model=body.get("llm_model"),
-            reset_state=bool(body.get("reset_state", False)),
-        )
-        return Response(
-            content_type="application/json",
-            body=json.dumps(result, indent=2).encode("utf-8"),
-        )
+        auth_err = self._check_auth(req)
+        if auth_err is not None:
+            return auth_err
+        try:
+            body = self._parse_json_body(req)
+            result = self.controller.set_controller_mode(
+                mode=body.get("mode"),
+                llm_model=body.get("llm_model"),
+                reset_state=bool(body.get("reset_state", False)),
+            )
+            return self._json_response(result, status=200)
+        except (ValueError, KeyError, TypeError) as exc:
+            return self._json_response({"error": str(exc)}, status=400)
 
     @route("veriheal", "/veriheal/brownout", methods=["POST"])
     def post_brownout(self, req: Any, **kwargs: Any) -> Any:
-        body = json.loads(req.body.decode("utf-8"))
-        u = int(body["u"])
-        v = int(body["v"])
-        loss_rate = float(body.get("loss_rate", 0.20))
-        jitter_ms = float(body.get("jitter_ms", 15.0))
-        drop_delta = int(body.get("drop_delta", 25))
-        tx_bytes_mbps = float(body.get("tx_bytes_mbps", 18.0))
-        samples = int(body.get("samples", 3))
-        events = self.controller.inject_brownout_telemetry(
-            u=u,
-            v=v,
-            loss_rate=loss_rate,
-            jitter_ms=jitter_ms,
-            drop_delta=drop_delta,
-            tx_bytes_mbps=tx_bytes_mbps,
-            samples=samples,
-        )
-        return Response(
-            content_type="application/json",
-            body=json.dumps(
+        auth_err = self._check_auth(req)
+        if auth_err is not None:
+            return auth_err
+        try:
+            body = self._parse_json_body(req)
+            if "u" not in body or "v" not in body:
+                raise ValueError("Fields 'u' and 'v' (switch DPIDs) are required.")
+            u = int(body["u"])
+            v = int(body["v"])
+            loss_rate = float(body.get("loss_rate", 0.20))
+            jitter_ms = float(body.get("jitter_ms", 15.0))
+            drop_delta = int(body.get("drop_delta", 25))
+            tx_bytes_mbps = float(body.get("tx_bytes_mbps", 18.0))
+            samples = int(body.get("samples", 3))
+            events = self.controller.inject_brownout_telemetry(
+                u=u,
+                v=v,
+                loss_rate=loss_rate,
+                jitter_ms=jitter_ms,
+                drop_delta=drop_delta,
+                tx_bytes_mbps=tx_bytes_mbps,
+                samples=samples,
+            )
+            return self._json_response(
                 {
                     "healing_events": events,
-                    "rca_reports": [asdict(r) for r in self.controller.healing_engine.rca_reports[-2:]],
+                    "rca_reports": [
+                        asdict(r) for r in self.controller.healing_engine.rca_reports[-2:]
+                    ],
                 },
-                indent=2,
-            ).encode("utf-8"),
-        )
+                status=200,
+            )
+        except (ValueError, KeyError, TypeError) as exc:
+            return self._json_response({"error": str(exc)}, status=400)
 
     @route("veriheal", "/veriheal/fail_link", methods=["POST"])
     def post_fail_link(self, req: Any, **kwargs: Any) -> Any:
-        body = json.loads(req.body.decode("utf-8"))
-        u = int(body["u"])
-        v = int(body["v"])
-        events = self.controller.simulate_link_failure(u, v)
-        return Response(
-            content_type="application/json",
-            body=json.dumps({"healing_events": events}, indent=2).encode("utf-8"),
-        )
+        auth_err = self._check_auth(req)
+        if auth_err is not None:
+            return auth_err
+        try:
+            body = self._parse_json_body(req)
+            if "u" not in body or "v" not in body:
+                raise ValueError("Fields 'u' and 'v' (switch DPIDs) are required.")
+            u = int(body["u"])
+            v = int(body["v"])
+            events = self.controller.simulate_link_failure(u, v)
+            return self._json_response({"healing_events": events}, status=200)
+        except (ValueError, KeyError, TypeError) as exc:
+            return self._json_response({"error": str(exc)}, status=400)
 
     @route("veriheal", "/veriheal/rca_reports", methods=["GET"])
     def get_rca_reports(self, req: Any, **kwargs: Any) -> Any:

@@ -42,8 +42,18 @@ from veriheal.verifier import CandidateFlowRule, RuleVerifier
 
 
 class _MockRestRequest:
-    def __init__(self, payload: dict | None = None) -> None:
-        self.body = json.dumps(payload or {}).encode("utf-8")
+    def __init__(
+        self,
+        payload: dict | None = None,
+        raw_body: bytes | None = None,
+        headers: dict | None = None,
+    ) -> None:
+        self.body = (
+            raw_body
+            if raw_body is not None
+            else json.dumps(payload or {}).encode("utf-8")
+        )
+        self.headers = dict(headers or {})
 
 
 class TestVeriHealFeatures(unittest.TestCase):
@@ -1010,6 +1020,56 @@ class TestVeriHealFeatures(unittest.TestCase):
         missing_resp = rest.delete_intent(_MockRestRequest(), intent_id="INTENT-9999")
         self.assertEqual(missing_resp.status, 404)
         self.assertEqual(json.loads(missing_resp.body.decode("utf-8"))["status"], "NOT_FOUND")
+
+    def test_25_rest_api_error_handling_and_token_auth(self) -> None:
+        ctrl = VeriHealController()
+        populate_healing_engine_from_blueprint(ctrl.healing_engine)
+        rest = VeriHealRestController(
+            req=None, link=None, data={VERIHEAL_INSTANCE_NAME: ctrl}
+        )
+
+        # 1. Malformed JSON returns 400 with error message instead of raising
+        r_bad_json = rest.post_intent(_MockRestRequest(raw_body=b"{not-json"))
+        self.assertEqual(r_bad_json.status, 400)
+        self.assertIn("error", json.loads(r_bad_json.body.decode("utf-8")))
+
+        # 2. Missing required fields on /veriheal/brownout and /veriheal/fail_link return 400
+        r_missing_bo = rest.post_brownout(_MockRestRequest({"u": 1}))
+        self.assertEqual(r_missing_bo.status, 400)
+        r_missing_fl = rest.post_fail_link(_MockRestRequest({}))
+        self.assertEqual(r_missing_fl.status, 400)
+
+        # 3. Unsupported mode returns 400
+        r_bad_mode = rest.post_mode(_MockRestRequest({"mode": "INVALID"}))
+        self.assertEqual(r_bad_mode.status, 400)
+
+        # 4. Optional VERIHEAL_API_TOKEN enforcement
+        prev_token = os.environ.get("VERIHEAL_API_TOKEN")
+        try:
+            os.environ["VERIHEAL_API_TOKEN"] = "secret-test-token"
+            r_unauth = rest.post_mode(_MockRestRequest({"mode": "B1"}))
+            self.assertEqual(r_unauth.status, 401)
+
+            r_ok_hdr = rest.post_mode(
+                _MockRestRequest(
+                    {"mode": "B1"},
+                    headers={"X-VeriHeal-Token": "secret-test-token"},
+                )
+            )
+            self.assertEqual(r_ok_hdr.status, 200)
+
+            r_ok_bearer = rest.post_mode(
+                _MockRestRequest(
+                    {"mode": "P"},
+                    headers={"Authorization": "Bearer secret-test-token"},
+                )
+            )
+            self.assertEqual(r_ok_bearer.status, 200)
+        finally:
+            if prev_token is None:
+                os.environ.pop("VERIHEAL_API_TOKEN", None)
+            else:
+                os.environ["VERIHEAL_API_TOKEN"] = prev_token
 
 
 if __name__ == "__main__":
